@@ -1,0 +1,1055 @@
+Job ID: 29244671
+Job Name: eval_pipeline
+Node: mlgpu13
+Start Time: Thu Jul  2 04:57:07 AM CEST 2026
+Working Directory: /home/guptaa/anshul/geochem-benchmark
+Python version: Python 3.10.12
+CUDA Available:...
+True
+Starting evaluation pipeline...
+============================================================
+COMBINED CLASSIFICATION AND REGRESSION BENCHMARK
+============================================================
+
+============================================================
+CLASSIFICATION EVALUATION
+============================================================
+Skipping 10_Zironc_database_Dataset_4_regression.csv: detected as regression (not classification)
+
+[2/20] 11_Lubbers23_major_trace_volcano_classification.csv (Classification)
+  Using configured target column 'volcano' for '11_Lubbers23_major_trace_volcano_classification'.
+ Warning: More than 10 classes (18). TabPFN2.5 will use ManyClassClassifier wrapper.
+  Warning: configured excluded columns not found in '11_Lubbers23_major_trace_volcano_classification' (skipped): ['Al2O3std', 'FeOTTstd', 'MnOOstd', 'MgOOstd', 'CaOOstd', 'Na2OOstd', 'K2OOstd', 'P2O5std', 'Clstd', 'Totalstd']
+  Excluding 35 configured column(s) from '11_Lubbers23_major_trace_volcano_classification': ['Si_std%', '7Li_std', '31P_std', '43Ca_std', '45Sc_std', '47Ti_std', '51V_std', '55Mn_std', '65Cu_std', '66Zn_std', '85Rb_std', '88Sr_std', '89Y_std', '90Zr_std', '93Nb_std', '133Cs_std', '137Ba_std', '139La_std', '140Ce_std', '141Pr_std', '146Nd_std', '147Sm_std', '153Eu_std', '157Gd_std', '163Dy_std', '166Er_std', '172Yb_std', '178Hf_std', '181Ta_std', '208Pb_std', '232Th_std', '238U_std', 'Total', 'SiO2_std', 'TiO2_std']
+  X: (1718, 54), y: (1718,)
+LogReg       | split 01 | ROC AUC: 0.9060 | Train Sum: 1179506 | Test Sum: 295397
+LogReg       | split 02 | ROC AUC: 0.9015 | Train Sum: 1179841 | Test Sum: 295062
+LogReg       | split 03 | ROC AUC: 0.9193 | Train Sum: 1177374 | Test Sum: 297529
+LogReg       | split 04 | ROC AUC: 0.9227 | Train Sum: 1182095 | Test Sum: 292808
+LogReg       | split 05 | ROC AUC: 0.9150 | Train Sum: 1180796 | Test Sum: 294107
+RandomForest | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+RandomForest | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+RandomForest | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+RandomForest | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+RandomForest | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+SVM          | split 01 | ROC AUC: 0.8808 | Train Sum: 1179506 | Test Sum: 295397
+SVM          | split 02 | ROC AUC: 0.8939 | Train Sum: 1179841 | Test Sum: 295062
+SVM          | split 03 | ROC AUC: 0.9032 | Train Sum: 1177374 | Test Sum: 297529
+SVM          | split 04 | ROC AUC: 0.8973 | Train Sum: 1182095 | Test Sum: 292808
+SVM          | split 05 | ROC AUC: 0.8915 | Train Sum: 1180796 | Test Sum: 294107
+MLP          | split 01 | ROC AUC: 0.7246 | Train Sum: 1179506 | Test Sum: 295397
+MLP          | split 02 | ROC AUC: 0.7821 | Train Sum: 1179841 | Test Sum: 295062
+MLP          | split 03 | ROC AUC: 0.7123 | Train Sum: 1177374 | Test Sum: 297529
+MLP          | split 04 | ROC AUC: 0.7163 | Train Sum: 1182095 | Test Sum: 292808
+MLP          | split 05 | ROC AUC: 0.7470 | Train Sum: 1180796 | Test Sum: 294107
+XGBoost      | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+XGBoost      | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+XGBoost      | split 03 | ROC AUC: 0.9999 | Train Sum: 1177374 | Test Sum: 297529
+XGBoost      | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+XGBoost      | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+LightGBM     | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+LightGBM     | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+LightGBM     | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+LightGBM     | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+LightGBM     | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+CatBoost     | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+CatBoost     | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+CatBoost     | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+CatBoost     | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+CatBoost     | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+TabPFN2.5    | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabPFN2.5    | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabPFN2.5    | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabPFN2.5    | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabPFN2.5    | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+
+[3/20] 12_AutomaticRock_classification.csv (Classification)
+  Using configured target column 'Rock_name' for '12_AutomaticRock_classification'.
+Sampled 50000 rows (Stratified).
+ Warning: More than 10 classes (15). TabPFN2.5 will use ManyClassClassifier wrapper.
+  X: (50000, 12), y: (50000,)
+LogReg       | split 01 | ROC AUC: 0.9959 | Train Sum: 1001900156 | Test Sum: 248074844
+LogReg       | split 02 | ROC AUC: 0.9962 | Train Sum: 1000854923 | Test Sum: 249120077
+LogReg       | split 03 | ROC AUC: 0.9966 | Train Sum: 997954763 | Test Sum: 252020237
+LogReg       | split 04 | ROC AUC: 0.9966 | Train Sum: 1000357800 | Test Sum: 249617200
+LogReg       | split 05 | ROC AUC: 0.9968 | Train Sum: 998832358 | Test Sum: 251142642
+RandomForest | split 01 | ROC AUC: 1.0000 | Train Sum: 1001900156 | Test Sum: 248074844
+RandomForest | split 02 | ROC AUC: 0.9999 | Train Sum: 1000854923 | Test Sum: 249120077
+RandomForest | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+RandomForest | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+RandomForest | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+SVM          | split 01 | ROC AUC: 0.9999 | Train Sum: 1001900156 | Test Sum: 248074844
+SVM          | split 02 | ROC AUC: 0.9999 | Train Sum: 1000854923 | Test Sum: 249120077
+SVM          | split 03 | ROC AUC: 0.9999 | Train Sum: 997954763 | Test Sum: 252020237
+SVM          | split 04 | ROC AUC: 0.9999 | Train Sum: 1000357800 | Test Sum: 249617200
+SVM          | split 05 | ROC AUC: 0.9999 | Train Sum: 998832358 | Test Sum: 251142642
+MLP          | split 01 | ROC AUC: 1.0000 | Train Sum: 1001900156 | Test Sum: 248074844
+MLP          | split 02 | ROC AUC: 1.0000 | Train Sum: 1000854923 | Test Sum: 249120077
+MLP          | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+MLP          | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+MLP          | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+XGBoost      | split 01 | ROC AUC: 0.9999 | Train Sum: 1001900156 | Test Sum: 248074844
+XGBoost      | split 02 | ROC AUC: 1.0000 | Train Sum: 1000854923 | Test Sum: 249120077
+XGBoost      | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+XGBoost      | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+XGBoost      | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+LightGBM     | split 01 | ROC AUC: 0.6491 | Train Sum: 1001900156 | Test Sum: 248074844
+LightGBM     | split 02 | ROC AUC: 0.8996 | Train Sum: 1000854923 | Test Sum: 249120077
+LightGBM     | split 03 | ROC AUC: 0.8310 | Train Sum: 997954763 | Test Sum: 252020237
+LightGBM     | split 04 | ROC AUC: 0.8088 | Train Sum: 1000357800 | Test Sum: 249617200
+LightGBM     | split 05 | ROC AUC: 0.7661 | Train Sum: 998832358 | Test Sum: 251142642
+CatBoost     | split 01 | ROC AUC: 1.0000 | Train Sum: 1001900156 | Test Sum: 248074844
+CatBoost     | split 02 | ROC AUC: 1.0000 | Train Sum: 1000854923 | Test Sum: 249120077
+CatBoost     | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+CatBoost     | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+CatBoost     | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+TabPFN2.5    | split 01 | ROC AUC: 1.0000 | Train Sum: 1001900156 | Test Sum: 248074844
+TabPFN2.5    | split 02 | ROC AUC: 1.0000 | Train Sum: 1000854923 | Test Sum: 249120077
+TabPFN2.5    | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+TabPFN2.5    | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+TabPFN2.5    | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+Skipping 13_Jorgenson_Liq_regression.csv: detected as regression (not classification)
+Skipping 14_Jorgenson_Pressure_Cpx_regression.csv: detected as regression (not classification)
+Skipping 15_Jorgenson_Temp_Cpx_regression.csv: detected as regression (not classification)
+Skipping 16_Jorgenson_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 17_Pressure_Liq_regression.csv: detected as regression (not classification)
+Skipping 18_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 19_Pressure_Cpx_regression.csv: detected as regression (not classification)
+
+[11/20] 1_TE_Data_classification.csv (Classification)
+  Using configured target column 'Label' for '1_TE_Data_classification'.
+  Excluding 1 configured column(s) from '1_TE_Data_classification': ['Deposit style']
+  X: (3632, 13), y: (3632,)
+LogReg       | split 01 | ROC AUC: 0.8867 | Train Sum: 5282041 | Test Sum: 1311855
+LogReg       | split 02 | ROC AUC: 0.8685 | Train Sum: 5283570 | Test Sum: 1310326
+LogReg       | split 03 | ROC AUC: 0.9011 | Train Sum: 5278948 | Test Sum: 1314948
+LogReg       | split 04 | ROC AUC: 0.8760 | Train Sum: 5269679 | Test Sum: 1324217
+LogReg       | split 05 | ROC AUC: 0.8905 | Train Sum: 5261346 | Test Sum: 1332550
+RandomForest | split 01 | ROC AUC: 1.0000 | Train Sum: 5282041 | Test Sum: 1311855
+RandomForest | split 02 | ROC AUC: 0.9999 | Train Sum: 5283570 | Test Sum: 1310326
+RandomForest | split 03 | ROC AUC: 1.0000 | Train Sum: 5278948 | Test Sum: 1314948
+RandomForest | split 04 | ROC AUC: 1.0000 | Train Sum: 5269679 | Test Sum: 1324217
+RandomForest | split 05 | ROC AUC: 1.0000 | Train Sum: 5261346 | Test Sum: 1332550
+SVM          | split 01 | ROC AUC: 0.8879 | Train Sum: 5282041 | Test Sum: 1311855
+SVM          | split 02 | ROC AUC: 0.8851 | Train Sum: 5283570 | Test Sum: 1310326
+SVM          | split 03 | ROC AUC: 0.9002 | Train Sum: 5278948 | Test Sum: 1314948
+SVM          | split 04 | ROC AUC: 0.8826 | Train Sum: 5269679 | Test Sum: 1324217
+SVM          | split 05 | ROC AUC: 0.8827 | Train Sum: 5261346 | Test Sum: 1332550
+MLP          | split 01 | ROC AUC: 0.9373 | Train Sum: 5282041 | Test Sum: 1311855
+MLP          | split 02 | ROC AUC: 0.9179 | Train Sum: 5283570 | Test Sum: 1310326
+MLP          | split 03 | ROC AUC: 0.9452 | Train Sum: 5278948 | Test Sum: 1314948
+MLP          | split 04 | ROC AUC: 0.9274 | Train Sum: 5269679 | Test Sum: 1324217
+MLP          | split 05 | ROC AUC: 0.9326 | Train Sum: 5261346 | Test Sum: 1332550
+XGBoost      | split 01 | ROC AUC: 1.0000 | Train Sum: 5282041 | Test Sum: 1311855
+XGBoost      | split 02 | ROC AUC: 1.0000 | Train Sum: 5283570 | Test Sum: 1310326
+XGBoost      | split 03 | ROC AUC: 1.0000 | Train Sum: 5278948 | Test Sum: 1314948
+XGBoost      | split 04 | ROC AUC: 1.0000 | Train Sum: 5269679 | Test Sum: 1324217
+XGBoost      | split 05 | ROC AUC: 1.0000 | Train Sum: 5261346 | Test Sum: 1332550
+LightGBM     | split 01 | ROC AUC: 1.0000 | Train Sum: 5282041 | Test Sum: 1311855
+LightGBM     | split 02 | ROC AUC: 1.0000 | Train Sum: 5283570 | Test Sum: 1310326
+LightGBM     | split 03 | ROC AUC: 1.0000 | Train Sum: 5278948 | Test Sum: 1314948
+LightGBM     | split 04 | ROC AUC: 1.0000 | Train Sum: 5269679 | Test Sum: 1324217
+LightGBM     | split 05 | ROC AUC: 1.0000 | Train Sum: 5261346 | Test Sum: 1332550
+CatBoost     | split 01 | ROC AUC: 1.0000 | Train Sum: 5282041 | Test Sum: 1311855
+CatBoost     | split 02 | ROC AUC: 1.0000 | Train Sum: 5283570 | Test Sum: 1310326
+CatBoost     | split 03 | ROC AUC: 1.0000 | Train Sum: 5278948 | Test Sum: 1314948
+CatBoost     | split 04 | ROC AUC: 1.0000 | Train Sum: 5269679 | Test Sum: 1324217
+CatBoost     | split 05 | ROC AUC: 1.0000 | Train Sum: 5261346 | Test Sum: 1332550
+TabPFN2.5    | split 01 | ROC AUC: 1.0000 | Train Sum: 5282041 | Test Sum: 1311855
+TabPFN2.5    | split 02 | ROC AUC: 1.0000 | Train Sum: 5283570 | Test Sum: 1310326
+TabPFN2.5    | split 03 | ROC AUC: 1.0000 | Train Sum: 5278948 | Test Sum: 1314948
+TabPFN2.5    | split 04 | ROC AUC: 1.0000 | Train Sum: 5269679 | Test Sum: 1324217
+TabPFN2.5    | split 05 | ROC AUC: 1.0000 | Train Sum: 5261346 | Test Sum: 1332550
+Skipping 20_Temp_Cpx_regression.csv: detected as regression (not classification)
+
+[13/20] 2_Labelled_dataset_MajorI_classification.csv (Classification)
+  Using configured target column 'TRUE_VALUE' for '2_Labelled_dataset_MajorI_classification'.
+  X: (2089, 9), y: (2089,)
+LogReg       | split 01 | ROC AUC: 0.7193 | Train Sum: 1749984 | Test Sum: 430932
+LogReg       | split 02 | ROC AUC: 0.7502 | Train Sum: 1757301 | Test Sum: 423615
+LogReg       | split 03 | ROC AUC: 0.7728 | Train Sum: 1735348 | Test Sum: 445568
+LogReg       | split 04 | ROC AUC: 0.7463 | Train Sum: 1750610 | Test Sum: 430306
+LogReg       | split 05 | ROC AUC: 0.6310 | Train Sum: 1730421 | Test Sum: 450495
+RandomForest | split 01 | ROC AUC: 0.9789 | Train Sum: 1749984 | Test Sum: 430932
+RandomForest | split 02 | ROC AUC: 0.9732 | Train Sum: 1757301 | Test Sum: 423615
+RandomForest | split 03 | ROC AUC: 0.9731 | Train Sum: 1735348 | Test Sum: 445568
+RandomForest | split 04 | ROC AUC: 0.9658 | Train Sum: 1750610 | Test Sum: 430306
+RandomForest | split 05 | ROC AUC: 0.9696 | Train Sum: 1730421 | Test Sum: 450495
+SVM          | split 01 | ROC AUC: 0.8324 | Train Sum: 1749984 | Test Sum: 430932
+SVM          | split 02 | ROC AUC: 0.8243 | Train Sum: 1757301 | Test Sum: 423615
+SVM          | split 03 | ROC AUC: 0.8252 | Train Sum: 1735348 | Test Sum: 445568
+SVM          | split 04 | ROC AUC: 0.8292 | Train Sum: 1750610 | Test Sum: 430306
+SVM          | split 05 | ROC AUC: 0.8037 | Train Sum: 1730421 | Test Sum: 450495
+MLP          | split 01 | ROC AUC: 0.8722 | Train Sum: 1749984 | Test Sum: 430932
+MLP          | split 02 | ROC AUC: 0.8169 | Train Sum: 1757301 | Test Sum: 423615
+MLP          | split 03 | ROC AUC: 0.8838 | Train Sum: 1735348 | Test Sum: 445568
+MLP          | split 04 | ROC AUC: 0.8586 | Train Sum: 1750610 | Test Sum: 430306
+MLP          | split 05 | ROC AUC: 0.7784 | Train Sum: 1730421 | Test Sum: 450495
+XGBoost      | split 01 | ROC AUC: 0.9747 | Train Sum: 1749984 | Test Sum: 430932
+XGBoost      | split 02 | ROC AUC: 0.9613 | Train Sum: 1757301 | Test Sum: 423615
+XGBoost      | split 03 | ROC AUC: 0.9604 | Train Sum: 1735348 | Test Sum: 445568
+XGBoost      | split 04 | ROC AUC: 0.9540 | Train Sum: 1750610 | Test Sum: 430306
+XGBoost      | split 05 | ROC AUC: 0.9669 | Train Sum: 1730421 | Test Sum: 450495
+LightGBM     | split 01 | ROC AUC: 0.9820 | Train Sum: 1749984 | Test Sum: 430932
+LightGBM     | split 02 | ROC AUC: 0.9616 | Train Sum: 1757301 | Test Sum: 423615
+LightGBM     | split 03 | ROC AUC: 0.9687 | Train Sum: 1735348 | Test Sum: 445568
+LightGBM     | split 04 | ROC AUC: 0.9525 | Train Sum: 1750610 | Test Sum: 430306
+LightGBM     | split 05 | ROC AUC: 0.9586 | Train Sum: 1730421 | Test Sum: 450495
+CatBoost     | split 01 | ROC AUC: 0.9770 | Train Sum: 1749984 | Test Sum: 430932
+CatBoost     | split 02 | ROC AUC: 0.9696 | Train Sum: 1757301 | Test Sum: 423615
+CatBoost     | split 03 | ROC AUC: 0.9712 | Train Sum: 1735348 | Test Sum: 445568
+CatBoost     | split 04 | ROC AUC: 0.9536 | Train Sum: 1750610 | Test Sum: 430306
+CatBoost     | split 05 | ROC AUC: 0.9632 | Train Sum: 1730421 | Test Sum: 450495
+TabPFN2.5    | split 01 | ROC AUC: 0.9895 | Train Sum: 1749984 | Test Sum: 430932
+TabPFN2.5    | split 02 | ROC AUC: 0.9797 | Train Sum: 1757301 | Test Sum: 423615
+TabPFN2.5    | split 03 | ROC AUC: 0.9919 | Train Sum: 1735348 | Test Sum: 445568
+TabPFN2.5    | split 04 | ROC AUC: 0.9796 | Train Sum: 1750610 | Test Sum: 430306
+TabPFN2.5    | split 05 | ROC AUC: 0.9897 | Train Sum: 1730421 | Test Sum: 450495
+
+[14/20] 3_Labelled_dataset_Trace_classification.csv (Classification)
+  Using configured target column 'TRUE_VALUE' for '3_Labelled_dataset_Trace_classification'.
+  Warning: configured excluded columns not found in '3_Labelled_dataset_Trace_classification' (skipped): ['TRUE_VALUE']
+  X: (872, 30), y: (872,)
+LogReg       | split 01 | ROC AUC: 0.9124 | Train Sum: 305104 | Test Sum: 74652
+LogReg       | split 02 | ROC AUC: 0.9216 | Train Sum: 303465 | Test Sum: 76291
+LogReg       | split 03 | ROC AUC: 0.9004 | Train Sum: 301523 | Test Sum: 78233
+LogReg       | split 04 | ROC AUC: 0.9144 | Train Sum: 305264 | Test Sum: 74492
+LogReg       | split 05 | ROC AUC: 0.9194 | Train Sum: 303668 | Test Sum: 76088
+RandomForest | split 01 | ROC AUC: 0.9932 | Train Sum: 305104 | Test Sum: 74652
+RandomForest | split 02 | ROC AUC: 0.9959 | Train Sum: 303465 | Test Sum: 76291
+RandomForest | split 03 | ROC AUC: 0.9891 | Train Sum: 301523 | Test Sum: 78233
+RandomForest | split 04 | ROC AUC: 0.9975 | Train Sum: 305264 | Test Sum: 74492
+RandomForest | split 05 | ROC AUC: 0.9980 | Train Sum: 303668 | Test Sum: 76088
+SVM          | split 01 | ROC AUC: 0.7852 | Train Sum: 305104 | Test Sum: 74652
+SVM          | split 02 | ROC AUC: 0.7709 | Train Sum: 303465 | Test Sum: 76291
+SVM          | split 03 | ROC AUC: 0.8690 | Train Sum: 301523 | Test Sum: 78233
+SVM          | split 04 | ROC AUC: 0.7623 | Train Sum: 305264 | Test Sum: 74492
+SVM          | split 05 | ROC AUC: 0.7053 | Train Sum: 303668 | Test Sum: 76088
+MLP          | split 01 | ROC AUC: 0.8661 | Train Sum: 305104 | Test Sum: 74652
+MLP          | split 02 | ROC AUC: 0.9168 | Train Sum: 303465 | Test Sum: 76291
+MLP          | split 03 | ROC AUC: 0.9112 | Train Sum: 301523 | Test Sum: 78233
+MLP          | split 04 | ROC AUC: 0.9178 | Train Sum: 305264 | Test Sum: 74492
+MLP          | split 05 | ROC AUC: 0.8873 | Train Sum: 303668 | Test Sum: 76088
+XGBoost      | split 01 | ROC AUC: 0.9891 | Train Sum: 305104 | Test Sum: 74652
+XGBoost      | split 02 | ROC AUC: 0.9990 | Train Sum: 303465 | Test Sum: 76291
+XGBoost      | split 03 | ROC AUC: 0.9874 | Train Sum: 301523 | Test Sum: 78233
+XGBoost      | split 04 | ROC AUC: 0.9952 | Train Sum: 305264 | Test Sum: 74492
+XGBoost      | split 05 | ROC AUC: 0.9982 | Train Sum: 303668 | Test Sum: 76088
+LightGBM     | split 01 | ROC AUC: 0.9945 | Train Sum: 305104 | Test Sum: 74652
+LightGBM     | split 02 | ROC AUC: 0.9992 | Train Sum: 303465 | Test Sum: 76291
+LightGBM     | split 03 | ROC AUC: 0.9921 | Train Sum: 301523 | Test Sum: 78233
+LightGBM     | split 04 | ROC AUC: 0.9976 | Train Sum: 305264 | Test Sum: 74492
+LightGBM     | split 05 | ROC AUC: 0.9980 | Train Sum: 303668 | Test Sum: 76088
+CatBoost     | split 01 | ROC AUC: 0.9957 | Train Sum: 305104 | Test Sum: 74652
+CatBoost     | split 02 | ROC AUC: 0.9992 | Train Sum: 303465 | Test Sum: 76291
+CatBoost     | split 03 | ROC AUC: 0.9930 | Train Sum: 301523 | Test Sum: 78233
+CatBoost     | split 04 | ROC AUC: 0.9978 | Train Sum: 305264 | Test Sum: 74492
+CatBoost     | split 05 | ROC AUC: 0.9980 | Train Sum: 303668 | Test Sum: 76088
+TabPFN2.5    | split 01 | ROC AUC: 0.9986 | Train Sum: 305104 | Test Sum: 74652
+TabPFN2.5    | split 02 | ROC AUC: 1.0000 | Train Sum: 303465 | Test Sum: 76291
+TabPFN2.5    | split 03 | ROC AUC: 0.9958 | Train Sum: 301523 | Test Sum: 78233
+TabPFN2.5    | split 04 | ROC AUC: 0.9997 | Train Sum: 305264 | Test Sum: 74492
+TabPFN2.5    | split 05 | ROC AUC: 1.0000 | Train Sum: 303668 | Test Sum: 76088
+
+[15/20] 4_zircon_trace_classification.csv (Classification)
+  Using configured target column 'Rock_Name' for '4_zircon_trace_classification'.
+ Warning: More than 10 classes (11). TabPFN2.5 will use ManyClassClassifier wrapper.
+  Excluding 11 configured column(s) from '4_zircon_trace_classification': ['Ref', 'Author', 'Desritpion_paper', 'Locality', 'Country', 'Sample_id', 'Methods', 'Label1', 'Label2', 'Label3', 'Volcanic_plutonic']
+  X: (7999, 44), y: (7999,)
+LogReg       | split 01 | ROC AUC: 0.8200 | Train Sum: 25573583 | Test Sum: 6414418
+LogReg       | split 02 | ROC AUC: 0.8224 | Train Sum: 25710690 | Test Sum: 6277311
+LogReg       | split 03 | ROC AUC: 0.8126 | Train Sum: 25569509 | Test Sum: 6418492
+LogReg       | split 04 | ROC AUC: 0.8146 | Train Sum: 25588380 | Test Sum: 6399621
+LogReg       | split 05 | ROC AUC: 0.8241 | Train Sum: 25509842 | Test Sum: 6478159
+RandomForest | split 01 | ROC AUC: 0.9906 | Train Sum: 25573583 | Test Sum: 6414418
+RandomForest | split 02 | ROC AUC: 0.9913 | Train Sum: 25710690 | Test Sum: 6277311
+RandomForest | split 03 | ROC AUC: 0.9915 | Train Sum: 25569509 | Test Sum: 6418492
+RandomForest | split 04 | ROC AUC: 0.9888 | Train Sum: 25588380 | Test Sum: 6399621
+RandomForest | split 05 | ROC AUC: 0.9887 | Train Sum: 25509842 | Test Sum: 6478159
+SVM          | split 01 | ROC AUC: 0.7703 | Train Sum: 25573583 | Test Sum: 6414418
+SVM          | split 02 | ROC AUC: 0.7786 | Train Sum: 25710690 | Test Sum: 6277311
+SVM          | split 03 | ROC AUC: 0.7680 | Train Sum: 25569509 | Test Sum: 6418492
+SVM          | split 04 | ROC AUC: 0.7572 | Train Sum: 25588380 | Test Sum: 6399621
+SVM          | split 05 | ROC AUC: 0.7738 | Train Sum: 25509842 | Test Sum: 6478159
+MLP          | split 01 | ROC AUC: 0.7726 | Train Sum: 25573583 | Test Sum: 6414418
+MLP          | split 02 | ROC AUC: 0.7874 | Train Sum: 25710690 | Test Sum: 6277311
+MLP          | split 03 | ROC AUC: 0.7588 | Train Sum: 25569509 | Test Sum: 6418492
+MLP          | split 04 | ROC AUC: 0.7640 | Train Sum: 25588380 | Test Sum: 6399621
+MLP          | split 05 | ROC AUC: 0.7675 | Train Sum: 25509842 | Test Sum: 6478159
+XGBoost      | split 01 | ROC AUC: 0.9936 | Train Sum: 25573583 | Test Sum: 6414418
+XGBoost      | split 02 | ROC AUC: 0.9944 | Train Sum: 25710690 | Test Sum: 6277311
+XGBoost      | split 03 | ROC AUC: 0.9933 | Train Sum: 25569509 | Test Sum: 6418492
+XGBoost      | split 04 | ROC AUC: 0.9928 | Train Sum: 25588380 | Test Sum: 6399621
+XGBoost      | split 05 | ROC AUC: 0.9942 | Train Sum: 25509842 | Test Sum: 6478159
+LightGBM     | split 01 | ROC AUC: 0.9937 | Train Sum: 25573583 | Test Sum: 6414418
+LightGBM     | split 02 | ROC AUC: 0.9940 | Train Sum: 25710690 | Test Sum: 6277311
+LightGBM     | split 03 | ROC AUC: 0.9937 | Train Sum: 25569509 | Test Sum: 6418492
+LightGBM     | split 04 | ROC AUC: 0.9918 | Train Sum: 25588380 | Test Sum: 6399621
+LightGBM     | split 05 | ROC AUC: 0.9946 | Train Sum: 25509842 | Test Sum: 6478159
+CatBoost     | split 01 | ROC AUC: 0.9930 | Train Sum: 25573583 | Test Sum: 6414418
+CatBoost     | split 02 | ROC AUC: 0.9942 | Train Sum: 25710690 | Test Sum: 6277311
+CatBoost     | split 03 | ROC AUC: 0.9938 | Train Sum: 25569509 | Test Sum: 6418492
+CatBoost     | split 04 | ROC AUC: 0.9920 | Train Sum: 25588380 | Test Sum: 6399621
+CatBoost     | split 05 | ROC AUC: 0.9943 | Train Sum: 25509842 | Test Sum: 6478159
+TabPFN2.5    | split 01 | ROC AUC: 0.9730 | Train Sum: 25573583 | Test Sum: 6414418
+TabPFN2.5    | split 02 | ROC AUC: 0.9762 | Train Sum: 25710690 | Test Sum: 6277311
+TabPFN2.5    | split 03 | ROC AUC: 0.9748 | Train Sum: 25569509 | Test Sum: 6418492
+TabPFN2.5    | split 04 | ROC AUC: 0.9706 | Train Sum: 25588380 | Test Sum: 6399621
+TabPFN2.5    | split 05 | ROC AUC: 0.9757 | Train Sum: 25509842 | Test Sum: 6478159
+Skipping 5_water_prediction_regression.csv: detected as regression (not classification)
+
+[17/20] 6_Volcano_Rock_classification.csv (Classification)
+  Using configured target column 'Rock Type' for '6_Volcano_Rock_classification'.
+  Dropping 1 rare classes (fewer than 5 samples).
+ Warning: More than 10 classes (21). TabPFN2.5 will use ManyClassClassifier wrapper.
+  Excluding 1 configured column(s) from '6_Volcano_Rock_classification': ['Ciatations']
+  X: (8077, 13), y: (8077,)
+LogReg       | split 01 | ROC AUC: 0.8283 | Train Sum: 26123169 | Test Sum: 6491757
+LogReg       | split 02 | ROC AUC: 0.8204 | Train Sum: 26080815 | Test Sum: 6534111
+LogReg       | split 03 | ROC AUC: 0.8074 | Train Sum: 26077523 | Test Sum: 6537403
+LogReg       | split 04 | ROC AUC: 0.8231 | Train Sum: 26102831 | Test Sum: 6512095
+LogReg       | split 05 | ROC AUC: 0.8008 | Train Sum: 26075366 | Test Sum: 6539560
+RandomForest | split 01 | ROC AUC: 0.9806 | Train Sum: 26123169 | Test Sum: 6491757
+RandomForest | split 02 | ROC AUC: 0.9820 | Train Sum: 26080815 | Test Sum: 6534111
+RandomForest | split 03 | ROC AUC: 0.9841 | Train Sum: 26077523 | Test Sum: 6537403
+RandomForest | split 04 | ROC AUC: 0.9809 | Train Sum: 26102831 | Test Sum: 6512095
+RandomForest | split 05 | ROC AUC: 0.9808 | Train Sum: 26075366 | Test Sum: 6539560
+SVM          | split 01 | ROC AUC: 0.8625 | Train Sum: 26123169 | Test Sum: 6491757
+SVM          | split 02 | ROC AUC: 0.8553 | Train Sum: 26080815 | Test Sum: 6534111
+SVM          | split 03 | ROC AUC: 0.8490 | Train Sum: 26077523 | Test Sum: 6537403
+SVM          | split 04 | ROC AUC: 0.8588 | Train Sum: 26102831 | Test Sum: 6512095
+SVM          | split 05 | ROC AUC: 0.8312 | Train Sum: 26075366 | Test Sum: 6539560
+MLP          | split 01 | ROC AUC: 0.9533 | Train Sum: 26123169 | Test Sum: 6491757
+MLP          | split 02 | ROC AUC: 0.9508 | Train Sum: 26080815 | Test Sum: 6534111
+MLP          | split 03 | ROC AUC: 0.9491 | Train Sum: 26077523 | Test Sum: 6537403
+MLP          | split 04 | ROC AUC: 0.9470 | Train Sum: 26102831 | Test Sum: 6512095
+MLP          | split 05 | ROC AUC: 0.9373 | Train Sum: 26075366 | Test Sum: 6539560
+XGBoost      | split 01 | ROC AUC: 0.9812 | Train Sum: 26123169 | Test Sum: 6491757
+XGBoost      | split 02 | ROC AUC: 0.9821 | Train Sum: 26080815 | Test Sum: 6534111
+XGBoost      | split 03 | ROC AUC: 0.9837 | Train Sum: 26077523 | Test Sum: 6537403
+XGBoost      | split 04 | ROC AUC: 0.9819 | Train Sum: 26102831 | Test Sum: 6512095
+XGBoost      | split 05 | ROC AUC: 0.9799 | Train Sum: 26075366 | Test Sum: 6539560
+LightGBM     | split 01 | ROC AUC: 0.9819 | Train Sum: 26123169 | Test Sum: 6491757
+LightGBM     | split 02 | ROC AUC: 0.9792 | Train Sum: 26080815 | Test Sum: 6534111
+LightGBM     | split 03 | ROC AUC: 0.9838 | Train Sum: 26077523 | Test Sum: 6537403
+LightGBM     | split 04 | ROC AUC: 0.9802 | Train Sum: 26102831 | Test Sum: 6512095
+LightGBM     | split 05 | ROC AUC: 0.5628 | Train Sum: 26075366 | Test Sum: 6539560
+CatBoost     | split 01 | ROC AUC: 0.9839 | Train Sum: 26123169 | Test Sum: 6491757
+CatBoost     | split 02 | ROC AUC: 0.9838 | Train Sum: 26080815 | Test Sum: 6534111
+CatBoost     | split 03 | ROC AUC: 0.9854 | Train Sum: 26077523 | Test Sum: 6537403
+CatBoost     | split 04 | ROC AUC: 0.9841 | Train Sum: 26102831 | Test Sum: 6512095
+CatBoost     | split 05 | ROC AUC: 0.9822 | Train Sum: 26075366 | Test Sum: 6539560
+TabPFN2.5    | split 01 | ROC AUC: 0.9901 | Train Sum: 26123169 | Test Sum: 6491757
+TabPFN2.5    | split 02 | ROC AUC: 0.9918 | Train Sum: 26080815 | Test Sum: 6534111
+TabPFN2.5    | split 03 | ROC AUC: 0.9918 | Train Sum: 26077523 | Test Sum: 6537403
+TabPFN2.5    | split 04 | ROC AUC: 0.9913 | Train Sum: 26102831 | Test Sum: 6512095
+TabPFN2.5    | split 05 | ROC AUC: 0.9902 | Train Sum: 26075366 | Test Sum: 6539560
+Skipping 7_Zironc_database_Dataset_1_regression.csv: detected as regression (not classification)
+Skipping 8_Zironc_database_Dataset_2_regression.csv: detected as regression (not classification)
+Skipping 9_Zironc_database_Dataset_3_regression.csv: detected as regression (not classification)
+
+Classification results: 280 rows
+
+============================================================
+REGRESSION EVALUATION
+============================================================
+
+[1/20] 10_Zironc_database_Dataset_4_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '10_Zironc_database_Dataset_4_regression'.
+  Excluding 3 configured column(s) from '10_Zironc_database_Dataset_4_regression': ['Trace element reference', 'Age reference', 'Sample Name']
+  X: (666, 20), y: (666,)
+LinReg       | split 01 | RMSE: 197.649549
+LinReg       | split 02 | RMSE: 340.462677
+LinReg       | split 03 | RMSE: 226.281823
+LinReg       | split 04 | RMSE: 219.393716
+LinReg       | split 05 | RMSE: 230.635683
+RandomForest | split 01 | RMSE: 231.973379
+RandomForest | split 02 | RMSE: 248.311910
+RandomForest | split 03 | RMSE: 228.150714
+RandomForest | split 04 | RMSE: 233.289240
+RandomForest | split 05 | RMSE: 243.709119
+MLP          | split 01 | RMSE: 1561.486381
+MLP          | split 02 | RMSE: 1690.125798
+MLP          | split 03 | RMSE: 1704.479463
+MLP          | split 04 | RMSE: 1685.864222
+MLP          | split 05 | RMSE: 1519.752214
+SVR          | split 01 | RMSE: 299.329637
+SVR          | split 02 | RMSE: 322.926573
+SVR          | split 03 | RMSE: 303.382626
+SVR          | split 04 | RMSE: 299.532292
+SVR          | split 05 | RMSE: 312.949272
+XGBoost      | split 01 | RMSE: 247.233093
+XGBoost      | split 02 | RMSE: 246.466227
+XGBoost      | split 03 | RMSE: 230.226666
+XGBoost      | split 04 | RMSE: 244.348187
+XGBoost      | split 05 | RMSE: 254.286695
+LightGBM     | split 01 | RMSE: 231.141255
+LightGBM     | split 02 | RMSE: 245.896047
+LightGBM     | split 03 | RMSE: 219.395706
+LightGBM     | split 04 | RMSE: 236.193916
+LightGBM     | split 05 | RMSE: 251.639952
+CatBoost     | split 01 | RMSE: 208.467555
+CatBoost     | split 02 | RMSE: 234.336897
+CatBoost     | split 03 | RMSE: 223.635019
+CatBoost     | split 04 | RMSE: 208.248895
+CatBoost     | split 05 | RMSE: 232.128786
+TabPFN2.5    | split 01 | RMSE: 189.203864
+TabPFN2.5    | split 02 | RMSE: 214.335024
+TabPFN2.5    | split 03 | RMSE: 174.665639
+TabPFN2.5    | split 04 | RMSE: 167.944541
+TabPFN2.5    | split 05 | RMSE: 204.656123
+Skipping 11_Lubbers23_major_trace_volcano_classification.csv: detected as classification (not regression)
+Skipping 12_AutomaticRock_classification.csv: detected as classification (not regression)
+
+[4/20] 13_Jorgenson_Liq_regression.csv (Regression)
+  Using configured target column 'P_kbar' for '13_Jorgenson_Liq_regression'.
+  Excluding 1 configured column(s) from '13_Jorgenson_Liq_regression': ['Total_Liq']
+  X: (1782, 9), y: (1782,)
+LinReg       | split 01 | RMSE: 5.796497
+LinReg       | split 02 | RMSE: 5.789366
+LinReg       | split 03 | RMSE: 6.131732
+LinReg       | split 04 | RMSE: 6.246269
+LinReg       | split 05 | RMSE: 6.581262
+RandomForest | split 01 | RMSE: 4.216150
+RandomForest | split 02 | RMSE: 3.986406
+RandomForest | split 03 | RMSE: 3.847532
+RandomForest | split 04 | RMSE: 3.964661
+RandomForest | split 05 | RMSE: 4.138437
+MLP          | split 01 | RMSE: 4.934071
+MLP          | split 02 | RMSE: 4.832741
+MLP          | split 03 | RMSE: 5.385079
+MLP          | split 04 | RMSE: 5.255223
+MLP          | split 05 | RMSE: 5.687403
+SVR          | split 01 | RMSE: 6.644899
+SVR          | split 02 | RMSE: 6.906931
+SVR          | split 03 | RMSE: 6.716832
+SVR          | split 04 | RMSE: 7.141626
+SVR          | split 05 | RMSE: 7.697838
+XGBoost      | split 01 | RMSE: 4.459096
+XGBoost      | split 02 | RMSE: 3.940314
+XGBoost      | split 03 | RMSE: 4.105433
+XGBoost      | split 04 | RMSE: 4.030477
+XGBoost      | split 05 | RMSE: 4.182345
+LightGBM     | split 01 | RMSE: 4.143912
+LightGBM     | split 02 | RMSE: 3.899798
+LightGBM     | split 03 | RMSE: 4.015769
+LightGBM     | split 04 | RMSE: 3.991763
+LightGBM     | split 05 | RMSE: 4.242932
+CatBoost     | split 01 | RMSE: 3.943457
+CatBoost     | split 02 | RMSE: 3.484011
+CatBoost     | split 03 | RMSE: 3.745515
+CatBoost     | split 04 | RMSE: 3.722345
+CatBoost     | split 05 | RMSE: 4.146441
+TabPFN2.5    | split 01 | RMSE: 2.668065
+TabPFN2.5    | split 02 | RMSE: 3.136580
+TabPFN2.5    | split 03 | RMSE: 2.660830
+TabPFN2.5    | split 04 | RMSE: 2.420965
+TabPFN2.5    | split 05 | RMSE: 3.046811
+
+[5/20] 14_Jorgenson_Pressure_Cpx_regression.csv (Regression)
+  Using configured target column 'P_kbar' for '14_Jorgenson_Pressure_Cpx_regression'.
+  Excluding 1 configured column(s) from '14_Jorgenson_Pressure_Cpx_regression': ['Total_Cpx']
+  X: (1782, 9), y: (1782,)
+LinReg       | split 01 | RMSE: 3.887802
+LinReg       | split 02 | RMSE: 4.018517
+LinReg       | split 03 | RMSE: 4.177445
+LinReg       | split 04 | RMSE: 4.371096
+LinReg       | split 05 | RMSE: 4.123799
+RandomForest | split 01 | RMSE: 2.667511
+RandomForest | split 02 | RMSE: 2.770251
+RandomForest | split 03 | RMSE: 2.717260
+RandomForest | split 04 | RMSE: 3.077774
+RandomForest | split 05 | RMSE: 2.949812
+MLP          | split 01 | RMSE: 3.375878
+MLP          | split 02 | RMSE: 3.497849
+MLP          | split 03 | RMSE: 3.527470
+MLP          | split 04 | RMSE: 3.682803
+MLP          | split 05 | RMSE: 3.579015
+SVR          | split 01 | RMSE: 4.509572
+SVR          | split 02 | RMSE: 4.635450
+SVR          | split 03 | RMSE: 4.596182
+SVR          | split 04 | RMSE: 5.006543
+SVR          | split 05 | RMSE: 4.885695
+XGBoost      | split 01 | RMSE: 2.870524
+XGBoost      | split 02 | RMSE: 2.974154
+XGBoost      | split 03 | RMSE: 2.768047
+XGBoost      | split 04 | RMSE: 3.049188
+XGBoost      | split 05 | RMSE: 3.089697
+LightGBM     | split 01 | RMSE: 2.732227
+LightGBM     | split 02 | RMSE: 2.964382
+LightGBM     | split 03 | RMSE: 2.784814
+LightGBM     | split 04 | RMSE: 3.111674
+LightGBM     | split 05 | RMSE: 2.937452
+CatBoost     | split 01 | RMSE: 2.681183
+CatBoost     | split 02 | RMSE: 2.757582
+CatBoost     | split 03 | RMSE: 2.793074
+CatBoost     | split 04 | RMSE: 2.922306
+CatBoost     | split 05 | RMSE: 2.849451
+TabPFN2.5    | split 01 | RMSE: 2.228469
+TabPFN2.5    | split 02 | RMSE: 2.003705
+TabPFN2.5    | split 03 | RMSE: 2.478949
+TabPFN2.5    | split 04 | RMSE: 2.529908
+TabPFN2.5    | split 05 | RMSE: 2.139383
+
+[6/20] 15_Jorgenson_Temp_Cpx_regression.csv (Regression)
+  Using configured target column 'T_C' for '15_Jorgenson_Temp_Cpx_regression'.
+  Excluding 1 configured column(s) from '15_Jorgenson_Temp_Cpx_regression': ['Total_Cpx']
+  X: (1782, 9), y: (1782,)
+LinReg       | split 01 | RMSE: 88.374065
+LinReg       | split 02 | RMSE: 88.514158
+LinReg       | split 03 | RMSE: 91.759894
+LinReg       | split 04 | RMSE: 93.712552
+LinReg       | split 05 | RMSE: 87.148597
+RandomForest | split 01 | RMSE: 66.049440
+RandomForest | split 02 | RMSE: 63.517104
+RandomForest | split 03 | RMSE: 66.564399
+RandomForest | split 04 | RMSE: 64.409989
+RandomForest | split 05 | RMSE: 64.994774
+MLP          | split 01 | RMSE: 100.754962
+MLP          | split 02 | RMSE: 92.626472
+MLP          | split 03 | RMSE: 94.732615
+MLP          | split 04 | RMSE: 101.936329
+MLP          | split 05 | RMSE: 95.228576
+SVR          | split 01 | RMSE: 137.460178
+SVR          | split 02 | RMSE: 134.651302
+SVR          | split 03 | RMSE: 140.526993
+SVR          | split 04 | RMSE: 142.917078
+SVR          | split 05 | RMSE: 147.678455
+XGBoost      | split 01 | RMSE: 71.098269
+XGBoost      | split 02 | RMSE: 65.596638
+XGBoost      | split 03 | RMSE: 70.429176
+XGBoost      | split 04 | RMSE: 65.284151
+XGBoost      | split 05 | RMSE: 68.972077
+LightGBM     | split 01 | RMSE: 63.964450
+LightGBM     | split 02 | RMSE: 62.671490
+LightGBM     | split 03 | RMSE: 66.002309
+LightGBM     | split 04 | RMSE: 60.569059
+LightGBM     | split 05 | RMSE: 63.875702
+CatBoost     | split 01 | RMSE: 62.547294
+CatBoost     | split 02 | RMSE: 59.992018
+CatBoost     | split 03 | RMSE: 60.661552
+CatBoost     | split 04 | RMSE: 57.475942
+CatBoost     | split 05 | RMSE: 60.690007
+TabPFN2.5    | split 01 | RMSE: 49.474707
+TabPFN2.5    | split 02 | RMSE: 44.883474
+TabPFN2.5    | split 03 | RMSE: 49.759520
+TabPFN2.5    | split 04 | RMSE: 45.754711
+TabPFN2.5    | split 05 | RMSE: 50.695661
+
+[7/20] 16_Jorgenson_Temp_Liq_regression.csv (Regression)
+  Using configured target column 'T_C' for '16_Jorgenson_Temp_Liq_regression'.
+  Excluding 1 configured column(s) from '16_Jorgenson_Temp_Liq_regression': ['Total_Liq']
+  X: (1782, 9), y: (1782,)
+LinReg       | split 01 | RMSE: 79.926693
+LinReg       | split 02 | RMSE: 78.651153
+LinReg       | split 03 | RMSE: 83.733181
+LinReg       | split 04 | RMSE: 82.910273
+LinReg       | split 05 | RMSE: 90.058874
+RandomForest | split 01 | RMSE: 57.591629
+RandomForest | split 02 | RMSE: 56.695527
+RandomForest | split 03 | RMSE: 60.059392
+RandomForest | split 04 | RMSE: 57.271670
+RandomForest | split 05 | RMSE: 68.118021
+MLP          | split 01 | RMSE: 87.975938
+MLP          | split 02 | RMSE: 84.778154
+MLP          | split 03 | RMSE: 88.410879
+MLP          | split 04 | RMSE: 91.408616
+MLP          | split 05 | RMSE: 94.785001
+SVR          | split 01 | RMSE: 127.503304
+SVR          | split 02 | RMSE: 125.267567
+SVR          | split 03 | RMSE: 129.858745
+SVR          | split 04 | RMSE: 133.572122
+SVR          | split 05 | RMSE: 137.250120
+XGBoost      | split 01 | RMSE: 59.002032
+XGBoost      | split 02 | RMSE: 56.823092
+XGBoost      | split 03 | RMSE: 60.781997
+XGBoost      | split 04 | RMSE: 57.046682
+XGBoost      | split 05 | RMSE: 64.863805
+LightGBM     | split 01 | RMSE: 55.515039
+LightGBM     | split 02 | RMSE: 57.898392
+LightGBM     | split 03 | RMSE: 57.222437
+LightGBM     | split 04 | RMSE: 55.756389
+LightGBM     | split 05 | RMSE: 66.300024
+CatBoost     | split 01 | RMSE: 55.749707
+CatBoost     | split 02 | RMSE: 54.249171
+CatBoost     | split 03 | RMSE: 53.135737
+CatBoost     | split 04 | RMSE: 51.751557
+CatBoost     | split 05 | RMSE: 60.000735
+TabPFN2.5    | split 01 | RMSE: 41.095199
+TabPFN2.5    | split 02 | RMSE: 41.569800
+TabPFN2.5    | split 03 | RMSE: 38.560882
+TabPFN2.5    | split 04 | RMSE: 38.800404
+TabPFN2.5    | split 05 | RMSE: 46.972058
+
+[8/20] 17_Pressure_Liq_regression.csv (Regression)
+  Using configured target column 'P_GPa' for '17_Pressure_Liq_regression'.
+  X: (850, 12), y: (850,)
+LinReg       | split 01 | RMSE: 0.776258
+LinReg       | split 02 | RMSE: 0.707313
+LinReg       | split 03 | RMSE: 0.657231
+LinReg       | split 04 | RMSE: 0.698157
+LinReg       | split 05 | RMSE: 0.669962
+RandomForest | split 01 | RMSE: 0.495018
+RandomForest | split 02 | RMSE: 0.433151
+RandomForest | split 03 | RMSE: 0.412369
+RandomForest | split 04 | RMSE: 0.436082
+RandomForest | split 05 | RMSE: 0.396931
+MLP          | split 01 | RMSE: 0.705451
+MLP          | split 02 | RMSE: 0.604704
+MLP          | split 03 | RMSE: 0.585675
+MLP          | split 04 | RMSE: 0.635436
+MLP          | split 05 | RMSE: 0.586403
+SVR          | split 01 | RMSE: 0.805936
+SVR          | split 02 | RMSE: 0.751916
+SVR          | split 03 | RMSE: 0.674473
+SVR          | split 04 | RMSE: 0.765135
+SVR          | split 05 | RMSE: 0.617882
+XGBoost      | split 01 | RMSE: 0.490737
+XGBoost      | split 02 | RMSE: 0.419946
+XGBoost      | split 03 | RMSE: 0.403993
+XGBoost      | split 04 | RMSE: 0.478156
+XGBoost      | split 05 | RMSE: 0.400403
+LightGBM     | split 01 | RMSE: 0.515997
+LightGBM     | split 02 | RMSE: 0.412427
+LightGBM     | split 03 | RMSE: 0.385517
+LightGBM     | split 04 | RMSE: 0.432520
+LightGBM     | split 05 | RMSE: 0.401804
+CatBoost     | split 01 | RMSE: 0.422781
+CatBoost     | split 02 | RMSE: 0.408009
+CatBoost     | split 03 | RMSE: 0.385513
+CatBoost     | split 04 | RMSE: 0.389448
+CatBoost     | split 05 | RMSE: 0.376860
+TabPFN2.5    | split 01 | RMSE: 0.294121
+TabPFN2.5    | split 02 | RMSE: 0.376502
+TabPFN2.5    | split 03 | RMSE: 0.261224
+TabPFN2.5    | split 04 | RMSE: 0.285936
+TabPFN2.5    | split 05 | RMSE: 0.281013
+
+[9/20] 18_Temp_Liq_regression.csv (Regression)
+  Using configured target column 'T_K' for '18_Temp_Liq_regression'.
+  X: (850, 12), y: (850,)
+LinReg       | split 01 | RMSE: 106.732290
+LinReg       | split 02 | RMSE: 91.844506
+LinReg       | split 03 | RMSE: 82.994307
+LinReg       | split 04 | RMSE: 85.005330
+LinReg       | split 05 | RMSE: 81.087737
+RandomForest | split 01 | RMSE: 66.135950
+RandomForest | split 02 | RMSE: 54.836834
+RandomForest | split 03 | RMSE: 54.037280
+RandomForest | split 04 | RMSE: 60.623988
+RandomForest | split 05 | RMSE: 57.063760
+MLP          | split 01 | RMSE: 154.615499
+MLP          | split 02 | RMSE: 127.778373
+MLP          | split 03 | RMSE: 127.777277
+MLP          | split 04 | RMSE: 123.494136
+MLP          | split 05 | RMSE: 116.697743
+SVR          | split 01 | RMSE: 160.737165
+SVR          | split 02 | RMSE: 155.485201
+SVR          | split 03 | RMSE: 148.421702
+SVR          | split 04 | RMSE: 149.923480
+SVR          | split 05 | RMSE: 135.518412
+XGBoost      | split 01 | RMSE: 61.257049
+XGBoost      | split 02 | RMSE: 51.984414
+XGBoost      | split 03 | RMSE: 53.756722
+XGBoost      | split 04 | RMSE: 56.214939
+XGBoost      | split 05 | RMSE: 55.902610
+LightGBM     | split 01 | RMSE: 63.048135
+LightGBM     | split 02 | RMSE: 51.030161
+LightGBM     | split 03 | RMSE: 49.755375
+LightGBM     | split 04 | RMSE: 59.628762
+LightGBM     | split 05 | RMSE: 56.251431
+CatBoost     | split 01 | RMSE: 56.003009
+CatBoost     | split 02 | RMSE: 48.542928
+CatBoost     | split 03 | RMSE: 47.441259
+CatBoost     | split 04 | RMSE: 54.004648
+CatBoost     | split 05 | RMSE: 51.238792
+TabPFN2.5    | split 01 | RMSE: 50.649372
+TabPFN2.5    | split 02 | RMSE: 41.801889
+TabPFN2.5    | split 03 | RMSE: 35.208231
+TabPFN2.5    | split 04 | RMSE: 44.185309
+TabPFN2.5    | split 05 | RMSE: 44.908713
+
+[10/20] 19_Pressure_Cpx_regression.csv (Regression)
+  Using configured target column 'P_GPa' for '19_Pressure_Cpx_regression'.
+  X: (850, 10), y: (850,)
+LinReg       | split 01 | RMSE: 0.587903
+LinReg       | split 02 | RMSE: 0.468195
+LinReg       | split 03 | RMSE: 0.494052
+LinReg       | split 04 | RMSE: 0.657520
+LinReg       | split 05 | RMSE: 0.437461
+RandomForest | split 01 | RMSE: 0.330447
+RandomForest | split 02 | RMSE: 0.292125
+RandomForest | split 03 | RMSE: 0.362688
+RandomForest | split 04 | RMSE: 0.408398
+RandomForest | split 05 | RMSE: 0.331109
+MLP          | split 01 | RMSE: 0.502154
+MLP          | split 02 | RMSE: 0.383182
+MLP          | split 03 | RMSE: 0.424005
+MLP          | split 04 | RMSE: 0.558466
+MLP          | split 05 | RMSE: 0.369313
+SVR          | split 01 | RMSE: 0.544981
+SVR          | split 02 | RMSE: 0.427107
+SVR          | split 03 | RMSE: 0.449370
+SVR          | split 04 | RMSE: 0.653935
+SVR          | split 05 | RMSE: 0.395710
+XGBoost      | split 01 | RMSE: 0.350078
+XGBoost      | split 02 | RMSE: 0.300344
+XGBoost      | split 03 | RMSE: 0.374559
+XGBoost      | split 04 | RMSE: 0.427677
+XGBoost      | split 05 | RMSE: 0.335664
+LightGBM     | split 01 | RMSE: 0.332604
+LightGBM     | split 02 | RMSE: 0.289530
+LightGBM     | split 03 | RMSE: 0.353138
+LightGBM     | split 04 | RMSE: 0.430858
+LightGBM     | split 05 | RMSE: 0.316429
+CatBoost     | split 01 | RMSE: 0.322525
+CatBoost     | split 02 | RMSE: 0.282466
+CatBoost     | split 03 | RMSE: 0.326369
+CatBoost     | split 04 | RMSE: 0.385989
+CatBoost     | split 05 | RMSE: 0.308023
+TabPFN2.5    | split 01 | RMSE: 0.271907
+TabPFN2.5    | split 02 | RMSE: 0.229358
+TabPFN2.5    | split 03 | RMSE: 0.294483
+TabPFN2.5    | split 04 | RMSE: 0.339555
+TabPFN2.5    | split 05 | RMSE: 0.262437
+Skipping 1_TE_Data_classification.csv: detected as classification (not regression)
+
+[12/20] 20_Temp_Cpx_regression.csv (Regression)
+  Using configured target column 'T_K' for '20_Temp_Cpx_regression'.
+  X: (850, 10), y: (850,)
+LinReg       | split 01 | RMSE: 106.071146
+LinReg       | split 02 | RMSE: 88.522203
+LinReg       | split 03 | RMSE: 93.150015
+LinReg       | split 04 | RMSE: 99.234787
+LinReg       | split 05 | RMSE: 91.253399
+RandomForest | split 01 | RMSE: 72.576538
+RandomForest | split 02 | RMSE: 65.963799
+RandomForest | split 03 | RMSE: 63.228826
+RandomForest | split 04 | RMSE: 82.647258
+RandomForest | split 05 | RMSE: 69.578402
+MLP          | split 01 | RMSE: 152.800450
+MLP          | split 02 | RMSE: 144.333908
+MLP          | split 03 | RMSE: 142.441016
+MLP          | split 04 | RMSE: 139.595006
+MLP          | split 05 | RMSE: 137.227126
+SVR          | split 01 | RMSE: 167.656955
+SVR          | split 02 | RMSE: 161.839580
+SVR          | split 03 | RMSE: 155.693908
+SVR          | split 04 | RMSE: 156.118824
+SVR          | split 05 | RMSE: 146.695899
+XGBoost      | split 01 | RMSE: 85.250211
+XGBoost      | split 02 | RMSE: 67.091683
+XGBoost      | split 03 | RMSE: 62.476683
+XGBoost      | split 04 | RMSE: 81.529188
+XGBoost      | split 05 | RMSE: 74.972188
+LightGBM     | split 01 | RMSE: 82.550707
+LightGBM     | split 02 | RMSE: 64.827573
+LightGBM     | split 03 | RMSE: 60.771350
+LightGBM     | split 04 | RMSE: 80.048499
+LightGBM     | split 05 | RMSE: 68.235739
+CatBoost     | split 01 | RMSE: 77.495807
+CatBoost     | split 02 | RMSE: 61.919816
+CatBoost     | split 03 | RMSE: 60.057417
+CatBoost     | split 04 | RMSE: 68.475860
+CatBoost     | split 05 | RMSE: 65.590790
+TabPFN2.5    | split 01 | RMSE: 69.711285
+TabPFN2.5    | split 02 | RMSE: 46.708192
+TabPFN2.5    | split 03 | RMSE: 44.547911
+TabPFN2.5    | split 04 | RMSE: 52.988138
+TabPFN2.5    | split 05 | RMSE: 54.913299
+Skipping 2_Labelled_dataset_MajorI_classification.csv: detected as classification (not regression)
+Skipping 3_Labelled_dataset_Trace_classification.csv: detected as classification (not regression)
+Skipping 4_zircon_trace_classification.csv: detected as classification (not regression)
+
+[16/20] 5_water_prediction_regression.csv (Regression)
+  Using configured target column 'H2O' for '5_water_prediction_regression'.
+  X: (1467, 22), y: (1467,)
+LinReg       | split 01 | RMSE: 0.110224
+LinReg       | split 02 | RMSE: 0.101990
+LinReg       | split 03 | RMSE: 0.100558
+LinReg       | split 04 | RMSE: 0.085028
+LinReg       | split 05 | RMSE: 0.095725
+RandomForest | split 01 | RMSE: 0.090082
+RandomForest | split 02 | RMSE: 0.083834
+RandomForest | split 03 | RMSE: 0.086703
+RandomForest | split 04 | RMSE: 0.070527
+RandomForest | split 05 | RMSE: 0.084342
+MLP          | split 01 | RMSE: 0.263404
+MLP          | split 02 | RMSE: 0.166715
+MLP          | split 03 | RMSE: 0.235169
+MLP          | split 04 | RMSE: 0.165544
+MLP          | split 05 | RMSE: 0.189721
+SVR          | split 01 | RMSE: 0.118273
+SVR          | split 02 | RMSE: 0.111901
+SVR          | split 03 | RMSE: 0.121515
+SVR          | split 04 | RMSE: 0.100579
+SVR          | split 05 | RMSE: 0.096567
+XGBoost      | split 01 | RMSE: 0.087815
+XGBoost      | split 02 | RMSE: 0.086906
+XGBoost      | split 03 | RMSE: 0.085851
+XGBoost      | split 04 | RMSE: 0.078200
+XGBoost      | split 05 | RMSE: 0.083111
+LightGBM     | split 01 | RMSE: 0.090441
+LightGBM     | split 02 | RMSE: 0.078817
+LightGBM     | split 03 | RMSE: 0.087948
+LightGBM     | split 04 | RMSE: 0.077710
+LightGBM     | split 05 | RMSE: 0.075795
+CatBoost     | split 01 | RMSE: 0.085502
+CatBoost     | split 02 | RMSE: 0.075975
+CatBoost     | split 03 | RMSE: 0.087581
+CatBoost     | split 04 | RMSE: 0.071488
+CatBoost     | split 05 | RMSE: 0.075335
+TabPFN2.5    | split 01 | RMSE: 0.062304
+TabPFN2.5    | split 02 | RMSE: 0.075964
+TabPFN2.5    | split 03 | RMSE: 0.072863
+TabPFN2.5    | split 04 | RMSE: 0.060368
+TabPFN2.5    | split 05 | RMSE: 0.068664
+Skipping 6_Volcano_Rock_classification.csv: detected as classification (not regression)
+
+[18/20] 7_Zironc_database_Dataset_1_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '7_Zironc_database_Dataset_1_regression'.
+  Excluding 3 configured column(s) from '7_Zironc_database_Dataset_1_regression': ['References', 'Detail', 'Type']
+  X: (6032, 20), y: (6032,)
+LinReg       | split 01 | RMSE: 881.831932
+LinReg       | split 02 | RMSE: 845.614814
+LinReg       | split 03 | RMSE: 870.859049
+LinReg       | split 04 | RMSE: 967.558312
+LinReg       | split 05 | RMSE: 924.795412
+RandomForest | split 01 | RMSE: 550.084123
+RandomForest | split 02 | RMSE: 547.997055
+RandomForest | split 03 | RMSE: 589.187731
+RandomForest | split 04 | RMSE: 588.329402
+RandomForest | split 05 | RMSE: 587.928100
+MLP          | split 01 | RMSE: 806.322353
+MLP          | split 02 | RMSE: 786.880499
+MLP          | split 03 | RMSE: 805.060063
+MLP          | split 04 | RMSE: 811.590241
+MLP          | split 05 | RMSE: 824.611003
+SVR          | split 01 | RMSE: 1012.500231
+SVR          | split 02 | RMSE: 951.640447
+SVR          | split 03 | RMSE: 1003.708038
+SVR          | split 04 | RMSE: 1017.212802
+SVR          | split 05 | RMSE: 1075.986351
+XGBoost      | split 01 | RMSE: 567.719464
+XGBoost      | split 02 | RMSE: 588.198958
+XGBoost      | split 03 | RMSE: 612.509051
+XGBoost      | split 04 | RMSE: 595.768567
+XGBoost      | split 05 | RMSE: 596.429050
+LightGBM     | split 01 | RMSE: 536.412950
+LightGBM     | split 02 | RMSE: 546.028527
+LightGBM     | split 03 | RMSE: 587.270287
+LightGBM     | split 04 | RMSE: 586.568750
+LightGBM     | split 05 | RMSE: 594.407029
+CatBoost     | split 01 | RMSE: 512.037338
+CatBoost     | split 02 | RMSE: 538.716222
+CatBoost     | split 03 | RMSE: 589.150844
+CatBoost     | split 04 | RMSE: 548.457545
+CatBoost     | split 05 | RMSE: 564.556499
+TabPFN2.5    | split 01 | RMSE: 279.635102
+TabPFN2.5    | split 02 | RMSE: 333.691102
+TabPFN2.5    | split 03 | RMSE: 364.568677
+TabPFN2.5    | split 04 | RMSE: 370.949346
+TabPFN2.5    | split 05 | RMSE: 339.868109
+
+[19/20] 8_Zironc_database_Dataset_2_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '8_Zironc_database_Dataset_2_regression'.
+  Excluding 2 configured column(s) from '8_Zironc_database_Dataset_2_regression': ['References', 'Sample name']
+  X: (733, 20), y: (733,)
+LinReg       | split 01 | RMSE: 34.604959
+LinReg       | split 02 | RMSE: 36.750008
+LinReg       | split 03 | RMSE: 38.606564
+LinReg       | split 04 | RMSE: 38.128088
+LinReg       | split 05 | RMSE: 37.308031
+RandomForest | split 01 | RMSE: 30.401303
+RandomForest | split 02 | RMSE: 33.362745
+RandomForest | split 03 | RMSE: 35.344998
+RandomForest | split 04 | RMSE: 33.416843
+RandomForest | split 05 | RMSE: 33.385866
+MLP          | split 01 | RMSE: 39.791345
+MLP          | split 02 | RMSE: 43.255851
+MLP          | split 03 | RMSE: 43.316102
+MLP          | split 04 | RMSE: 44.505259
+MLP          | split 05 | RMSE: 42.425487
+SVR          | split 01 | RMSE: 37.746817
+SVR          | split 02 | RMSE: 41.687807
+SVR          | split 03 | RMSE: 43.353609
+SVR          | split 04 | RMSE: 45.664806
+SVR          | split 05 | RMSE: 40.839496
+XGBoost      | split 01 | RMSE: 32.569419
+XGBoost      | split 02 | RMSE: 35.340924
+XGBoost      | split 03 | RMSE: 36.187047
+XGBoost      | split 04 | RMSE: 34.921671
+XGBoost      | split 05 | RMSE: 35.131561
+LightGBM     | split 01 | RMSE: 32.995057
+LightGBM     | split 02 | RMSE: 32.922173
+LightGBM     | split 03 | RMSE: 34.712453
+LightGBM     | split 04 | RMSE: 34.673329
+LightGBM     | split 05 | RMSE: 33.318326
+CatBoost     | split 01 | RMSE: 30.321423
+CatBoost     | split 02 | RMSE: 31.598899
+CatBoost     | split 03 | RMSE: 33.553341
+CatBoost     | split 04 | RMSE: 31.174577
+CatBoost     | split 05 | RMSE: 32.356833
+TabPFN2.5    | split 01 | RMSE: 25.901956
+TabPFN2.5    | split 02 | RMSE: 26.634128
+TabPFN2.5    | split 03 | RMSE: 24.898332
+TabPFN2.5    | split 04 | RMSE: 23.240850
+TabPFN2.5    | split 05 | RMSE: 29.695862
+
+[20/20] 9_Zironc_database_Dataset_3_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '9_Zironc_database_Dataset_3_regression'.
+  Excluding 2 configured column(s) from '9_Zironc_database_Dataset_3_regression': ['References', 'Sample name']
+  X: (65, 20), y: (65,)
+LinReg       | split 01 | RMSE: 173.318611
+LinReg       | split 02 | RMSE: 149.623391
+LinReg       | split 03 | RMSE: 249.723134
+LinReg       | split 04 | RMSE: 174.227902
+LinReg       | split 05 | RMSE: 196.248794
+RandomForest | split 01 | RMSE: 160.715423
+RandomForest | split 02 | RMSE: 127.798954
+RandomForest | split 03 | RMSE: 154.768643
+RandomForest | split 04 | RMSE: 145.465125
+RandomForest | split 05 | RMSE: 156.304027
+MLP          | split 01 | RMSE: 860.650547
+MLP          | split 02 | RMSE: 1121.767415
+MLP          | split 03 | RMSE: 890.152243
+MLP          | split 04 | RMSE: 1031.225153
+MLP          | split 05 | RMSE: 1244.532227
+SVR          | split 01 | RMSE: 203.017560
+SVR          | split 02 | RMSE: 58.520157
+SVR          | split 03 | RMSE: 137.488555
+SVR          | split 04 | RMSE: 171.698799
+SVR          | split 05 | RMSE: 93.211973
+XGBoost      | split 01 | RMSE: 452.305244
+XGBoost      | split 02 | RMSE: 199.801594
+XGBoost      | split 03 | RMSE: 333.783523
+XGBoost      | split 04 | RMSE: 157.307668
+XGBoost      | split 05 | RMSE: 312.896321
+LightGBM     | split 01 | RMSE: 169.186593
+LightGBM     | split 02 | RMSE: 129.034460
+LightGBM     | split 03 | RMSE: 106.066772
+LightGBM     | split 04 | RMSE: 141.103142
+LightGBM     | split 05 | RMSE: 98.357583
+CatBoost     | split 01 | RMSE: 167.880091
+CatBoost     | split 02 | RMSE: 126.192512
+CatBoost     | split 03 | RMSE: 102.486334
+CatBoost     | split 04 | RMSE: 151.755610
+CatBoost     | split 05 | RMSE: 99.135535
+TabPFN2.5    | split 01 | RMSE: 182.665398
+TabPFN2.5    | split 02 | RMSE: 106.181533
+TabPFN2.5    | split 03 | RMSE: 229.355442
+TabPFN2.5    | split 04 | RMSE: 150.871447
+TabPFN2.5    | split 05 | RMSE: 100.433545
+
+Regression results: 520 rows
+
+Saved raw results: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_combined_results.csv
+Total results: 800 rows across 20 datasets
+Tasks: {'regression': 520, 'classification': 280}
+
+============================================================
+CREATING RAW-METRIC BAR PLOTS (ROC-AUC / RMSE per dataset)
+============================================================
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved (classification): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved (classification): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_12_AutomaticRock_classification.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_13_Jorgenson_Liq_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_17_Pressure_Liq_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_18_Temp_Liq_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_19_Pressure_Cpx_regression.pdf
+Saved (classification): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_1_TE_Data_classification.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_20_Temp_Cpx_regression.pdf
+Saved (classification): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved (classification): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved (classification): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_4_zircon_trace_classification.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_5_water_prediction_regression.pdf
+Saved (classification): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_6_Volcano_Rock_classification.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved (regression): /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 raw-metric bar plots.
+
+============================================================
+NORMALIZING RESULTS (per dataset, per split)
+============================================================
+Saved normalized results: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/normalized_combined_results.csv
+
+============================================================
+CREATING AGGREGATE BAR PLOT (mean across datasets; error bars = SEM)
+============================================================
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/aggregate_barplot_ranked.pdf
+
+Method Rankings (mean ± SEM):
+  method_display      mean       sem  count
+7      TabPFN2.5  0.993101  0.004926     20
+0             CB  0.888823  0.024140     20
+4             RF  0.856455  0.029259     20
+8            XGB  0.830213  0.033378     20
+1           LGBM  0.798444  0.051188     20
+2         Linear  0.426329  0.073477     20
+5            SVM  0.328724  0.139109      7
+3            MLP  0.313983  0.062431     20
+6            SVR  0.217669  0.103449     13
+
+============================================================
+CREATING PER-DATASET BAR PLOTS (mean across splits; error bars = SEM)
+============================================================
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_12_AutomaticRock_classification.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_13_Jorgenson_Liq_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_17_Pressure_Liq_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_18_Temp_Liq_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_19_Pressure_Cpx_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_1_TE_Data_classification.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_20_Temp_Cpx_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_4_zircon_trace_classification.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_5_water_prediction_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_6_Volcano_Rock_classification.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 per-dataset bar plots
+
+============================================================
+SUMMARY STATISTICS BY TASK (mean ± SEM across datasets)
+============================================================
+              task        method      mean       std  count       sem
+6   classification     TabPFN2.5  0.987561  0.032909      7  0.012439
+0   classification      CatBoost  0.982426  0.028171      7  0.010648
+4   classification  RandomForest  0.979850  0.022886      7  0.008650
+7   classification       XGBoost  0.976213  0.034672      7  0.013105
+1   classification      LightGBM  0.807921  0.367360      7  0.138849
+3   classification           MLP  0.456706  0.367396      7  0.138862
+2   classification        LogReg  0.367583  0.376146      7  0.142170
+5   classification           SVM  0.328724  0.368048      7  0.139109
+14      regression     TabPFN2.5  0.996085  0.014117     13  0.003915
+8       regression      CatBoost  0.838421  0.100962     13  0.028002
+9       regression      LightGBM  0.793341  0.124161     13  0.034436
+12      regression  RandomForest  0.790012  0.114819     13  0.031845
+15      regression       XGBoost  0.751597  0.124697     13  0.034585
+10      regression        LinReg  0.457962  0.311648     13  0.086436
+11      regression           MLP  0.237133  0.194045     13  0.053818
+13      regression           SVR  0.217669  0.372989     13  0.103449
+
+============================================================
+CREATING BIG TABLE (dataset-level summary with ranks)
+============================================================
+Saved big table: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined/big_table_all_datasets.csv
+  Shape: (20, 35)
+  Columns: 35
+  Datasets: 20
+
+Done. Outputs in: /home/guptaa/anshul/geochem-benchmark/results/benchmark_outputs_combined
+End Time: Thu Jul  2 06:56:08 AM CEST 2026
+Job completed successfully!
