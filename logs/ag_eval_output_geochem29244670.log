@@ -1,8 +1,0 @@
-Job ID: 29244670
-Job Name: eval_pipeline
-Node: mlgpu13
-Start Time: Thu Jul  2 04:37:51 AM CEST 2026
-Working Directory: /home/guptaa/anshul/geochem-benchmark
-Python version: Python 3.10.12
-CUDA Available:...
-True

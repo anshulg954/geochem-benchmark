@@ -43,6 +43,11 @@ TARGET_COLUMNS = {
     "14_Jorgenson_Pressure_Cpx_regression": "P_kbar",
     "15_Jorgenson_Temp_Cpx_regression": "T_C",
     "16_Jorgenson_Temp_Liq_regression": "T_C",
+    "17_Pressure_Liq_regression": "P_GPa",   
+    "18_Temp_Liq_regression": "T_K",
+    "19_Pressure_Cpx_regression": "P_GPa",
+    "20_Temp_Cpx_regression": "T_K",
+
 }
 
 # ---------------------------------------------------------------------------
@@ -68,4 +73,9 @@ EXCLUDE_COLUMNS = {
     "14_Jorgenson_Pressure_Cpx_regression": ["Total_Cpx"],
     "15_Jorgenson_Temp_Cpx_regression": ["Total_Cpx"],
     "16_Jorgenson_Temp_Liq_regression": ["Total_Liq"],
+    "17_Pressure_Liq_regression": [],
+    "18_Temp_Liq_regression": [],
+    "19_Pressure_Cpx_regression": [],
+    "20_Temp_Cpx_regression": [],
+    
 }
