@@ -41,6 +41,47 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.svm import SVR
 from sklearn.neural_network import MLPRegressor
 
+# Dataset configuration from config.py.
+#   * TARGET_COLUMNS: maps dataset name -> target column name.
+#     (also accepts TARGETS / DATASET_TARGETS / config)
+#   * EXCLUDE_COLUMNS: maps dataset name -> list of feature columns to drop.
+#     (also accepts EXCLUDED_COLUMNS / DROP_COLUMNS)
+try:
+    import config as _cfg
+    TARGET_COLUMNS = (
+        getattr(_cfg, "TARGET_COLUMNS", None)
+        or getattr(_cfg, "TARGETS", None)
+        or getattr(_cfg, "DATASET_TARGETS", None)
+        or getattr(_cfg, "config", None)
+        or {}
+    )
+    if not isinstance(TARGET_COLUMNS, dict):
+        print(
+            "config.py found but no target-mapping dict "
+            "(TARGET_COLUMNS/TARGETS/DATASET_TARGETS/config); falling back to last column.",
+            file=sys.stderr,
+        )
+        TARGET_COLUMNS = {}
+
+    EXCLUDE_COLUMNS = (
+        getattr(_cfg, "EXCLUDE_COLUMNS", None)
+        or getattr(_cfg, "EXCLUDED_COLUMNS", None)
+        or getattr(_cfg, "DROP_COLUMNS", None)
+        or {}
+    )
+    if not isinstance(EXCLUDE_COLUMNS, dict):
+        print(
+            "config.py found but EXCLUDE_COLUMNS is not a dict; "
+            "no columns will be excluded.",
+            file=sys.stderr,
+        )
+        EXCLUDE_COLUMNS = {}
+except Exception as e:
+    TARGET_COLUMNS = {}
+    EXCLUDE_COLUMNS = {}
+    print(f"config.py not available ({e}); falling back to last column for targets "
+          f"and no column exclusions.", file=sys.stderr)
+
 # Optional backends
 HAVE_XGB = True
 try:
@@ -79,6 +120,74 @@ except Exception as e:
 # Configuration
 DATA_DIR = Path("/home/guptaa/anshul/geochem-benchmark/datasets/")
 OUT_DIR = Path("/home/guptaa/anshul/geochem-benchmark/results/")
+
+
+# -----------------------
+# Target column resolution
+# -----------------------
+
+def resolve_target_column(p: Path, df: pd.DataFrame) -> str:
+    """
+    Resolve the target column for a dataset using the config mapping.
+
+    Lookup order on TARGET_COLUMNS: file stem (e.g. 'foo'), then full file
+    name (e.g. 'foo.csv'). If neither is present, fall back to the last
+    column (the previous default behaviour) with a warning.
+
+    Raises KeyError if the configured target name is not actually a column
+    in the dataframe, so misconfigurations are caught loudly rather than
+    silently using the wrong target.
+    """
+    target = TARGET_COLUMNS.get(p.stem, TARGET_COLUMNS.get(p.name))
+    if target is None:
+        target = df.columns[-1]
+        print(
+            f"  No target configured for '{p.stem}' in config.py; "
+            f"falling back to last column '{target}'."
+        )
+        return target
+
+    if target not in df.columns:
+        raise KeyError(
+            f"Configured target column '{target}' for dataset '{p.stem}' "
+            f"not found in CSV. Available columns: {list(df.columns)}"
+        )
+    print(f"  Using configured target column '{target}' for '{p.stem}'.")
+    return target
+
+
+def resolve_excluded_columns(p: Path, columns) -> List[str]:
+    """
+    Resolve the list of feature columns to exclude for a dataset using the
+    EXCLUDE_COLUMNS config mapping.
+
+    Lookup order on EXCLUDE_COLUMNS: file stem (e.g. 'foo'), then full file
+    name (e.g. 'foo.csv'). A single string is accepted and treated as a
+    one-element list.
+
+    Returns the subset of configured columns that actually exist in the
+    dataframe. Columns listed in config but not present in the CSV are
+    reported and skipped rather than raising (so a config shared across a
+    varying set of datasets doesn't crash the run).
+    """
+    excluded = EXCLUDE_COLUMNS.get(p.stem, EXCLUDE_COLUMNS.get(p.name))
+    if not excluded:
+        return []
+
+    if isinstance(excluded, str):
+        excluded = [excluded]
+    excluded = list(excluded)
+
+    present = [c for c in excluded if c in columns]
+    missing = [c for c in excluded if c not in columns]
+    if missing:
+        print(
+            f"  Warning: configured excluded columns not found in '{p.stem}' "
+            f"(skipped): {missing}"
+        )
+    if present:
+        print(f"  Excluding {len(present)} configured column(s) from '{p.stem}': {present}")
+    return present
 
 # -----------------------
 # Estimator factories
@@ -310,7 +419,7 @@ def evaluate_classification(
         df = pd.read_csv(p)
         df.replace({"": np.nan, "NA": np.nan, "N/A": np.nan}, inplace=True)
         
-        target_col = df.columns[-1]
+        target_col = resolve_target_column(p, df)
         
         if max_rows is not None and df.shape[0] > max_rows:
             y_temp = df[target_col]
@@ -354,6 +463,12 @@ def evaluate_classification(
             large_classes = True
         
         X = df.drop(columns=[target_col])
+
+        # Drop any configured excluded feature columns for this dataset
+        cols_to_exclude = resolve_excluded_columns(p, X.columns)
+        if cols_to_exclude:
+            X = X.drop(columns=cols_to_exclude)
+
         if max_columns is not None and X.shape[1] > max_columns:
             print(f"Skipping {p.name}: more than {max_columns} columns.")
             continue
@@ -451,7 +566,7 @@ def evaluate_regression(
         df = pd.read_csv(p)
         df.replace({"": np.nan, "NA": np.nan, "N/A": np.nan}, inplace=True)
         
-        target_col = df.columns[-1]
+        target_col = resolve_target_column(p, df)
         
         # Drop rows with missing target
         df = df.dropna(subset=[target_col])
@@ -474,6 +589,12 @@ def evaluate_regression(
             continue
         
         X = df.drop(columns=[target_col])
+
+        # Drop any configured excluded feature columns for this dataset
+        cols_to_exclude = resolve_excluded_columns(p, X.columns)
+        if cols_to_exclude:
+            X = X.drop(columns=cols_to_exclude)
+
         if max_columns is not None and X.shape[1] > max_columns:
             print(f"Skipping {p.name}: more than {max_columns} columns.")
             continue
