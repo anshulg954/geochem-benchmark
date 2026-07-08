@@ -105,17 +105,33 @@ except Exception as e:
     print("CatBoost not available:", e, file=sys.stderr)
 
 HAVE_TABPFNv2 = False
-HAVE_TABPFN = True
+HAVE_TABPFN = True      # TabPFN 2.5
+HAVE_TABPFN3 = True     # TabPFN 3.0
 HAVE_REAL_TABPFN = False
 try:
     from tabpfn import TabPFNClassifier, TabPFNRegressor
     from tabpfn_extensions.many_class import ManyClassClassifier
     from tabpfn.constants import ModelVersion
+    # Version pinning requires the specific enum members to exist in the
+    # installed tabpfn build. TabPFN-3 is the package default from v8.x on;
+    # older installs may lack ModelVersion.V3 (and very old ones V2_5).
+    HAVE_TABPFN = hasattr(ModelVersion, "V2_5")
+    HAVE_TABPFN3 = hasattr(ModelVersion, "V3")
+    if not HAVE_TABPFN:
+        print("Installed tabpfn has no ModelVersion.V2_5; TabPFN2.5 disabled.", file=sys.stderr)
+    if not HAVE_TABPFN3:
+        print("Installed tabpfn has no ModelVersion.V3; TabPFN3.0 disabled. "
+              "Upgrade with `pip install -U tabpfn`.", file=sys.stderr)
 except Exception as e:
     HAVE_TABPFNv2 = False
     HAVE_TABPFN = False
+    HAVE_TABPFN3 = False
     HAVE_REAL_TABPFN = False
-    print("TabPFN2.5 not available:", e, file=sys.stderr)
+    print("TabPFN not available:", e, file=sys.stderr)
+
+# TabPFN native multi-class limits (above these, wrap with ManyClassClassifier).
+TABPFN25_MAX_CLASSES = 10
+TABPFN3_MAX_CLASSES = 160
 
 # Configuration
 DATA_DIR = Path("/home/guptaa/anshul/geochem-benchmark/datasets/")
@@ -193,7 +209,30 @@ def resolve_excluded_columns(p: Path, columns) -> List[str]:
 # Estimator factories
 # -----------------------
 
-def make_classifier(name: str, multiclass: bool = False):
+def _build_tabpfn(cls, version):
+    """
+    Instantiate a TabPFN estimator (classifier or regressor) pinned to a
+    specific ModelVersion.
+
+    Version pinning matters because TabPFN-3 is the package default from v8.x
+    onward: a bare TabPFNClassifier()/TabPFNRegressor() would silently give
+    3.0, so both 2.5 and 3.0 must be requested explicitly to compare them.
+
+    Config knobs (device / random_state / fit_mode / memory_saving_mode /
+    ignore_pretraining_limits) are forwarded to create_default_for_version,
+    which passes them through to the constructor.
+    """
+    return cls.create_default_for_version(
+        version,
+        device=("cuda" if torch.cuda.is_available() else "cpu"),
+        random_state=42,
+        ignore_pretraining_limits=True,
+        fit_mode="low_memory",
+        memory_saving_mode=True,
+    )
+
+
+def make_classifier(name: str, n_classes: int | None = None):
     if name == "LogReg":
         return LogisticRegression(random_state=42, n_jobs=-1)
     if name == "KNN":
@@ -213,20 +252,28 @@ def make_classifier(name: str, multiclass: bool = False):
     if name == "TabPFNv2" and HAVE_TABPFNv2:
         return TabPFNClassifier.create_default_for_version(ModelVersion.V2, ignore_pretraining_limits=True)
     if name == "TabPFN2.5" and HAVE_TABPFN:
-        clf = TabPFNClassifier(
-            device=("cuda" if torch.cuda.is_available() else "cpu"),
-            random_state=42,
-            ignore_pretraining_limits=True,
-            fit_mode="low_memory",
-            memory_saving_mode=True
-        )
-        if multiclass:
+        clf = _build_tabpfn(TabPFNClassifier, ModelVersion.V2_5)
+        # TabPFN-2.5 natively supports up to TABPFN25_MAX_CLASSES classes;
+        # wrap beyond that with the many-class extension.
+        if n_classes is not None and n_classes > TABPFN25_MAX_CLASSES:
             return ManyClassClassifier(
-                    estimator=clf,
-                    alphabet_size=10,  # TabPFN supports up to 10 classes by default
-                    n_estimators_redundancy=4,  # Increase redundancy for better stability
-                    random_state=42,
-                )
+                estimator=clf,
+                alphabet_size=TABPFN25_MAX_CLASSES,
+                n_estimators_redundancy=4,  # Increase redundancy for better stability
+                random_state=42,
+            )
+        return clf
+    if name == "TabPFN3.0" and HAVE_TABPFN3:
+        clf = _build_tabpfn(TabPFNClassifier, ModelVersion.V3)
+        # TabPFN-3 handles many-class natively up to TABPFN3_MAX_CLASSES;
+        # only wrap for higher-cardinality targets.
+        if n_classes is not None and n_classes > TABPFN3_MAX_CLASSES:
+            return ManyClassClassifier(
+                estimator=clf,
+                alphabet_size=TABPFN3_MAX_CLASSES,
+                n_estimators_redundancy=4,
+                random_state=42,
+            )
         return clf
     return None
 
@@ -250,13 +297,9 @@ def make_regressor(name: str):
     if name == "TabPFNv2" and HAVE_TABPFNv2:
         return TabPFNRegressor.create_default_for_version(ModelVersion.V2, ignore_pretraining_limits=True)
     if name == "TabPFN2.5" and HAVE_TABPFN:
-        return TabPFNRegressor(
-            device=("cuda" if torch.cuda.is_available() else "cpu"),
-            random_state=42,
-            ignore_pretraining_limits=True,
-            fit_mode="low_memory",
-            memory_saving_mode=True
-        )
+        return _build_tabpfn(TabPFNRegressor, ModelVersion.V2_5)
+    if name == "TabPFN3.0" and HAVE_TABPFN3:
+        return _build_tabpfn(TabPFNRegressor, ModelVersion.V3)
     return None
 
 def available_classification_models() -> List[str]:
@@ -266,6 +309,7 @@ def available_classification_models() -> List[str]:
     if HAVE_CATBOOST: names.append("CatBoost")
     if HAVE_TABPFNv2: names.append("TabPFNv2")
     if HAVE_TABPFN: names.append("TabPFN2.5")
+    if HAVE_TABPFN3: names.append("TabPFN3.0")
     if HAVE_REAL_TABPFN: names.append("RealTabPFN")
     return names
 
@@ -276,6 +320,7 @@ def available_regression_models() -> List[str]:
     if HAVE_CATBOOST: names.append("CatBoost")
     if HAVE_TABPFNv2: names.append("TabPFNv2")
     if HAVE_TABPFN: names.append("TabPFN2.5")
+    if HAVE_TABPFN3: names.append("TabPFN3.0")
     if HAVE_REAL_TABPFN: names.append("RealTabPFN")
     return names
 
@@ -457,10 +502,11 @@ def evaluate_classification(
             print(f"Skipping {p.name}: less than 2 unique values in target.")
             continue
         
-        large_classes = False
-        if len(np.unique(y)) > 10:
-            print(f" Warning: More than 10 classes ({len(np.unique(y))}). TabPFN2.5 will use ManyClassClassifier wrapper.")
-            large_classes = True
+        n_classes = int(len(np.unique(y)))
+        if n_classes > TABPFN25_MAX_CLASSES:
+            print(f"  Note: {n_classes} classes. TabPFN2.5 wraps with ManyClassClassifier "
+                  f"above {TABPFN25_MAX_CLASSES}; TabPFN3.0 handles up to "
+                  f"{TABPFN3_MAX_CLASSES} natively.")
         
         X = df.drop(columns=[target_col])
 
@@ -478,12 +524,12 @@ def evaluate_classification(
 
 
         for name in models:
-            est = make_classifier(name, multiclass=large_classes)
+            est = make_classifier(name, n_classes=n_classes)
             if est is None:
                 print(f"Skipping {name}: not available.")
                 continue
             
-            if name in ["TabPFNv2", "TabPFN2.5", "RealTabPFN"]:
+            if name in ["TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"]:
                 pre = build_preprocessor_for_tabpfn()
             else:
                 pre = build_preprocessor_for_others(
@@ -608,7 +654,7 @@ def evaluate_regression(
                 print(f"Skipping {name}: not available.")
                 continue
             
-            if name in ["TabPFNv2", "TabPFN2.5", "RealTabPFN"]:
+            if name in ["TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"]:
                 pre = build_preprocessor_for_tabpfn()
             else:
                 pre = build_preprocessor_for_others(
@@ -725,6 +771,7 @@ def create_aggregate_barplot(df_normalized: pd.DataFrame, out_png: Path):
         "CatBoost": "CB",
         "TabPFNv2": "TabPFNv2",
         "TabPFN2.5": "TabPFN2.5",
+        "TabPFN3.0": "TabPFN3.0",
         "RealTabPFN": "Real-TabPFN-2.5",
         "KNN": "KNN",
         "MLP": "MLP",
@@ -751,7 +798,7 @@ def create_aggregate_barplot(df_normalized: pd.DataFrame, out_png: Path):
     x = np.arange(len(methods_disp))
 
     # Highlight TabPFN / RealTabPFN by raw method name
-    highlight = {"TabPFNv2", "TabPFN2.5", "RealTabPFN"}
+    highlight = {"TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"}
     colors = ["#101075" if m in highlight else "#1f77b4" for m in methods_raw]
 
     bars = ax.bar(
@@ -813,6 +860,7 @@ def create_per_dataset_barplots(df_normalized: pd.DataFrame, out_dir: Path):
         "CatBoost": "CB",
         "TabPFNv2": "TabPFNv2",
         "TabPFN2.5": "TabPFN2.5",
+        "TabPFN3.0": "TabPFN3.0",
         "RealTabPFN": "Real-TabPFN-2.5",
         "KNN": "KNN",
         "MLP": "MLP",
@@ -856,7 +904,7 @@ def create_per_dataset_barplots(df_normalized: pd.DataFrame, out_dir: Path):
         x = np.arange(len(methods_disp))
         
         # Highlight TabPFN / RealTabPFN
-        highlight = {"TabPFNv2", "TabPFN2.5", "RealTabPFN"}
+        highlight = {"TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"}
         colors = ["#101075" if m in highlight else "#1f77b4" for m in methods_raw]
         
         bars = ax.bar(
