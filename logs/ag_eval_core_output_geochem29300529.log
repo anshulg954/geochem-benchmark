@@ -1,0 +1,443 @@
+Job ID: 29300529
+Job Name: eval_core
+Node: mlgpu13
+Start Time: Fri Jul 24 02:06:02 AM CEST 2026
+Working Directory: /work/dlclarge1/guptaa-geochem/geochem-benchmark
+Python version: Python 3.12.3
+CUDA Available:...
+True
+Starting evaluation pipeline (core pass)...
+============================================================
+GEOCHEM BENCHMARK
+============================================================
+============================================================
+CORE COMPOSITIONAL BENCHMARK
+============================================================
+Loaded cached results: 1305 rows across 18 dataset(s) from /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_combined_results.csv
+
+============================================================
+CLASSIFICATION EVALUATION
+============================================================
+Skipping 10_Zironc_database_Dataset_4_regression.csv: detected as regression (not classification)
+
+[2/20] 11_Lubbers23_major_trace_volcano_classification.csv (Classification)
+  Using configured target column 'volcano' for '11_Lubbers23_major_trace_volcano_classification'.
+  Note: 18 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  Using group column 'group_eruption' for '11_Lubbers23_major_trace_volcano_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '11_Lubbers23_major_trace_volcano_classification': ['group_eruption']
+  X: (1718, 43), y: (1718,)
+LogReg       | random  | split 01 | ROC AUC: 0.9066 | Train Sum: 1179506 | Test Sum: 295397
+LogReg       | random  | split 02 | ROC AUC: 0.9019 | Train Sum: 1179841 | Test Sum: 295062
+LogReg       | random  | split 03 | ROC AUC: 0.9194 | Train Sum: 1177374 | Test Sum: 297529
+LogReg       | random  | split 04 | ROC AUC: 0.9231 | Train Sum: 1182095 | Test Sum: 292808
+LogReg       | random  | split 05 | ROC AUC: 0.9144 | Train Sum: 1180796 | Test Sum: 294107
+LogReg       | grouped | split 01 | ROC AUC: 0.8055 | Train Sum: 1172328 | Test Sum: 302575
+LogReg       | grouped | split 02 | ROC AUC: 0.7272 | Train Sum: 1279469 | Test Sum: 195434
+LogReg       | grouped | split 03 | ROC AUC: 0.9194 | Train Sum: 1144853 | Test Sum: 330050
+LogReg       | grouped | split 04 | ROC AUC: 0.7786 | Train Sum: 1116695 | Test Sum: 358208
+LogReg       | grouped | split 05 | ROC AUC: 0.8366 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1315 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+RandomForest | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+RandomForest | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+RandomForest | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+RandomForest | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+RandomForest | grouped | split 01 | ROC AUC: 0.9998 | Train Sum: 1172328 | Test Sum: 302575
+RandomForest | grouped | split 02 | ROC AUC: 0.9999 | Train Sum: 1279469 | Test Sum: 195434
+RandomForest | grouped | split 03 | ROC AUC: 0.9792 | Train Sum: 1144853 | Test Sum: 330050
+RandomForest | grouped | split 04 | ROC AUC: 0.9519 | Train Sum: 1116695 | Test Sum: 358208
+RandomForest | grouped | split 05 | ROC AUC: 0.9943 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1325 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.8798 | Train Sum: 1179506 | Test Sum: 295397
+SVM          | random  | split 02 | ROC AUC: 0.8951 | Train Sum: 1179841 | Test Sum: 295062
+SVM          | random  | split 03 | ROC AUC: 0.8998 | Train Sum: 1177374 | Test Sum: 297529
+SVM          | random  | split 04 | ROC AUC: 0.9027 | Train Sum: 1182095 | Test Sum: 292808
+SVM          | random  | split 05 | ROC AUC: 0.8907 | Train Sum: 1180796 | Test Sum: 294107
+SVM          | grouped | split 01 | ROC AUC: 0.6731 | Train Sum: 1172328 | Test Sum: 302575
+SVM          | grouped | split 02 | ROC AUC: 0.8314 | Train Sum: 1279469 | Test Sum: 195434
+SVM          | grouped | split 03 | ROC AUC: 0.8359 | Train Sum: 1144853 | Test Sum: 330050
+SVM          | grouped | split 04 | ROC AUC: 0.8186 | Train Sum: 1116695 | Test Sum: 358208
+SVM          | grouped | split 05 | ROC AUC: 0.8780 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1335 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.4602 | Train Sum: 1179506 | Test Sum: 295397
+MLP          | random  | split 02 | ROC AUC: 0.4410 | Train Sum: 1179841 | Test Sum: 295062
+MLP          | random  | split 03 | ROC AUC: 0.4802 | Train Sum: 1177374 | Test Sum: 297529
+MLP          | random  | split 04 | ROC AUC: 0.4447 | Train Sum: 1182095 | Test Sum: 292808
+MLP          | random  | split 05 | ROC AUC: 0.4807 | Train Sum: 1180796 | Test Sum: 294107
+MLP          | grouped | split 01 | ROC AUC: 0.5915 | Train Sum: 1172328 | Test Sum: 302575
+MLP          | grouped | split 02 | ROC AUC: 0.7222 | Train Sum: 1279469 | Test Sum: 195434
+MLP          | grouped | split 03 | ROC AUC: 0.6728 | Train Sum: 1144853 | Test Sum: 330050
+MLP          | grouped | split 04 | ROC AUC: 0.5431 | Train Sum: 1116695 | Test Sum: 358208
+MLP          | grouped | split 05 | ROC AUC: 0.6844 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1345 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+XGBoost      | random  | split 02 | ROC AUC: 0.9999 | Train Sum: 1179841 | Test Sum: 295062
+XGBoost      | random  | split 03 | ROC AUC: 0.9996 | Train Sum: 1177374 | Test Sum: 297529
+XGBoost      | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+XGBoost      | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+XGBoost      | grouped | split 01 | ROC AUC: 0.9487 | Train Sum: 1172328 | Test Sum: 302575
+  [checkpoint] saved 6 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1351 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+LightGBM     | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+LightGBM     | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+LightGBM     | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+LightGBM     | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+LightGBM     | grouped | split 01 | ROC AUC: 0.9606 | Train Sum: 1172328 | Test Sum: 302575
+LightGBM     | grouped | split 02 | ROC AUC: 0.9949 | Train Sum: 1279469 | Test Sum: 195434
+LightGBM     | grouped | split 03 | ROC AUC: 0.9394 | Train Sum: 1144853 | Test Sum: 330050
+LightGBM     | grouped | split 04 | ROC AUC: 0.9300 | Train Sum: 1116695 | Test Sum: 358208
+LightGBM     | grouped | split 05 | ROC AUC: 0.9783 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1361 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+CatBoost     | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+CatBoost     | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+CatBoost     | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+CatBoost     | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+CatBoost     | grouped | split 01 | ROC AUC: 1.0000 | Train Sum: 1172328 | Test Sum: 302575
+CatBoost     | grouped | split 02 | ROC AUC: 1.0000 | Train Sum: 1279469 | Test Sum: 195434
+CatBoost     | grouped | split 03 | ROC AUC: 0.9999 | Train Sum: 1144853 | Test Sum: 330050
+CatBoost     | grouped | split 04 | ROC AUC: 0.9509 | Train Sum: 1116695 | Test Sum: 358208
+CatBoost     | grouped | split 05 | ROC AUC: 0.9958 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1371 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabPFN2.5    | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabPFN2.5    | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabPFN2.5    | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabPFN2.5    | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+TabPFN2.5    | grouped | split 01 | ROC AUC: 1.0000 | Train Sum: 1172328 | Test Sum: 302575
+TabPFN2.5    | grouped | split 02 | ROC AUC: 1.0000 | Train Sum: 1279469 | Test Sum: 195434
+TabPFN2.5    | grouped | split 03 | ROC AUC: 1.0000 | Train Sum: 1144853 | Test Sum: 330050
+TabPFN2.5    | grouped | split 04 | ROC AUC: 0.9477 | Train Sum: 1116695 | Test Sum: 358208
+TabPFN2.5    | grouped | split 05 | ROC AUC: 0.9950 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1381 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabPFN3.0    | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabPFN3.0    | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabPFN3.0    | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabPFN3.0    | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+TabPFN3.0    | grouped | split 01 | ROC AUC: 1.0000 | Train Sum: 1172328 | Test Sum: 302575
+TabPFN3.0    | grouped | split 02 | ROC AUC: 1.0000 | Train Sum: 1279469 | Test Sum: 195434
+TabPFN3.0    | grouped | split 03 | ROC AUC: 0.9947 | Train Sum: 1144853 | Test Sum: 330050
+TabPFN3.0    | grouped | split 04 | ROC AUC: 0.9746 | Train Sum: 1116695 | Test Sum: 358208
+TabPFN3.0    | grouped | split 05 | ROC AUC: 0.9976 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1391 total on disk)
+Skipping 12_AutomaticRock_classification.csv: all 9 model(s) already in cached results.
+Skipping 13_Jorgenson_Liq_regression.csv: detected as regression (not classification)
+Skipping 14_Jorgenson_Pressure_Cpx_regression.csv: detected as regression (not classification)
+Skipping 15_Jorgenson_Temp_Cpx_regression.csv: detected as regression (not classification)
+Skipping 16_Jorgenson_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 17_Pressure_Liq_regression.csv: detected as regression (not classification)
+Skipping 18_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 19_Pressure_Cpx_regression.csv: detected as regression (not classification)
+Skipping 1_TE_Data_classification.csv: all 9 model(s) already in cached results.
+Skipping 20_Temp_Cpx_regression.csv: detected as regression (not classification)
+Skipping 2_Labelled_dataset_MajorI_classification.csv: all 9 model(s) already in cached results.
+Skipping 3_Labelled_dataset_Trace_classification.csv: all 9 model(s) already in cached results.
+
+[15/20] 4_zircon_trace_classification.csv (Classification)
+  Using configured target column 'Rock_Name' for '4_zircon_trace_classification'.
+  Note: 11 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  Using group column 'group_ref' for '4_zircon_trace_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '4_zircon_trace_classification': ['group_ref']
+  X: (7995, 31), y: (7995,)
+LogReg       | random  | split 01 | ROC AUC: 0.8048 | Train Sum: 25555909 | Test Sum: 6400106
+LogReg       | random  | split 02 | ROC AUC: 0.8142 | Train Sum: 25685345 | Test Sum: 6270670
+LogReg       | random  | split 03 | ROC AUC: 0.7967 | Train Sum: 25521098 | Test Sum: 6434917
+LogReg       | random  | split 04 | ROC AUC: 0.7921 | Train Sum: 25556601 | Test Sum: 6399414
+LogReg       | random  | split 05 | ROC AUC: 0.8055 | Train Sum: 25505107 | Test Sum: 6450908
+LogReg       | grouped | split 01 | ROC AUC: 0.5973 | Train Sum: 23761872 | Test Sum: 8194143
+LogReg       | grouped | split 02 | ROC AUC: 0.7140 | Train Sum: 26350132 | Test Sum: 5605883
+LogReg       | grouped | split 03 | ROC AUC: 0.7135 | Train Sum: 25655289 | Test Sum: 6300726
+LogReg       | grouped | split 04 | ROC AUC: 0.7367 | Train Sum: 26758532 | Test Sum: 5197483
+LogReg       | grouped | split 05 | ROC AUC: 0.6695 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1401 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9864 | Train Sum: 25555909 | Test Sum: 6400106
+RandomForest | random  | split 02 | ROC AUC: 0.9888 | Train Sum: 25685345 | Test Sum: 6270670
+RandomForest | random  | split 03 | ROC AUC: 0.9898 | Train Sum: 25521098 | Test Sum: 6434917
+RandomForest | random  | split 04 | ROC AUC: 0.9877 | Train Sum: 25556601 | Test Sum: 6399414
+RandomForest | random  | split 05 | ROC AUC: 0.9888 | Train Sum: 25505107 | Test Sum: 6450908
+RandomForest | grouped | split 01 | ROC AUC: 0.6505 | Train Sum: 23761872 | Test Sum: 8194143
+RandomForest | grouped | split 02 | ROC AUC: 0.8271 | Train Sum: 26350132 | Test Sum: 5605883
+RandomForest | grouped | split 03 | ROC AUC: 0.8637 | Train Sum: 25655289 | Test Sum: 6300726
+RandomForest | grouped | split 04 | ROC AUC: 0.8358 | Train Sum: 26758532 | Test Sum: 5197483
+RandomForest | grouped | split 05 | ROC AUC: 0.7037 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1411 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.8383 | Train Sum: 25555909 | Test Sum: 6400106
+SVM          | random  | split 02 | ROC AUC: 0.8318 | Train Sum: 25685345 | Test Sum: 6270670
+SVM          | random  | split 03 | ROC AUC: 0.8300 | Train Sum: 25521098 | Test Sum: 6434917
+SVM          | random  | split 04 | ROC AUC: 0.8330 | Train Sum: 25556601 | Test Sum: 6399414
+SVM          | random  | split 05 | ROC AUC: 0.8419 | Train Sum: 25505107 | Test Sum: 6450908
+SVM          | grouped | split 01 | ROC AUC: 0.5486 | Train Sum: 23761872 | Test Sum: 8194143
+SVM          | grouped | split 02 | ROC AUC: 0.7649 | Train Sum: 26350132 | Test Sum: 5605883
+SVM          | grouped | split 03 | ROC AUC: 0.6727 | Train Sum: 25655289 | Test Sum: 6300726
+SVM          | grouped | split 04 | ROC AUC: 0.7044 | Train Sum: 26758532 | Test Sum: 5197483
+SVM          | grouped | split 05 | ROC AUC: 0.6287 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1421 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.8897 | Train Sum: 25555909 | Test Sum: 6400106
+MLP          | random  | split 02 | ROC AUC: 0.8793 | Train Sum: 25685345 | Test Sum: 6270670
+MLP          | random  | split 03 | ROC AUC: 0.8943 | Train Sum: 25521098 | Test Sum: 6434917
+MLP          | random  | split 04 | ROC AUC: 0.8919 | Train Sum: 25556601 | Test Sum: 6399414
+MLP          | random  | split 05 | ROC AUC: 0.8991 | Train Sum: 25505107 | Test Sum: 6450908
+MLP          | grouped | split 01 | ROC AUC: 0.5238 | Train Sum: 23761872 | Test Sum: 8194143
+MLP          | grouped | split 02 | ROC AUC: 0.7540 | Train Sum: 26350132 | Test Sum: 5605883
+MLP          | grouped | split 03 | ROC AUC: 0.7041 | Train Sum: 25655289 | Test Sum: 6300726
+MLP          | grouped | split 04 | ROC AUC: 0.7124 | Train Sum: 26758532 | Test Sum: 5197483
+MLP          | grouped | split 05 | ROC AUC: 0.6764 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1431 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9909 | Train Sum: 25555909 | Test Sum: 6400106
+XGBoost      | random  | split 02 | ROC AUC: 0.9909 | Train Sum: 25685345 | Test Sum: 6270670
+XGBoost      | random  | split 03 | ROC AUC: 0.9906 | Train Sum: 25521098 | Test Sum: 6434917
+XGBoost      | random  | split 04 | ROC AUC: 0.9899 | Train Sum: 25556601 | Test Sum: 6399414
+XGBoost      | random  | split 05 | ROC AUC: 0.9907 | Train Sum: 25505107 | Test Sum: 6450908
+XGBoost      | grouped | split 01 | ROC AUC: 0.6553 | Train Sum: 23761872 | Test Sum: 8194143
+XGBoost      | grouped | split 02 | ROC AUC: 0.8207 | Train Sum: 26350132 | Test Sum: 5605883
+XGBoost      | grouped | split 03 | ROC AUC: 0.8570 | Train Sum: 25655289 | Test Sum: 6300726
+XGBoost      | grouped | split 04 | ROC AUC: 0.8106 | Train Sum: 26758532 | Test Sum: 5197483
+XGBoost      | grouped | split 05 | ROC AUC: 0.6984 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1441 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9914 | Train Sum: 25555909 | Test Sum: 6400106
+LightGBM     | random  | split 02 | ROC AUC: 0.9902 | Train Sum: 25685345 | Test Sum: 6270670
+LightGBM     | random  | split 03 | ROC AUC: 0.9908 | Train Sum: 25521098 | Test Sum: 6434917
+LightGBM     | random  | split 04 | ROC AUC: 0.9888 | Train Sum: 25556601 | Test Sum: 6399414
+LightGBM     | random  | split 05 | ROC AUC: 0.9902 | Train Sum: 25505107 | Test Sum: 6450908
+LightGBM     | grouped | split 01 | ROC AUC: 0.6427 | Train Sum: 23761872 | Test Sum: 8194143
+LightGBM     | grouped | split 02 | ROC AUC: 0.8154 | Train Sum: 26350132 | Test Sum: 5605883
+LightGBM     | grouped | split 03 | ROC AUC: 0.8321 | Train Sum: 25655289 | Test Sum: 6300726
+LightGBM     | grouped | split 04 | ROC AUC: 0.8044 | Train Sum: 26758532 | Test Sum: 5197483
+LightGBM     | grouped | split 05 | ROC AUC: 0.7029 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1451 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 0.9911 | Train Sum: 25555909 | Test Sum: 6400106
+CatBoost     | random  | split 02 | ROC AUC: 0.9912 | Train Sum: 25685345 | Test Sum: 6270670
+CatBoost     | random  | split 03 | ROC AUC: 0.9906 | Train Sum: 25521098 | Test Sum: 6434917
+CatBoost     | random  | split 04 | ROC AUC: 0.9896 | Train Sum: 25556601 | Test Sum: 6399414
+CatBoost     | random  | split 05 | ROC AUC: 0.9899 | Train Sum: 25505107 | Test Sum: 6450908
+CatBoost     | grouped | split 01 | ROC AUC: 0.7119 | Train Sum: 23761872 | Test Sum: 8194143
+CatBoost     | grouped | split 02 | ROC AUC: 0.8887 | Train Sum: 26350132 | Test Sum: 5605883
+CatBoost     | grouped | split 03 | ROC AUC: 0.8493 | Train Sum: 25655289 | Test Sum: 6300726
+CatBoost     | grouped | split 04 | ROC AUC: 0.8110 | Train Sum: 26758532 | Test Sum: 5197483
+CatBoost     | grouped | split 05 | ROC AUC: 0.7729 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1461 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 0.9962 | Train Sum: 25555909 | Test Sum: 6400106
+TabPFN2.5    | random  | split 02 | ROC AUC: 0.9971 | Train Sum: 25685345 | Test Sum: 6270670
+TabPFN2.5    | random  | split 03 | ROC AUC: 0.9971 | Train Sum: 25521098 | Test Sum: 6434917
+TabPFN2.5    | random  | split 04 | ROC AUC: 0.9962 | Train Sum: 25556601 | Test Sum: 6399414
+TabPFN2.5    | random  | split 05 | ROC AUC: 0.9971 | Train Sum: 25505107 | Test Sum: 6450908
+TabPFN2.5    | grouped | split 01 | ROC AUC: 0.6449 | Train Sum: 23761872 | Test Sum: 8194143
+TabPFN2.5    | grouped | split 02 | ROC AUC: 0.7932 | Train Sum: 26350132 | Test Sum: 5605883
+TabPFN2.5    | grouped | split 03 | ROC AUC: 0.8382 | Train Sum: 25655289 | Test Sum: 6300726
+TabPFN2.5    | grouped | split 04 | ROC AUC: 0.8595 | Train Sum: 26758532 | Test Sum: 5197483
+TabPFN2.5    | grouped | split 05 | ROC AUC: 0.6915 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1471 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 0.9975 | Train Sum: 25555909 | Test Sum: 6400106
+TabPFN3.0    | random  | split 02 | ROC AUC: 0.9978 | Train Sum: 25685345 | Test Sum: 6270670
+TabPFN3.0    | random  | split 03 | ROC AUC: 0.9983 | Train Sum: 25521098 | Test Sum: 6434917
+TabPFN3.0    | random  | split 04 | ROC AUC: 0.9976 | Train Sum: 25556601 | Test Sum: 6399414
+TabPFN3.0    | random  | split 05 | ROC AUC: 0.9981 | Train Sum: 25505107 | Test Sum: 6450908
+TabPFN3.0    | grouped | split 01 | ROC AUC: 0.6410 | Train Sum: 23761872 | Test Sum: 8194143
+TabPFN3.0    | grouped | split 02 | ROC AUC: 0.7462 | Train Sum: 26350132 | Test Sum: 5605883
+TabPFN3.0    | grouped | split 03 | ROC AUC: 0.7991 | Train Sum: 25655289 | Test Sum: 6300726
+TabPFN3.0    | grouped | split 04 | ROC AUC: 0.8346 | Train Sum: 26758532 | Test Sum: 5197483
+TabPFN3.0    | grouped | split 05 | ROC AUC: 0.6207 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1481 total on disk)
+Skipping 5_water_prediction_regression.csv: detected as regression (not classification)
+Skipping 6_Volcano_Rock_classification.csv: all 9 model(s) already in cached results.
+Skipping 7_Zironc_database_Dataset_1_regression.csv: detected as regression (not classification)
+Skipping 8_Zironc_database_Dataset_2_regression.csv: detected as regression (not classification)
+Skipping 9_Zironc_database_Dataset_3_regression.csv: detected as regression (not classification)
+
+Classification results: 176 new rows
+
+============================================================
+REGRESSION EVALUATION
+============================================================
+Skipping 10_Zironc_database_Dataset_4_regression.csv: all 9 model(s) already in cached results.
+Skipping 11_Lubbers23_major_trace_volcano_classification.csv: detected as classification (not regression)
+Skipping 12_AutomaticRock_classification.csv: detected as classification (not regression)
+Skipping 13_Jorgenson_Liq_regression.csv: all 9 model(s) already in cached results.
+Skipping 14_Jorgenson_Pressure_Cpx_regression.csv: all 9 model(s) already in cached results.
+Skipping 15_Jorgenson_Temp_Cpx_regression.csv: all 9 model(s) already in cached results.
+Skipping 16_Jorgenson_Temp_Liq_regression.csv: all 9 model(s) already in cached results.
+Skipping 17_Pressure_Liq_regression.csv: all 9 model(s) already in cached results.
+Skipping 18_Temp_Liq_regression.csv: all 9 model(s) already in cached results.
+Skipping 19_Pressure_Cpx_regression.csv: all 9 model(s) already in cached results.
+Skipping 1_TE_Data_classification.csv: detected as classification (not regression)
+Skipping 20_Temp_Cpx_regression.csv: all 9 model(s) already in cached results.
+Skipping 2_Labelled_dataset_MajorI_classification.csv: detected as classification (not regression)
+Skipping 3_Labelled_dataset_Trace_classification.csv: detected as classification (not regression)
+Skipping 4_zircon_trace_classification.csv: detected as classification (not regression)
+Skipping 5_water_prediction_regression.csv: all 9 model(s) already in cached results.
+Skipping 6_Volcano_Rock_classification.csv: detected as classification (not regression)
+Skipping 7_Zironc_database_Dataset_1_regression.csv: all 9 model(s) already in cached results.
+Skipping 8_Zironc_database_Dataset_2_regression.csv: all 9 model(s) already in cached results.
+Skipping 9_Zironc_database_Dataset_3_regression.csv: all 9 model(s) already in cached results.
+
+Regression results: 0 new rows
+
+Total results: 1481 rows across 20 datasets
+Tasks: {'regression': 1035, 'classification': 446}
+
+Saved leakage-gap report: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/leakage_gap_report.csv
+Relative gap = (random_score - grouped_score) / |grouped_score|, by (dataset, method) — positive means random-CV overstated performance:
+split_type                                       ds  ... gap_relative
+0            7_Zironc_database_Dataset_1_regression  ...     0.560814
+1            7_Zironc_database_Dataset_1_regression  ...     0.473192
+2           10_Zironc_database_Dataset_4_regression  ...     0.371668
+3                     4_zircon_trace_classification  ...     0.370095
+4            7_Zironc_database_Dataset_1_regression  ...     0.327040
+5                     4_zircon_trace_classification  ...     0.321496
+6            7_Zironc_database_Dataset_1_regression  ...     0.310637
+7                     4_zircon_trace_classification  ...     0.303847
+8                     4_zircon_trace_classification  ...     0.302166
+9            7_Zironc_database_Dataset_1_regression  ...     0.296776
+10           7_Zironc_database_Dataset_1_regression  ...     0.296453
+11           7_Zironc_database_Dataset_1_regression  ...     0.294207
+12                    4_zircon_trace_classification  ...     0.289156
+13                    4_zircon_trace_classification  ...     0.273312
+14          10_Zironc_database_Dataset_4_regression  ...     0.271400
+15                    4_zircon_trace_classification  ...     0.257803
+16          10_Zironc_database_Dataset_4_regression  ...     0.249650
+17          10_Zironc_database_Dataset_4_regression  ...     0.238418
+18                 15_Jorgenson_Temp_Cpx_regression  ...     0.228839
+19                    4_zircon_trace_classification  ...     0.227758
+
+[20 rows x 7 columns]
+
+28 (dataset, method) pairs show a relative gap > 15% — likely leakage-dominated, per TabArena/GeochemArena practice:
+split_type                                       ds        method  gap_relative
+0            7_Zironc_database_Dataset_1_regression     TabPFN3.0      0.560814
+1            7_Zironc_database_Dataset_1_regression     TabPFN2.5      0.473192
+2           10_Zironc_database_Dataset_4_regression        LinReg      0.371668
+3                     4_zircon_trace_classification     TabPFN3.0      0.370095
+4            7_Zironc_database_Dataset_1_regression        LinReg      0.327040
+5                     4_zircon_trace_classification           MLP      0.321496
+6            7_Zironc_database_Dataset_1_regression      CatBoost      0.310637
+7                     4_zircon_trace_classification      LightGBM      0.303847
+8                     4_zircon_trace_classification     TabPFN2.5      0.302166
+9            7_Zironc_database_Dataset_1_regression       XGBoost      0.296776
+10           7_Zironc_database_Dataset_1_regression      LightGBM      0.296453
+11           7_Zironc_database_Dataset_1_regression  RandomForest      0.294207
+12                    4_zircon_trace_classification       XGBoost      0.289156
+13                    4_zircon_trace_classification  RandomForest      0.273312
+14          10_Zironc_database_Dataset_4_regression     TabPFN2.5      0.271400
+15                    4_zircon_trace_classification           SVM      0.257803
+16          10_Zironc_database_Dataset_4_regression     TabPFN3.0      0.249650
+17          10_Zironc_database_Dataset_4_regression           SVR      0.238418
+18                 15_Jorgenson_Temp_Cpx_regression     TabPFN2.5      0.228839
+19                    4_zircon_trace_classification      CatBoost      0.227758
+
+============================================================
+CREATING RAW-METRIC BAR PLOTS (ROC-AUC / RMSE per dataset)
+============================================================
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_12_AutomaticRock_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_13_Jorgenson_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_17_Pressure_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_18_Temp_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_19_Pressure_Cpx_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_1_TE_Data_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_20_Temp_Cpx_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_4_zircon_trace_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_5_water_prediction_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_6_Volcano_Rock_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 raw-metric bar plots.
+
+============================================================
+NORMALIZING RESULTS (per dataset, per split)
+============================================================
+Saved normalized results: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/normalized_combined_results.csv
+
+============================================================
+CREATING AGGREGATE BAR PLOT (mean across datasets; error bars = SEM)
+============================================================
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/aggregate_barplot_ranked.pdf
+
+Method Rankings (mean ± SEM):
+  method_display      mean       sem  count
+8      TabPFN3.0  0.954875  0.027608     20
+7      TabPFN2.5  0.944278  0.016830     20
+0             CB  0.889855  0.021549     20
+4             RF  0.840229  0.028131     20
+1           LGBM  0.784330  0.049992     20
+9            XGB  0.783979  0.035510     20
+2         Linear  0.417267  0.072636     20
+5            SVM  0.335898  0.125552      7
+3            MLP  0.316811  0.061972     20
+6            SVR  0.262622  0.103205     13
+
+============================================================
+CREATING PER-DATASET BAR PLOTS (mean across splits; error bars = SEM)
+============================================================
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_12_AutomaticRock_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_13_Jorgenson_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_17_Pressure_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_18_Temp_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_19_Pressure_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_1_TE_Data_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_20_Temp_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_4_zircon_trace_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_5_water_prediction_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_6_Volcano_Rock_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 per-dataset bar plots
+
+============================================================
+SUMMARY STATISTICS BY TASK (mean ± SEM across datasets)
+============================================================
+              task        method      mean       std  count       sem
+0   classification      CatBoost  0.966768  0.031909      7  0.012060
+6   classification     TabPFN2.5  0.935101  0.116362      7  0.043981
+4   classification  RandomForest  0.934233  0.086599      7  0.032731
+7   classification     TabPFN3.0  0.914918  0.200765      7  0.075882
+8   classification       XGBoost  0.912498  0.105317      7  0.039806
+1   classification      LightGBM  0.768060  0.357780      7  0.135228
+3   classification           MLP  0.432781  0.357781      7  0.135229
+5   classification           SVM  0.335898  0.332181      7  0.125552
+2   classification        LogReg  0.325515  0.367732      7  0.138989
+16      regression     TabPFN3.0  0.976391  0.050500     13  0.014006
+15      regression     TabPFN2.5  0.949219  0.046083     13  0.012781
+9       regression      CatBoost  0.848440  0.094269     13  0.026146
+10      regression      LightGBM  0.793091  0.122071     13  0.033856
+13      regression  RandomForest  0.789612  0.115668     13  0.032080
+17      regression       XGBoost  0.714776  0.139866     13  0.038792
+11      regression        LinReg  0.466672  0.303159     13  0.084081
+14      regression           SVR  0.262622  0.372112     13  0.103205
+12      regression           MLP  0.254366  0.213410     13  0.059189
+
+============================================================
+CREATING BIG TABLE (dataset-level summary with ranks)
+============================================================
+Saved big table: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/big_table_all_datasets.csv
+  Shape: (20, 40)
+  Columns: 40
+  Datasets: 20
+
+General benchmark caveats:
+  [13-16] Same 1782 experiments feed all four Jorgenson tasks; do not treat as four independent datasets when aggregating benchmark scores.
+  [17-20] Same 850 rows feed all four tasks (Liq pair 17/18, Cpx pair 19/20).
+  [21_rruff_mineral_raw_classification] CAUTION: 257 classes after rare-class filtering; TabPFN2.5/3.0 wrap with ManyClassClassifier at this cardinality, which is very slow (a prior full run stalled >23h on this dataset alone). Consider capping models for this track.
+  [22_rruff_mineral_preprocess_classification] CAUTION: high class cardinality, same TabPFN many-class slowdown risk as dataset 21.
+  [23_mlrod_classification] CAUTION: MLROD is CC BY-NC licensed — do not redistribute/publish results derived from it without checking license terms. Also large (130k spectra, 16 classes); check runtime budget.
+
+Done. Outputs in: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined
+End Time: Fri Jul 24 03:00:44 AM CEST 2026
+Job completed successfully!

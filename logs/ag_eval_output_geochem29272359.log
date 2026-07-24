@@ -1,0 +1,110 @@
+Job ID: 29272359
+Job Name: eval_pipeline
+Node: mlgpu13
+Start Time: Thu Jul  9 01:01:53 PM CEST 2026
+Working Directory: /work/dlclarge1/guptaa-geochem/geochem-benchmark
+Python version: Python 3.10.12
+CUDA Available:...
+True
+Starting evaluation pipeline...
+============================================================
+COMBINED CLASSIFICATION AND REGRESSION BENCHMARK
+============================================================
+
+============================================================
+CLASSIFICATION EVALUATION
+============================================================
+Skipping 10_Zironc_database_Dataset_4_regression.csv: detected as regression (not classification)
+
+[2/23] 11_Lubbers23_major_trace_volcano_classification.csv (Classification)
+  Using configured target column 'volcano' for '11_Lubbers23_major_trace_volcano_classification'.
+  Note: 18 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  Warning: configured excluded columns not found in '11_Lubbers23_major_trace_volcano_classification' (skipped): ['Al2O3std', 'FeOTTstd', 'MnOOstd', 'MgOOstd', 'CaOOstd', 'Na2OOstd', 'K2OOstd', 'P2O5std', 'Clstd', 'Totalstd']
+  Excluding 35 configured column(s) from '11_Lubbers23_major_trace_volcano_classification': ['Si_std%', '7Li_std', '31P_std', '43Ca_std', '45Sc_std', '47Ti_std', '51V_std', '55Mn_std', '65Cu_std', '66Zn_std', '85Rb_std', '88Sr_std', '89Y_std', '90Zr_std', '93Nb_std', '133Cs_std', '137Ba_std', '139La_std', '140Ce_std', '141Pr_std', '146Nd_std', '147Sm_std', '153Eu_std', '157Gd_std', '163Dy_std', '166Er_std', '172Yb_std', '178Hf_std', '181Ta_std', '208Pb_std', '232Th_std', '238U_std', 'Total', 'SiO2_std', 'TiO2_std']
+  X: (1718, 54), y: (1718,)
+LogReg       | split 01 | ROC AUC: 0.9060 | Train Sum: 1179506 | Test Sum: 295397
+LogReg       | split 02 | ROC AUC: 0.9015 | Train Sum: 1179841 | Test Sum: 295062
+LogReg       | split 03 | ROC AUC: 0.9193 | Train Sum: 1177374 | Test Sum: 297529
+LogReg       | split 04 | ROC AUC: 0.9227 | Train Sum: 1182095 | Test Sum: 292808
+LogReg       | split 05 | ROC AUC: 0.9150 | Train Sum: 1180796 | Test Sum: 294107
+RandomForest | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+RandomForest | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+RandomForest | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+RandomForest | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+RandomForest | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+SVM          | split 01 | ROC AUC: 0.8808 | Train Sum: 1179506 | Test Sum: 295397
+SVM          | split 02 | ROC AUC: 0.8939 | Train Sum: 1179841 | Test Sum: 295062
+SVM          | split 03 | ROC AUC: 0.9032 | Train Sum: 1177374 | Test Sum: 297529
+SVM          | split 04 | ROC AUC: 0.8973 | Train Sum: 1182095 | Test Sum: 292808
+SVM          | split 05 | ROC AUC: 0.8915 | Train Sum: 1180796 | Test Sum: 294107
+MLP          | split 01 | ROC AUC: 0.7246 | Train Sum: 1179506 | Test Sum: 295397
+MLP          | split 02 | ROC AUC: 0.7821 | Train Sum: 1179841 | Test Sum: 295062
+MLP          | split 03 | ROC AUC: 0.7123 | Train Sum: 1177374 | Test Sum: 297529
+MLP          | split 04 | ROC AUC: 0.7163 | Train Sum: 1182095 | Test Sum: 292808
+MLP          | split 05 | ROC AUC: 0.7470 | Train Sum: 1180796 | Test Sum: 294107
+XGBoost      | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+XGBoost      | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+XGBoost      | split 03 | ROC AUC: 0.9999 | Train Sum: 1177374 | Test Sum: 297529
+XGBoost      | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+XGBoost      | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+LightGBM     | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+LightGBM     | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+LightGBM     | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+LightGBM     | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+LightGBM     | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+CatBoost     | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+CatBoost     | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+CatBoost     | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+CatBoost     | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+CatBoost     | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+TabPFN2.5    | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabPFN2.5    | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabPFN2.5    | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabPFN2.5    | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabPFN2.5    | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+TabPFN3.0    | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabPFN3.0    | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabPFN3.0    | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabPFN3.0    | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabPFN3.0    | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+
+[3/23] 12_AutomaticRock_classification.csv (Classification)
+  Using configured target column 'Rock_name' for '12_AutomaticRock_classification'.
+Sampled 50000 rows (Stratified).
+  Note: 15 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  X: (50000, 12), y: (50000,)
+LogReg       | split 01 | ROC AUC: 0.9959 | Train Sum: 1001900156 | Test Sum: 248074844
+LogReg       | split 02 | ROC AUC: 0.9962 | Train Sum: 1000854923 | Test Sum: 249120077
+LogReg       | split 03 | ROC AUC: 0.9966 | Train Sum: 997954763 | Test Sum: 252020237
+LogReg       | split 04 | ROC AUC: 0.9966 | Train Sum: 1000357800 | Test Sum: 249617200
+LogReg       | split 05 | ROC AUC: 0.9968 | Train Sum: 998832358 | Test Sum: 251142642
+RandomForest | split 01 | ROC AUC: 1.0000 | Train Sum: 1001900156 | Test Sum: 248074844
+RandomForest | split 02 | ROC AUC: 0.9999 | Train Sum: 1000854923 | Test Sum: 249120077
+RandomForest | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+RandomForest | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+RandomForest | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+SVM          | split 01 | ROC AUC: 0.9999 | Train Sum: 1001900156 | Test Sum: 248074844
+SVM          | split 02 | ROC AUC: 0.9999 | Train Sum: 1000854923 | Test Sum: 249120077
+SVM          | split 03 | ROC AUC: 0.9999 | Train Sum: 997954763 | Test Sum: 252020237
+SVM          | split 04 | ROC AUC: 0.9999 | Train Sum: 1000357800 | Test Sum: 249617200
+SVM          | split 05 | ROC AUC: 0.9999 | Train Sum: 998832358 | Test Sum: 251142642
+MLP          | split 01 | ROC AUC: 1.0000 | Train Sum: 1001900156 | Test Sum: 248074844
+MLP          | split 02 | ROC AUC: 1.0000 | Train Sum: 1000854923 | Test Sum: 249120077
+MLP          | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+MLP          | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+MLP          | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+XGBoost      | split 01 | ROC AUC: 0.9999 | Train Sum: 1001900156 | Test Sum: 248074844
+XGBoost      | split 02 | ROC AUC: 1.0000 | Train Sum: 1000854923 | Test Sum: 249120077
+XGBoost      | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+XGBoost      | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+XGBoost      | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642
+LightGBM     | split 01 | ROC AUC: 0.6491 | Train Sum: 1001900156 | Test Sum: 248074844
+LightGBM     | split 02 | ROC AUC: 0.8996 | Train Sum: 1000854923 | Test Sum: 249120077
+LightGBM     | split 03 | ROC AUC: 0.8310 | Train Sum: 997954763 | Test Sum: 252020237
+LightGBM     | split 04 | ROC AUC: 0.8088 | Train Sum: 1000357800 | Test Sum: 249617200
+LightGBM     | split 05 | ROC AUC: 0.7661 | Train Sum: 998832358 | Test Sum: 251142642
+CatBoost     | split 01 | ROC AUC: 1.0000 | Train Sum: 1001900156 | Test Sum: 248074844
+CatBoost     | split 02 | ROC AUC: 1.0000 | Train Sum: 1000854923 | Test Sum: 249120077
+CatBoost     | split 03 | ROC AUC: 1.0000 | Train Sum: 997954763 | Test Sum: 252020237
+CatBoost     | split 04 | ROC AUC: 1.0000 | Train Sum: 1000357800 | Test Sum: 249617200
+CatBoost     | split 05 | ROC AUC: 1.0000 | Train Sum: 998832358 | Test Sum: 251142642

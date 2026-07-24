@@ -29,3 +29,11 @@ run_eval.slurm
 run_eval_core.slurm
 run_eval_spectral.slurm
 catboost_info/
+
+geochem-benchmark-datasets-spectral/
+
+# Original spectral CSVs are too large for GitHub (mlrod alone is 4.2GB,
+# exceeds the 100MB hard per-file limit) -- caused a failed push once already.
+datasets/21_rruff_mineral_raw_classification.csv
+datasets/22_rruff_mineral_preprocess_classification.csv
+datasets/23_mlrod_classification.csv

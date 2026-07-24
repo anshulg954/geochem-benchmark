@@ -1,0 +1,1926 @@
+Job ID: 29300378
+Job Name: eval_core
+Node: mlgpu13
+Start Time: Thu Jul 23 10:43:22 PM CEST 2026
+Working Directory: /work/dlclarge1/guptaa-geochem/geochem-benchmark
+Python version: Python 3.12.3
+CUDA Available:...
+True
+Starting evaluation pipeline (core pass)...
+============================================================
+GEOCHEM BENCHMARK
+============================================================
+============================================================
+CORE COMPOSITIONAL BENCHMARK
+============================================================
+
+============================================================
+CLASSIFICATION EVALUATION
+============================================================
+Skipping 10_Zironc_database_Dataset_4_regression.csv: detected as regression (not classification)
+
+[2/20] 11_Lubbers23_major_trace_volcano_classification.csv (Classification)
+  Using configured target column 'volcano' for '11_Lubbers23_major_trace_volcano_classification'.
+  Note: 18 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  Using group column 'group_eruption' for '11_Lubbers23_major_trace_volcano_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '11_Lubbers23_major_trace_volcano_classification': ['group_eruption']
+  X: (1718, 43), y: (1718,)
+LogReg       | random  | split 01 | ROC AUC: 0.9066 | Train Sum: 1179506 | Test Sum: 295397
+LogReg       | random  | split 02 | ROC AUC: 0.9019 | Train Sum: 1179841 | Test Sum: 295062
+LogReg       | random  | split 03 | ROC AUC: 0.9194 | Train Sum: 1177374 | Test Sum: 297529
+LogReg       | random  | split 04 | ROC AUC: 0.9231 | Train Sum: 1182095 | Test Sum: 292808
+LogReg       | random  | split 05 | ROC AUC: 0.9144 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (5 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+RandomForest | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+RandomForest | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+RandomForest | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+RandomForest | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (10 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.8798 | Train Sum: 1179506 | Test Sum: 295397
+SVM          | random  | split 02 | ROC AUC: 0.8951 | Train Sum: 1179841 | Test Sum: 295062
+SVM          | random  | split 03 | ROC AUC: 0.8998 | Train Sum: 1177374 | Test Sum: 297529
+SVM          | random  | split 04 | ROC AUC: 0.9027 | Train Sum: 1182095 | Test Sum: 292808
+SVM          | random  | split 05 | ROC AUC: 0.8907 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (15 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.4602 | Train Sum: 1179506 | Test Sum: 295397
+MLP          | random  | split 02 | ROC AUC: 0.4410 | Train Sum: 1179841 | Test Sum: 295062
+MLP          | random  | split 03 | ROC AUC: 0.4802 | Train Sum: 1177374 | Test Sum: 297529
+MLP          | random  | split 04 | ROC AUC: 0.4447 | Train Sum: 1182095 | Test Sum: 292808
+MLP          | random  | split 05 | ROC AUC: 0.4807 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (20 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+XGBoost      | random  | split 02 | ROC AUC: 0.9999 | Train Sum: 1179841 | Test Sum: 295062
+XGBoost      | random  | split 03 | ROC AUC: 0.9996 | Train Sum: 1177374 | Test Sum: 297529
+XGBoost      | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+XGBoost      | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (25 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9999 | Train Sum: 1179506 | Test Sum: 295397
+LightGBM     | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+LightGBM     | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+LightGBM     | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+LightGBM     | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (30 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+CatBoost     | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+CatBoost     | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+CatBoost     | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+CatBoost     | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (35 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabPFN2.5    | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabPFN2.5    | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabPFN2.5    | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabPFN2.5    | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (40 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabPFN3.0    | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabPFN3.0    | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabPFN3.0    | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabPFN3.0    | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+  [checkpoint] saved 5 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (45 total on disk)
+
+[3/20] 12_AutomaticRock_classification.csv (Classification)
+  Using configured target column 'Rock_name' for '12_AutomaticRock_classification'.
+Sampled 50000 rows (Stratified).
+  Note: 15 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  X: (50000, 10), y: (50000,)
+LogReg       | random  | split 01 | ROC AUC: 0.9943 | Train Sum: 1000579823 | Test Sum: 249395177
+LogReg       | random  | split 02 | ROC AUC: 0.9951 | Train Sum: 1000071538 | Test Sum: 249903462
+LogReg       | random  | split 03 | ROC AUC: 0.9956 | Train Sum: 999379764 | Test Sum: 250595236
+LogReg       | random  | split 04 | ROC AUC: 0.9953 | Train Sum: 1000131555 | Test Sum: 249843445
+LogReg       | random  | split 05 | ROC AUC: 0.9958 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (50 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9999 | Train Sum: 1000579823 | Test Sum: 249395177
+RandomForest | random  | split 02 | ROC AUC: 0.9999 | Train Sum: 1000071538 | Test Sum: 249903462
+RandomForest | random  | split 03 | ROC AUC: 0.9999 | Train Sum: 999379764 | Test Sum: 250595236
+RandomForest | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1000131555 | Test Sum: 249843445
+RandomForest | random  | split 05 | ROC AUC: 0.9999 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (55 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.9998 | Train Sum: 1000579823 | Test Sum: 249395177
+SVM          | random  | split 02 | ROC AUC: 0.9998 | Train Sum: 1000071538 | Test Sum: 249903462
+SVM          | random  | split 03 | ROC AUC: 0.9999 | Train Sum: 999379764 | Test Sum: 250595236
+SVM          | random  | split 04 | ROC AUC: 0.9998 | Train Sum: 1000131555 | Test Sum: 249843445
+SVM          | random  | split 05 | ROC AUC: 0.9999 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (60 total on disk)
+MLP          | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1000579823 | Test Sum: 249395177
+MLP          | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1000071538 | Test Sum: 249903462
+MLP          | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 999379764 | Test Sum: 250595236
+MLP          | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1000131555 | Test Sum: 249843445
+MLP          | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (65 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9999 | Train Sum: 1000579823 | Test Sum: 249395177
+XGBoost      | random  | split 02 | ROC AUC: 0.9999 | Train Sum: 1000071538 | Test Sum: 249903462
+XGBoost      | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 999379764 | Test Sum: 250595236
+XGBoost      | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1000131555 | Test Sum: 249843445
+XGBoost      | random  | split 05 | ROC AUC: 0.9999 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (70 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.8361 | Train Sum: 1000579823 | Test Sum: 249395177
+LightGBM     | random  | split 02 | ROC AUC: 0.6749 | Train Sum: 1000071538 | Test Sum: 249903462
+LightGBM     | random  | split 03 | ROC AUC: 0.8397 | Train Sum: 999379764 | Test Sum: 250595236
+LightGBM     | random  | split 04 | ROC AUC: 0.7759 | Train Sum: 1000131555 | Test Sum: 249843445
+LightGBM     | random  | split 05 | ROC AUC: 0.7247 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (75 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1000579823 | Test Sum: 249395177
+CatBoost     | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1000071538 | Test Sum: 249903462
+CatBoost     | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 999379764 | Test Sum: 250595236
+CatBoost     | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1000131555 | Test Sum: 249843445
+CatBoost     | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (80 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1000579823 | Test Sum: 249395177
+TabPFN2.5    | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1000071538 | Test Sum: 249903462
+TabPFN2.5    | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 999379764 | Test Sum: 250595236
+TabPFN2.5    | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1000131555 | Test Sum: 249843445
+TabPFN2.5    | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (85 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1000579823 | Test Sum: 249395177
+TabPFN3.0    | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1000071538 | Test Sum: 249903462
+TabPFN3.0    | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 999379764 | Test Sum: 250595236
+TabPFN3.0    | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1000131555 | Test Sum: 249843445
+TabPFN3.0    | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (90 total on disk)
+Skipping 13_Jorgenson_Liq_regression.csv: detected as regression (not classification)
+Skipping 14_Jorgenson_Pressure_Cpx_regression.csv: detected as regression (not classification)
+Skipping 15_Jorgenson_Temp_Cpx_regression.csv: detected as regression (not classification)
+Skipping 16_Jorgenson_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 17_Pressure_Liq_regression.csv: detected as regression (not classification)
+Skipping 18_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 19_Pressure_Cpx_regression.csv: detected as regression (not classification)
+
+[11/20] 1_TE_Data_classification.csv (Classification)
+  Using configured target column 'Label' for '1_TE_Data_classification'.
+  Using group column 'group_deposit' for '1_TE_Data_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '1_TE_Data_classification': ['group_deposit']
+  X: (3632, 12), y: (3632,)
+LogReg       | random  | split 01 | ROC AUC: 0.8779 | Train Sum: 5282041 | Test Sum: 1311855
+LogReg       | random  | split 02 | ROC AUC: 0.8692 | Train Sum: 5283570 | Test Sum: 1310326
+LogReg       | random  | split 03 | ROC AUC: 0.8813 | Train Sum: 5278948 | Test Sum: 1314948
+LogReg       | random  | split 04 | ROC AUC: 0.8717 | Train Sum: 5269679 | Test Sum: 1324217
+LogReg       | random  | split 05 | ROC AUC: 0.8815 | Train Sum: 5261346 | Test Sum: 1332550
+LogReg       | grouped | split 01 | ROC AUC: 0.7078 | Train Sum: 5379107 | Test Sum: 1214789
+LogReg       | grouped | split 02 | ROC AUC: 0.8585 | Train Sum: 5468640 | Test Sum: 1125256
+LogReg       | grouped | split 03 | ROC AUC: 0.6942 | Train Sum: 5032648 | Test Sum: 1561248
+LogReg       | grouped | split 04 | ROC AUC: 0.8203 | Train Sum: 4971197 | Test Sum: 1622699
+LogReg       | grouped | split 05 | ROC AUC: 0.7722 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (100 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9966 | Train Sum: 5282041 | Test Sum: 1311855
+RandomForest | random  | split 02 | ROC AUC: 0.9960 | Train Sum: 5283570 | Test Sum: 1310326
+RandomForest | random  | split 03 | ROC AUC: 0.9984 | Train Sum: 5278948 | Test Sum: 1314948
+RandomForest | random  | split 04 | ROC AUC: 0.9962 | Train Sum: 5269679 | Test Sum: 1324217
+RandomForest | random  | split 05 | ROC AUC: 0.9972 | Train Sum: 5261346 | Test Sum: 1332550
+RandomForest | grouped | split 01 | ROC AUC: 0.9462 | Train Sum: 5379107 | Test Sum: 1214789
+RandomForest | grouped | split 02 | ROC AUC: 0.9860 | Train Sum: 5468640 | Test Sum: 1125256
+RandomForest | grouped | split 03 | ROC AUC: 0.9657 | Train Sum: 5032648 | Test Sum: 1561248
+RandomForest | grouped | split 04 | ROC AUC: 0.9537 | Train Sum: 4971197 | Test Sum: 1622699
+RandomForest | grouped | split 05 | ROC AUC: 0.9919 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (110 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.8878 | Train Sum: 5282041 | Test Sum: 1311855
+SVM          | random  | split 02 | ROC AUC: 0.8852 | Train Sum: 5283570 | Test Sum: 1310326
+SVM          | random  | split 03 | ROC AUC: 0.9002 | Train Sum: 5278948 | Test Sum: 1314948
+SVM          | random  | split 04 | ROC AUC: 0.8828 | Train Sum: 5269679 | Test Sum: 1324217
+SVM          | random  | split 05 | ROC AUC: 0.8827 | Train Sum: 5261346 | Test Sum: 1332550
+SVM          | grouped | split 01 | ROC AUC: 0.6965 | Train Sum: 5379107 | Test Sum: 1214789
+SVM          | grouped | split 02 | ROC AUC: 0.8519 | Train Sum: 5468640 | Test Sum: 1125256
+SVM          | grouped | split 03 | ROC AUC: 0.8180 | Train Sum: 5032648 | Test Sum: 1561248
+SVM          | grouped | split 04 | ROC AUC: 0.8881 | Train Sum: 4971197 | Test Sum: 1622699
+SVM          | grouped | split 05 | ROC AUC: 0.8263 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (120 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.9097 | Train Sum: 5282041 | Test Sum: 1311855
+MLP          | random  | split 02 | ROC AUC: 0.9133 | Train Sum: 5283570 | Test Sum: 1310326
+MLP          | random  | split 03 | ROC AUC: 0.9099 | Train Sum: 5278948 | Test Sum: 1314948
+MLP          | random  | split 04 | ROC AUC: 0.9237 | Train Sum: 5269679 | Test Sum: 1324217
+MLP          | random  | split 05 | ROC AUC: 0.8978 | Train Sum: 5261346 | Test Sum: 1332550
+MLP          | grouped | split 01 | ROC AUC: 0.7583 | Train Sum: 5379107 | Test Sum: 1214789
+MLP          | grouped | split 02 | ROC AUC: 0.8668 | Train Sum: 5468640 | Test Sum: 1125256
+MLP          | grouped | split 03 | ROC AUC: 0.7576 | Train Sum: 5032648 | Test Sum: 1561248
+MLP          | grouped | split 04 | ROC AUC: 0.8058 | Train Sum: 4971197 | Test Sum: 1622699
+MLP          | grouped | split 05 | ROC AUC: 0.8124 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (130 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9982 | Train Sum: 5282041 | Test Sum: 1311855
+XGBoost      | random  | split 02 | ROC AUC: 0.9982 | Train Sum: 5283570 | Test Sum: 1310326
+XGBoost      | random  | split 03 | ROC AUC: 0.9981 | Train Sum: 5278948 | Test Sum: 1314948
+XGBoost      | random  | split 04 | ROC AUC: 0.9986 | Train Sum: 5269679 | Test Sum: 1324217
+XGBoost      | random  | split 05 | ROC AUC: 0.9977 | Train Sum: 5261346 | Test Sum: 1332550
+XGBoost      | grouped | split 01 | ROC AUC: 0.9726 | Train Sum: 5379107 | Test Sum: 1214789
+XGBoost      | grouped | split 02 | ROC AUC: 0.9897 | Train Sum: 5468640 | Test Sum: 1125256
+XGBoost      | grouped | split 03 | ROC AUC: 0.9567 | Train Sum: 5032648 | Test Sum: 1561248
+XGBoost      | grouped | split 04 | ROC AUC: 0.9623 | Train Sum: 4971197 | Test Sum: 1622699
+XGBoost      | grouped | split 05 | ROC AUC: 0.9952 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (140 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9987 | Train Sum: 5282041 | Test Sum: 1311855
+LightGBM     | random  | split 02 | ROC AUC: 0.9983 | Train Sum: 5283570 | Test Sum: 1310326
+LightGBM     | random  | split 03 | ROC AUC: 0.9991 | Train Sum: 5278948 | Test Sum: 1314948
+LightGBM     | random  | split 04 | ROC AUC: 0.9987 | Train Sum: 5269679 | Test Sum: 1324217
+LightGBM     | random  | split 05 | ROC AUC: 0.9979 | Train Sum: 5261346 | Test Sum: 1332550
+LightGBM     | grouped | split 01 | ROC AUC: 0.9727 | Train Sum: 5379107 | Test Sum: 1214789
+LightGBM     | grouped | split 02 | ROC AUC: 0.9884 | Train Sum: 5468640 | Test Sum: 1125256
+LightGBM     | grouped | split 03 | ROC AUC: 0.9544 | Train Sum: 5032648 | Test Sum: 1561248
+LightGBM     | grouped | split 04 | ROC AUC: 0.9595 | Train Sum: 4971197 | Test Sum: 1622699
+LightGBM     | grouped | split 05 | ROC AUC: 0.9967 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (150 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 0.9985 | Train Sum: 5282041 | Test Sum: 1311855
+CatBoost     | random  | split 02 | ROC AUC: 0.9981 | Train Sum: 5283570 | Test Sum: 1310326
+CatBoost     | random  | split 03 | ROC AUC: 0.9988 | Train Sum: 5278948 | Test Sum: 1314948
+CatBoost     | random  | split 04 | ROC AUC: 0.9986 | Train Sum: 5269679 | Test Sum: 1324217
+CatBoost     | random  | split 05 | ROC AUC: 0.9980 | Train Sum: 5261346 | Test Sum: 1332550
+CatBoost     | grouped | split 01 | ROC AUC: 0.9684 | Train Sum: 5379107 | Test Sum: 1214789
+CatBoost     | grouped | split 02 | ROC AUC: 0.9881 | Train Sum: 5468640 | Test Sum: 1125256
+CatBoost     | grouped | split 03 | ROC AUC: 0.9616 | Train Sum: 5032648 | Test Sum: 1561248
+CatBoost     | grouped | split 04 | ROC AUC: 0.9650 | Train Sum: 4971197 | Test Sum: 1622699
+CatBoost     | grouped | split 05 | ROC AUC: 0.9950 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (160 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 0.9989 | Train Sum: 5282041 | Test Sum: 1311855
+TabPFN2.5    | random  | split 02 | ROC AUC: 0.9979 | Train Sum: 5283570 | Test Sum: 1310326
+TabPFN2.5    | random  | split 03 | ROC AUC: 0.9986 | Train Sum: 5278948 | Test Sum: 1314948
+TabPFN2.5    | random  | split 04 | ROC AUC: 0.9991 | Train Sum: 5269679 | Test Sum: 1324217
+TabPFN2.5    | random  | split 05 | ROC AUC: 0.9985 | Train Sum: 5261346 | Test Sum: 1332550
+TabPFN2.5    | grouped | split 01 | ROC AUC: 0.8868 | Train Sum: 5379107 | Test Sum: 1214789
+TabPFN2.5    | grouped | split 02 | ROC AUC: 0.9797 | Train Sum: 5468640 | Test Sum: 1125256
+TabPFN2.5    | grouped | split 03 | ROC AUC: 0.9409 | Train Sum: 5032648 | Test Sum: 1561248
+TabPFN2.5    | grouped | split 04 | ROC AUC: 0.9673 | Train Sum: 4971197 | Test Sum: 1622699
+TabPFN2.5    | grouped | split 05 | ROC AUC: 0.9824 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (170 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 0.9999 | Train Sum: 5282041 | Test Sum: 1311855
+TabPFN3.0    | random  | split 02 | ROC AUC: 0.9992 | Train Sum: 5283570 | Test Sum: 1310326
+TabPFN3.0    | random  | split 03 | ROC AUC: 0.9995 | Train Sum: 5278948 | Test Sum: 1314948
+TabPFN3.0    | random  | split 04 | ROC AUC: 0.9998 | Train Sum: 5269679 | Test Sum: 1324217
+TabPFN3.0    | random  | split 05 | ROC AUC: 0.9994 | Train Sum: 5261346 | Test Sum: 1332550
+TabPFN3.0    | grouped | split 01 | ROC AUC: 0.9397 | Train Sum: 5379107 | Test Sum: 1214789
+TabPFN3.0    | grouped | split 02 | ROC AUC: 0.9883 | Train Sum: 5468640 | Test Sum: 1125256
+TabPFN3.0    | grouped | split 03 | ROC AUC: 0.9525 | Train Sum: 5032648 | Test Sum: 1561248
+TabPFN3.0    | grouped | split 04 | ROC AUC: 0.9551 | Train Sum: 4971197 | Test Sum: 1622699
+TabPFN3.0    | grouped | split 05 | ROC AUC: 0.9952 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (180 total on disk)
+Skipping 20_Temp_Cpx_regression.csv: detected as regression (not classification)
+
+[13/20] 2_Labelled_dataset_MajorI_classification.csv (Classification)
+  Using configured target column 'TRUE_VALUE' for '2_Labelled_dataset_MajorI_classification'.
+  X: (2089, 9), y: (2089,)
+LogReg       | random  | split 01 | ROC AUC: 0.7193 | Train Sum: 1749984 | Test Sum: 430932
+LogReg       | random  | split 02 | ROC AUC: 0.7502 | Train Sum: 1757301 | Test Sum: 423615
+LogReg       | random  | split 03 | ROC AUC: 0.7728 | Train Sum: 1735348 | Test Sum: 445568
+LogReg       | random  | split 04 | ROC AUC: 0.7463 | Train Sum: 1750610 | Test Sum: 430306
+LogReg       | random  | split 05 | ROC AUC: 0.6310 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (185 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9789 | Train Sum: 1749984 | Test Sum: 430932
+RandomForest | random  | split 02 | ROC AUC: 0.9732 | Train Sum: 1757301 | Test Sum: 423615
+RandomForest | random  | split 03 | ROC AUC: 0.9731 | Train Sum: 1735348 | Test Sum: 445568
+RandomForest | random  | split 04 | ROC AUC: 0.9658 | Train Sum: 1750610 | Test Sum: 430306
+RandomForest | random  | split 05 | ROC AUC: 0.9696 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (190 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.8324 | Train Sum: 1749984 | Test Sum: 430932
+SVM          | random  | split 02 | ROC AUC: 0.8243 | Train Sum: 1757301 | Test Sum: 423615
+SVM          | random  | split 03 | ROC AUC: 0.8252 | Train Sum: 1735348 | Test Sum: 445568
+SVM          | random  | split 04 | ROC AUC: 0.8292 | Train Sum: 1750610 | Test Sum: 430306
+SVM          | random  | split 05 | ROC AUC: 0.8037 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (195 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.8722 | Train Sum: 1749984 | Test Sum: 430932
+MLP          | random  | split 02 | ROC AUC: 0.8169 | Train Sum: 1757301 | Test Sum: 423615
+MLP          | random  | split 03 | ROC AUC: 0.8838 | Train Sum: 1735348 | Test Sum: 445568
+MLP          | random  | split 04 | ROC AUC: 0.8586 | Train Sum: 1750610 | Test Sum: 430306
+MLP          | random  | split 05 | ROC AUC: 0.7784 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (200 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9790 | Train Sum: 1749984 | Test Sum: 430932
+XGBoost      | random  | split 02 | ROC AUC: 0.9624 | Train Sum: 1757301 | Test Sum: 423615
+XGBoost      | random  | split 03 | ROC AUC: 0.9680 | Train Sum: 1735348 | Test Sum: 445568
+XGBoost      | random  | split 04 | ROC AUC: 0.9545 | Train Sum: 1750610 | Test Sum: 430306
+XGBoost      | random  | split 05 | ROC AUC: 0.9610 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (205 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9820 | Train Sum: 1749984 | Test Sum: 430932
+LightGBM     | random  | split 02 | ROC AUC: 0.9616 | Train Sum: 1757301 | Test Sum: 423615
+LightGBM     | random  | split 03 | ROC AUC: 0.9687 | Train Sum: 1735348 | Test Sum: 445568
+LightGBM     | random  | split 04 | ROC AUC: 0.9525 | Train Sum: 1750610 | Test Sum: 430306
+LightGBM     | random  | split 05 | ROC AUC: 0.9586 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (210 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 0.9770 | Train Sum: 1749984 | Test Sum: 430932
+CatBoost     | random  | split 02 | ROC AUC: 0.9696 | Train Sum: 1757301 | Test Sum: 423615
+CatBoost     | random  | split 03 | ROC AUC: 0.9712 | Train Sum: 1735348 | Test Sum: 445568
+CatBoost     | random  | split 04 | ROC AUC: 0.9536 | Train Sum: 1750610 | Test Sum: 430306
+CatBoost     | random  | split 05 | ROC AUC: 0.9632 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (215 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 0.9895 | Train Sum: 1749984 | Test Sum: 430932
+TabPFN2.5    | random  | split 02 | ROC AUC: 0.9770 | Train Sum: 1757301 | Test Sum: 423615
+TabPFN2.5    | random  | split 03 | ROC AUC: 0.9864 | Train Sum: 1735348 | Test Sum: 445568
+TabPFN2.5    | random  | split 04 | ROC AUC: 0.9792 | Train Sum: 1750610 | Test Sum: 430306
+TabPFN2.5    | random  | split 05 | ROC AUC: 0.9867 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (220 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 0.9895 | Train Sum: 1749984 | Test Sum: 430932
+TabPFN3.0    | random  | split 02 | ROC AUC: 0.9797 | Train Sum: 1757301 | Test Sum: 423615
+TabPFN3.0    | random  | split 03 | ROC AUC: 0.9919 | Train Sum: 1735348 | Test Sum: 445568
+TabPFN3.0    | random  | split 04 | ROC AUC: 0.9795 | Train Sum: 1750610 | Test Sum: 430306
+TabPFN3.0    | random  | split 05 | ROC AUC: 0.9897 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (225 total on disk)
+
+[14/20] 3_Labelled_dataset_Trace_classification.csv (Classification)
+  Using configured target column 'TRUE_VALUE' for '3_Labelled_dataset_Trace_classification'.
+  X: (872, 30), y: (872,)
+LogReg       | random  | split 01 | ROC AUC: 0.9124 | Train Sum: 305104 | Test Sum: 74652
+LogReg       | random  | split 02 | ROC AUC: 0.9216 | Train Sum: 303465 | Test Sum: 76291
+LogReg       | random  | split 03 | ROC AUC: 0.9004 | Train Sum: 301523 | Test Sum: 78233
+LogReg       | random  | split 04 | ROC AUC: 0.9144 | Train Sum: 305264 | Test Sum: 74492
+LogReg       | random  | split 05 | ROC AUC: 0.9194 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (230 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9932 | Train Sum: 305104 | Test Sum: 74652
+RandomForest | random  | split 02 | ROC AUC: 0.9959 | Train Sum: 303465 | Test Sum: 76291
+RandomForest | random  | split 03 | ROC AUC: 0.9891 | Train Sum: 301523 | Test Sum: 78233
+RandomForest | random  | split 04 | ROC AUC: 0.9975 | Train Sum: 305264 | Test Sum: 74492
+RandomForest | random  | split 05 | ROC AUC: 0.9980 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (235 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.7852 | Train Sum: 305104 | Test Sum: 74652
+SVM          | random  | split 02 | ROC AUC: 0.7709 | Train Sum: 303465 | Test Sum: 76291
+SVM          | random  | split 03 | ROC AUC: 0.8690 | Train Sum: 301523 | Test Sum: 78233
+SVM          | random  | split 04 | ROC AUC: 0.7623 | Train Sum: 305264 | Test Sum: 74492
+SVM          | random  | split 05 | ROC AUC: 0.7053 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (240 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.8661 | Train Sum: 305104 | Test Sum: 74652
+MLP          | random  | split 02 | ROC AUC: 0.9168 | Train Sum: 303465 | Test Sum: 76291
+MLP          | random  | split 03 | ROC AUC: 0.9112 | Train Sum: 301523 | Test Sum: 78233
+MLP          | random  | split 04 | ROC AUC: 0.9178 | Train Sum: 305264 | Test Sum: 74492
+MLP          | random  | split 05 | ROC AUC: 0.8873 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (245 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9931 | Train Sum: 305104 | Test Sum: 74652
+XGBoost      | random  | split 02 | ROC AUC: 0.9979 | Train Sum: 303465 | Test Sum: 76291
+XGBoost      | random  | split 03 | ROC AUC: 0.9855 | Train Sum: 301523 | Test Sum: 78233
+XGBoost      | random  | split 04 | ROC AUC: 0.9934 | Train Sum: 305264 | Test Sum: 74492
+XGBoost      | random  | split 05 | ROC AUC: 0.9983 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (250 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9945 | Train Sum: 305104 | Test Sum: 74652
+LightGBM     | random  | split 02 | ROC AUC: 0.9992 | Train Sum: 303465 | Test Sum: 76291
+LightGBM     | random  | split 03 | ROC AUC: 0.9921 | Train Sum: 301523 | Test Sum: 78233
+LightGBM     | random  | split 04 | ROC AUC: 0.9976 | Train Sum: 305264 | Test Sum: 74492
+LightGBM     | random  | split 05 | ROC AUC: 0.9980 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (255 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 0.9957 | Train Sum: 305104 | Test Sum: 74652
+CatBoost     | random  | split 02 | ROC AUC: 0.9992 | Train Sum: 303465 | Test Sum: 76291
+CatBoost     | random  | split 03 | ROC AUC: 0.9930 | Train Sum: 301523 | Test Sum: 78233
+CatBoost     | random  | split 04 | ROC AUC: 0.9978 | Train Sum: 305264 | Test Sum: 74492
+CatBoost     | random  | split 05 | ROC AUC: 0.9980 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (260 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 0.9983 | Train Sum: 305104 | Test Sum: 74652
+TabPFN2.5    | random  | split 02 | ROC AUC: 0.9999 | Train Sum: 303465 | Test Sum: 76291
+TabPFN2.5    | random  | split 03 | ROC AUC: 0.9971 | Train Sum: 301523 | Test Sum: 78233
+TabPFN2.5    | random  | split 04 | ROC AUC: 0.9987 | Train Sum: 305264 | Test Sum: 74492
+TabPFN2.5    | random  | split 05 | ROC AUC: 0.9999 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (265 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 0.9986 | Train Sum: 305104 | Test Sum: 74652
+TabPFN3.0    | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 303465 | Test Sum: 76291
+TabPFN3.0    | random  | split 03 | ROC AUC: 0.9958 | Train Sum: 301523 | Test Sum: 78233
+TabPFN3.0    | random  | split 04 | ROC AUC: 0.9997 | Train Sum: 305264 | Test Sum: 74492
+TabPFN3.0    | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (270 total on disk)
+
+[15/20] 4_zircon_trace_classification.csv (Classification)
+  Using configured target column 'Rock_Name' for '4_zircon_trace_classification'.
+  Note: 11 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  Using group column 'group_ref' for '4_zircon_trace_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '4_zircon_trace_classification': ['group_ref']
+  X: (7995, 31), y: (7995,)
+LogReg       | random  | split 01 | ROC AUC: 0.8048 | Train Sum: 25555909 | Test Sum: 6400106
+LogReg       | random  | split 02 | ROC AUC: 0.8142 | Train Sum: 25685345 | Test Sum: 6270670
+LogReg       | random  | split 03 | ROC AUC: 0.7967 | Train Sum: 25521098 | Test Sum: 6434917
+LogReg       | random  | split 04 | ROC AUC: 0.7921 | Train Sum: 25556601 | Test Sum: 6399414
+LogReg       | random  | split 05 | ROC AUC: 0.8055 | Train Sum: 25505107 | Test Sum: 6450908
+LogReg       | grouped | split 04 | ROC AUC: 0.7367 | Train Sum: 26758532 | Test Sum: 5197483
+LogReg       | grouped | split 05 | ROC AUC: 0.6695 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (277 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9864 | Train Sum: 25555909 | Test Sum: 6400106
+RandomForest | random  | split 02 | ROC AUC: 0.9888 | Train Sum: 25685345 | Test Sum: 6270670
+RandomForest | random  | split 03 | ROC AUC: 0.9898 | Train Sum: 25521098 | Test Sum: 6434917
+RandomForest | random  | split 04 | ROC AUC: 0.9877 | Train Sum: 25556601 | Test Sum: 6399414
+RandomForest | random  | split 05 | ROC AUC: 0.9888 | Train Sum: 25505107 | Test Sum: 6450908
+RandomForest | grouped | split 04 | ROC AUC: 0.8358 | Train Sum: 26758532 | Test Sum: 5197483
+RandomForest | grouped | split 05 | ROC AUC: 0.7037 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (284 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.8383 | Train Sum: 25555909 | Test Sum: 6400106
+SVM          | random  | split 02 | ROC AUC: 0.8318 | Train Sum: 25685345 | Test Sum: 6270670
+SVM          | random  | split 03 | ROC AUC: 0.8300 | Train Sum: 25521098 | Test Sum: 6434917
+SVM          | random  | split 04 | ROC AUC: 0.8330 | Train Sum: 25556601 | Test Sum: 6399414
+SVM          | random  | split 05 | ROC AUC: 0.8419 | Train Sum: 25505107 | Test Sum: 6450908
+SVM          | grouped | split 04 | ROC AUC: 0.7044 | Train Sum: 26758532 | Test Sum: 5197483
+SVM          | grouped | split 05 | ROC AUC: 0.6287 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (291 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.8897 | Train Sum: 25555909 | Test Sum: 6400106
+MLP          | random  | split 02 | ROC AUC: 0.8793 | Train Sum: 25685345 | Test Sum: 6270670
+MLP          | random  | split 03 | ROC AUC: 0.8943 | Train Sum: 25521098 | Test Sum: 6434917
+MLP          | random  | split 04 | ROC AUC: 0.8919 | Train Sum: 25556601 | Test Sum: 6399414
+MLP          | random  | split 05 | ROC AUC: 0.8991 | Train Sum: 25505107 | Test Sum: 6450908
+MLP          | grouped | split 04 | ROC AUC: 0.7124 | Train Sum: 26758532 | Test Sum: 5197483
+MLP          | grouped | split 05 | ROC AUC: 0.6764 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (298 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9909 | Train Sum: 25555909 | Test Sum: 6400106
+XGBoost      | random  | split 02 | ROC AUC: 0.9909 | Train Sum: 25685345 | Test Sum: 6270670
+XGBoost      | random  | split 03 | ROC AUC: 0.9906 | Train Sum: 25521098 | Test Sum: 6434917
+XGBoost      | random  | split 04 | ROC AUC: 0.9899 | Train Sum: 25556601 | Test Sum: 6399414
+XGBoost      | random  | split 05 | ROC AUC: 0.9907 | Train Sum: 25505107 | Test Sum: 6450908
+XGBoost      | grouped | split 04 | ROC AUC: 0.8106 | Train Sum: 26758532 | Test Sum: 5197483
+XGBoost      | grouped | split 05 | ROC AUC: 0.6984 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (305 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9914 | Train Sum: 25555909 | Test Sum: 6400106
+LightGBM     | random  | split 02 | ROC AUC: 0.9902 | Train Sum: 25685345 | Test Sum: 6270670
+LightGBM     | random  | split 03 | ROC AUC: 0.9908 | Train Sum: 25521098 | Test Sum: 6434917
+LightGBM     | random  | split 04 | ROC AUC: 0.9888 | Train Sum: 25556601 | Test Sum: 6399414
+LightGBM     | random  | split 05 | ROC AUC: 0.9902 | Train Sum: 25505107 | Test Sum: 6450908
+LightGBM     | grouped | split 04 | ROC AUC: 0.8044 | Train Sum: 26758532 | Test Sum: 5197483
+LightGBM     | grouped | split 05 | ROC AUC: 0.7029 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (312 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 0.9911 | Train Sum: 25555909 | Test Sum: 6400106
+CatBoost     | random  | split 02 | ROC AUC: 0.9912 | Train Sum: 25685345 | Test Sum: 6270670
+CatBoost     | random  | split 03 | ROC AUC: 0.9906 | Train Sum: 25521098 | Test Sum: 6434917
+CatBoost     | random  | split 04 | ROC AUC: 0.9896 | Train Sum: 25556601 | Test Sum: 6399414
+CatBoost     | random  | split 05 | ROC AUC: 0.9899 | Train Sum: 25505107 | Test Sum: 6450908
+CatBoost     | grouped | split 04 | ROC AUC: 0.8110 | Train Sum: 26758532 | Test Sum: 5197483
+CatBoost     | grouped | split 05 | ROC AUC: 0.7729 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (319 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 0.9962 | Train Sum: 25555909 | Test Sum: 6400106
+TabPFN2.5    | random  | split 02 | ROC AUC: 0.9971 | Train Sum: 25685345 | Test Sum: 6270670
+TabPFN2.5    | random  | split 03 | ROC AUC: 0.9971 | Train Sum: 25521098 | Test Sum: 6434917
+TabPFN2.5    | random  | split 04 | ROC AUC: 0.9962 | Train Sum: 25556601 | Test Sum: 6399414
+TabPFN2.5    | random  | split 05 | ROC AUC: 0.9971 | Train Sum: 25505107 | Test Sum: 6450908
+TabPFN2.5    | grouped | split 04 | ROC AUC: 0.8595 | Train Sum: 26758532 | Test Sum: 5197483
+TabPFN2.5    | grouped | split 05 | ROC AUC: 0.6915 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (326 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 0.9975 | Train Sum: 25555909 | Test Sum: 6400106
+TabPFN3.0    | random  | split 02 | ROC AUC: 0.9978 | Train Sum: 25685345 | Test Sum: 6270670
+TabPFN3.0    | random  | split 03 | ROC AUC: 0.9983 | Train Sum: 25521098 | Test Sum: 6434917
+TabPFN3.0    | random  | split 04 | ROC AUC: 0.9976 | Train Sum: 25556601 | Test Sum: 6399414
+TabPFN3.0    | random  | split 05 | ROC AUC: 0.9981 | Train Sum: 25505107 | Test Sum: 6450908
+TabPFN3.0    | grouped | split 04 | ROC AUC: 0.8346 | Train Sum: 26758532 | Test Sum: 5197483
+TabPFN3.0    | grouped | split 05 | ROC AUC: 0.6207 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 7 new row(s) for '4_zircon_trace_classification' (333 total on disk)
+Skipping 5_water_prediction_regression.csv: detected as regression (not classification)
+
+[17/20] 6_Volcano_Rock_classification.csv (Classification)
+  Using configured target column 'Rock Type' for '6_Volcano_Rock_classification'.
+  Note: 20 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  X: (8067, 13), y: (8067,)
+LogReg       | random  | split 01 | ROC AUC: 0.8349 | Train Sum: 26058478 | Test Sum: 6475733
+LogReg       | random  | split 02 | ROC AUC: 0.8193 | Train Sum: 26016504 | Test Sum: 6517707
+LogReg       | random  | split 03 | ROC AUC: 0.8186 | Train Sum: 26013143 | Test Sum: 6521068
+LogReg       | random  | split 04 | ROC AUC: 0.8261 | Train Sum: 26038875 | Test Sum: 6495336
+LogReg       | random  | split 05 | ROC AUC: 0.7984 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (338 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9831 | Train Sum: 26058478 | Test Sum: 6475733
+RandomForest | random  | split 02 | ROC AUC: 0.9829 | Train Sum: 26016504 | Test Sum: 6517707
+RandomForest | random  | split 03 | ROC AUC: 0.9837 | Train Sum: 26013143 | Test Sum: 6521068
+RandomForest | random  | split 04 | ROC AUC: 0.9799 | Train Sum: 26038875 | Test Sum: 6495336
+RandomForest | random  | split 05 | ROC AUC: 0.9805 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (343 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.8616 | Train Sum: 26058478 | Test Sum: 6475733
+SVM          | random  | split 02 | ROC AUC: 0.8560 | Train Sum: 26016504 | Test Sum: 6517707
+SVM          | random  | split 03 | ROC AUC: 0.8539 | Train Sum: 26013143 | Test Sum: 6521068
+SVM          | random  | split 04 | ROC AUC: 0.8507 | Train Sum: 26038875 | Test Sum: 6495336
+SVM          | random  | split 05 | ROC AUC: 0.8321 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (348 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.9488 | Train Sum: 26058478 | Test Sum: 6475733
+MLP          | random  | split 02 | ROC AUC: 0.9544 | Train Sum: 26016504 | Test Sum: 6517707
+MLP          | random  | split 03 | ROC AUC: 0.9444 | Train Sum: 26013143 | Test Sum: 6521068
+MLP          | random  | split 04 | ROC AUC: 0.9391 | Train Sum: 26038875 | Test Sum: 6495336
+MLP          | random  | split 05 | ROC AUC: 0.9508 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (353 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9817 | Train Sum: 26058478 | Test Sum: 6475733
+XGBoost      | random  | split 02 | ROC AUC: 0.9820 | Train Sum: 26016504 | Test Sum: 6517707
+XGBoost      | random  | split 03 | ROC AUC: 0.9843 | Train Sum: 26013143 | Test Sum: 6521068
+XGBoost      | random  | split 04 | ROC AUC: 0.9832 | Train Sum: 26038875 | Test Sum: 6495336
+XGBoost      | random  | split 05 | ROC AUC: 0.9794 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (358 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.9816 | Train Sum: 26058478 | Test Sum: 6475733
+LightGBM     | random  | split 02 | ROC AUC: 0.9815 | Train Sum: 26016504 | Test Sum: 6517707
+LightGBM     | random  | split 03 | ROC AUC: 0.9840 | Train Sum: 26013143 | Test Sum: 6521068
+LightGBM     | random  | split 04 | ROC AUC: 0.9823 | Train Sum: 26038875 | Test Sum: 6495336
+LightGBM     | random  | split 05 | ROC AUC: 0.9758 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (363 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 0.9835 | Train Sum: 26058478 | Test Sum: 6475733
+CatBoost     | random  | split 02 | ROC AUC: 0.9841 | Train Sum: 26016504 | Test Sum: 6517707
+CatBoost     | random  | split 03 | ROC AUC: 0.9849 | Train Sum: 26013143 | Test Sum: 6521068
+CatBoost     | random  | split 04 | ROC AUC: 0.9844 | Train Sum: 26038875 | Test Sum: 6495336
+CatBoost     | random  | split 05 | ROC AUC: 0.9822 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (368 total on disk)
+TabPFN2.5    | random  | split 01 | ROC AUC: 0.9894 | Train Sum: 26058478 | Test Sum: 6475733
+TabPFN2.5    | random  | split 02 | ROC AUC: 0.9906 | Train Sum: 26016504 | Test Sum: 6517707
+TabPFN2.5    | random  | split 03 | ROC AUC: 0.9909 | Train Sum: 26013143 | Test Sum: 6521068
+TabPFN2.5    | random  | split 04 | ROC AUC: 0.9901 | Train Sum: 26038875 | Test Sum: 6495336
+TabPFN2.5    | random  | split 05 | ROC AUC: 0.9883 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (373 total on disk)
+TabPFN3.0    | random  | split 01 | ROC AUC: 0.9904 | Train Sum: 26058478 | Test Sum: 6475733
+TabPFN3.0    | random  | split 02 | ROC AUC: 0.9920 | Train Sum: 26016504 | Test Sum: 6517707
+TabPFN3.0    | random  | split 03 | ROC AUC: 0.9918 | Train Sum: 26013143 | Test Sum: 6521068
+TabPFN3.0    | random  | split 04 | ROC AUC: 0.9915 | Train Sum: 26038875 | Test Sum: 6495336
+TabPFN3.0    | random  | split 05 | ROC AUC: 0.9903 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (378 total on disk)
+Skipping 7_Zironc_database_Dataset_1_regression.csv: detected as regression (not classification)
+Skipping 8_Zironc_database_Dataset_2_regression.csv: detected as regression (not classification)
+Skipping 9_Zironc_database_Dataset_3_regression.csv: detected as regression (not classification)
+
+Classification results: 378 new rows
+
+============================================================
+REGRESSION EVALUATION
+============================================================
+
+[1/20] 10_Zironc_database_Dataset_4_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '10_Zironc_database_Dataset_4_regression'.
+  Using group column 'group_ref' for '10_Zironc_database_Dataset_4_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '10_Zironc_database_Dataset_4_regression': ['group_ref']
+  X: (666, 20), y: (666,)
+LinReg       | random  | split 01 | RMSE: 197.649549
+LinReg       | random  | split 02 | RMSE: 340.462677
+LinReg       | random  | split 03 | RMSE: 226.281823
+LinReg       | random  | split 04 | RMSE: 219.393716
+LinReg       | random  | split 05 | RMSE: 230.635683
+LinReg       | grouped | split 01 | RMSE: 287.257018
+LinReg       | grouped | split 02 | RMSE: 513.888407
+LinReg       | grouped | split 03 | RMSE: 592.908224
+LinReg       | grouped | split 04 | RMSE: 245.647297
+LinReg       | grouped | split 05 | RMSE: 293.073522
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (388 total on disk)
+RandomForest | random  | split 01 | RMSE: 231.970971
+RandomForest | random  | split 02 | RMSE: 248.359914
+RandomForest | random  | split 03 | RMSE: 228.056558
+RandomForest | random  | split 04 | RMSE: 233.222000
+RandomForest | random  | split 05 | RMSE: 243.614332
+RandomForest | grouped | split 01 | RMSE: 296.354924
+RandomForest | grouped | split 02 | RMSE: 250.752757
+RandomForest | grouped | split 03 | RMSE: 253.870554
+RandomForest | grouped | split 04 | RMSE: 291.720738
+RandomForest | grouped | split 05 | RMSE: 339.784920
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (398 total on disk)
+MLP          | random  | split 01 | RMSE: 1561.486381
+MLP          | random  | split 02 | RMSE: 1690.125798
+MLP          | random  | split 03 | RMSE: 1704.479463
+MLP          | random  | split 04 | RMSE: 1685.864222
+MLP          | random  | split 05 | RMSE: 1519.752214
+MLP          | grouped | split 01 | RMSE: 1746.563102
+MLP          | grouped | split 02 | RMSE: 1608.989193
+MLP          | grouped | split 03 | RMSE: 1815.029829
+MLP          | grouped | split 04 | RMSE: 1992.683541
+MLP          | grouped | split 05 | RMSE: 1438.239705
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (408 total on disk)
+SVR          | random  | split 01 | RMSE: 299.329637
+SVR          | random  | split 02 | RMSE: 322.926573
+SVR          | random  | split 03 | RMSE: 303.382626
+SVR          | random  | split 04 | RMSE: 299.532292
+SVR          | random  | split 05 | RMSE: 312.949272
+SVR          | grouped | split 01 | RMSE: 479.146178
+SVR          | grouped | split 02 | RMSE: 236.216908
+SVR          | grouped | split 03 | RMSE: 378.899298
+SVR          | grouped | split 04 | RMSE: 410.150366
+SVR          | grouped | split 05 | RMSE: 515.226895
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (418 total on disk)
+XGBoost      | random  | split 01 | RMSE: 237.326672
+XGBoost      | random  | split 02 | RMSE: 253.092343
+XGBoost      | random  | split 03 | RMSE: 249.413967
+XGBoost      | random  | split 04 | RMSE: 265.582224
+XGBoost      | random  | split 05 | RMSE: 253.476703
+XGBoost      | grouped | split 01 | RMSE: 321.229409
+XGBoost      | grouped | split 02 | RMSE: 289.618782
+XGBoost      | grouped | split 03 | RMSE: 260.834646
+XGBoost      | grouped | split 04 | RMSE: 301.887620
+XGBoost      | grouped | split 05 | RMSE: 380.823892
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (428 total on disk)
+LightGBM     | random  | split 01 | RMSE: 231.141255
+LightGBM     | random  | split 02 | RMSE: 245.896047
+LightGBM     | random  | split 03 | RMSE: 219.395706
+LightGBM     | random  | split 04 | RMSE: 236.193916
+LightGBM     | random  | split 05 | RMSE: 251.639952
+LightGBM     | grouped | split 01 | RMSE: 307.368619
+LightGBM     | grouped | split 02 | RMSE: 243.592285
+LightGBM     | grouped | split 03 | RMSE: 258.311351
+LightGBM     | grouped | split 04 | RMSE: 284.904859
+LightGBM     | grouped | split 05 | RMSE: 333.358567
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (438 total on disk)
+CatBoost     | random  | split 01 | RMSE: 208.467555
+CatBoost     | random  | split 02 | RMSE: 234.336897
+CatBoost     | random  | split 03 | RMSE: 223.635019
+CatBoost     | random  | split 04 | RMSE: 208.248895
+CatBoost     | random  | split 05 | RMSE: 232.128786
+CatBoost     | grouped | split 01 | RMSE: 317.721672
+CatBoost     | grouped | split 02 | RMSE: 247.423385
+CatBoost     | grouped | split 03 | RMSE: 244.150874
+CatBoost     | grouped | split 04 | RMSE: 263.647636
+CatBoost     | grouped | split 05 | RMSE: 321.737286
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (448 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 191.454743
+TabPFN2.5    | random  | split 02 | RMSE: 212.851078
+TabPFN2.5    | random  | split 03 | RMSE: 177.516989
+TabPFN2.5    | random  | split 04 | RMSE: 171.039017
+TabPFN2.5    | random  | split 05 | RMSE: 202.015899
+TabPFN2.5    | grouped | split 01 | RMSE: 298.772475
+TabPFN2.5    | grouped | split 02 | RMSE: 264.007092
+TabPFN2.5    | grouped | split 03 | RMSE: 259.069892
+TabPFN2.5    | grouped | split 04 | RMSE: 211.006007
+TabPFN2.5    | grouped | split 05 | RMSE: 277.709668
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (458 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 189.195397
+TabPFN3.0    | random  | split 02 | RMSE: 214.333519
+TabPFN3.0    | random  | split 03 | RMSE: 174.667516
+TabPFN3.0    | random  | split 04 | RMSE: 167.947235
+TabPFN3.0    | random  | split 05 | RMSE: 204.653150
+TabPFN3.0    | grouped | split 01 | RMSE: 272.688577
+TabPFN3.0    | grouped | split 02 | RMSE: 261.685452
+TabPFN3.0    | grouped | split 03 | RMSE: 239.715327
+TabPFN3.0    | grouped | split 04 | RMSE: 210.773800
+TabPFN3.0    | grouped | split 05 | RMSE: 282.275373
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (468 total on disk)
+Skipping 11_Lubbers23_major_trace_volcano_classification.csv: detected as classification (not regression)
+Skipping 12_AutomaticRock_classification.csv: detected as classification (not regression)
+
+[4/20] 13_Jorgenson_Liq_regression.csv (Regression)
+  Using configured target column 'P_kbar' for '13_Jorgenson_Liq_regression'.
+  Using group column 'group_experiment' for '13_Jorgenson_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '13_Jorgenson_Liq_regression': ['group_experiment']
+  X: (1673, 9), y: (1673,)
+LinReg       | random  | split 01 | RMSE: 6.167737
+LinReg       | random  | split 02 | RMSE: 6.245016
+LinReg       | random  | split 03 | RMSE: 6.834952
+LinReg       | random  | split 04 | RMSE: 5.863739
+LinReg       | random  | split 05 | RMSE: 6.321165
+LinReg       | grouped | split 01 | RMSE: 6.828418
+LinReg       | grouped | split 02 | RMSE: 5.862373
+LinReg       | grouped | split 03 | RMSE: 6.286035
+LinReg       | grouped | split 04 | RMSE: 6.713310
+LinReg       | grouped | split 05 | RMSE: 5.798517
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (478 total on disk)
+RandomForest | random  | split 01 | RMSE: 4.502480
+RandomForest | random  | split 02 | RMSE: 3.765658
+RandomForest | random  | split 03 | RMSE: 4.454591
+RandomForest | random  | split 04 | RMSE: 4.386464
+RandomForest | random  | split 05 | RMSE: 3.783682
+RandomForest | grouped | split 01 | RMSE: 4.311034
+RandomForest | grouped | split 02 | RMSE: 4.232176
+RandomForest | grouped | split 03 | RMSE: 4.549550
+RandomForest | grouped | split 04 | RMSE: 4.150956
+RandomForest | grouped | split 05 | RMSE: 4.224566
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (488 total on disk)
+MLP          | random  | split 01 | RMSE: 5.215665
+MLP          | random  | split 02 | RMSE: 5.277551
+MLP          | random  | split 03 | RMSE: 5.531767
+MLP          | random  | split 04 | RMSE: 5.300134
+MLP          | random  | split 05 | RMSE: 5.161907
+MLP          | grouped | split 01 | RMSE: 5.663519
+MLP          | grouped | split 02 | RMSE: 5.096636
+MLP          | grouped | split 03 | RMSE: 5.442512
+MLP          | grouped | split 04 | RMSE: 5.910804
+MLP          | grouped | split 05 | RMSE: 4.782247
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (498 total on disk)
+SVR          | random  | split 01 | RMSE: 7.283216
+SVR          | random  | split 02 | RMSE: 7.325843
+SVR          | random  | split 03 | RMSE: 7.530071
+SVR          | random  | split 04 | RMSE: 7.035316
+SVR          | random  | split 05 | RMSE: 6.839185
+SVR          | grouped | split 01 | RMSE: 7.855265
+SVR          | grouped | split 02 | RMSE: 6.807121
+SVR          | grouped | split 03 | RMSE: 6.340687
+SVR          | grouped | split 04 | RMSE: 8.048212
+SVR          | grouped | split 05 | RMSE: 7.052423
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (508 total on disk)
+XGBoost      | random  | split 01 | RMSE: 4.574938
+XGBoost      | random  | split 02 | RMSE: 4.092438
+XGBoost      | random  | split 03 | RMSE: 4.560235
+XGBoost      | random  | split 04 | RMSE: 4.614297
+XGBoost      | random  | split 05 | RMSE: 3.707348
+XGBoost      | grouped | split 01 | RMSE: 4.487105
+XGBoost      | grouped | split 02 | RMSE: 4.449917
+XGBoost      | grouped | split 03 | RMSE: 4.574992
+XGBoost      | grouped | split 04 | RMSE: 4.406485
+XGBoost      | grouped | split 05 | RMSE: 4.345955
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (518 total on disk)
+LightGBM     | random  | split 01 | RMSE: 4.385503
+LightGBM     | random  | split 02 | RMSE: 3.845543
+LightGBM     | random  | split 03 | RMSE: 4.587844
+LightGBM     | random  | split 04 | RMSE: 4.398443
+LightGBM     | random  | split 05 | RMSE: 3.786106
+LightGBM     | grouped | split 01 | RMSE: 4.519547
+LightGBM     | grouped | split 02 | RMSE: 4.353528
+LightGBM     | grouped | split 03 | RMSE: 4.550943
+LightGBM     | grouped | split 04 | RMSE: 4.306181
+LightGBM     | grouped | split 05 | RMSE: 4.077380
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (528 total on disk)
+CatBoost     | random  | split 01 | RMSE: 4.146698
+CatBoost     | random  | split 02 | RMSE: 3.619017
+CatBoost     | random  | split 03 | RMSE: 4.244377
+CatBoost     | random  | split 04 | RMSE: 4.132468
+CatBoost     | random  | split 05 | RMSE: 3.328563
+CatBoost     | grouped | split 01 | RMSE: 4.314288
+CatBoost     | grouped | split 02 | RMSE: 4.118072
+CatBoost     | grouped | split 03 | RMSE: 4.110367
+CatBoost     | grouped | split 04 | RMSE: 4.091329
+CatBoost     | grouped | split 05 | RMSE: 3.924303
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (538 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 3.538980
+TabPFN2.5    | random  | split 02 | RMSE: 3.004381
+TabPFN2.5    | random  | split 03 | RMSE: 2.995018
+TabPFN2.5    | random  | split 04 | RMSE: 3.574524
+TabPFN2.5    | random  | split 05 | RMSE: 2.440383
+TabPFN2.5    | grouped | split 01 | RMSE: 3.457605
+TabPFN2.5    | grouped | split 02 | RMSE: 3.902368
+TabPFN2.5    | grouped | split 03 | RMSE: 3.207251
+TabPFN2.5    | grouped | split 04 | RMSE: 3.459040
+TabPFN2.5    | grouped | split 05 | RMSE: 3.410175
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (548 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 3.321942
+TabPFN3.0    | random  | split 02 | RMSE: 2.719987
+TabPFN3.0    | random  | split 03 | RMSE: 2.971260
+TabPFN3.0    | random  | split 04 | RMSE: 3.128748
+TabPFN3.0    | random  | split 05 | RMSE: 2.458919
+TabPFN3.0    | grouped | split 01 | RMSE: 3.225735
+TabPFN3.0    | grouped | split 02 | RMSE: 3.887924
+TabPFN3.0    | grouped | split 03 | RMSE: 3.044643
+TabPFN3.0    | grouped | split 04 | RMSE: 3.614206
+TabPFN3.0    | grouped | split 05 | RMSE: 3.170586
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (558 total on disk)
+
+[5/20] 14_Jorgenson_Pressure_Cpx_regression.csv (Regression)
+  Using configured target column 'P_kbar' for '14_Jorgenson_Pressure_Cpx_regression'.
+  Using group column 'group_experiment' for '14_Jorgenson_Pressure_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '14_Jorgenson_Pressure_Cpx_regression': ['group_experiment']
+  X: (1772, 9), y: (1772,)
+LinReg       | random  | split 01 | RMSE: 3.947735
+LinReg       | random  | split 02 | RMSE: 4.130236
+LinReg       | random  | split 03 | RMSE: 4.476387
+LinReg       | random  | split 04 | RMSE: 4.013863
+LinReg       | random  | split 05 | RMSE: 4.039164
+LinReg       | grouped | split 01 | RMSE: 4.096369
+LinReg       | grouped | split 02 | RMSE: 4.517890
+LinReg       | grouped | split 03 | RMSE: 3.843773
+LinReg       | grouped | split 04 | RMSE: 4.022684
+LinReg       | grouped | split 05 | RMSE: 4.402068
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (568 total on disk)
+RandomForest | random  | split 01 | RMSE: 2.709939
+RandomForest | random  | split 02 | RMSE: 2.924464
+RandomForest | random  | split 03 | RMSE: 2.982890
+RandomForest | random  | split 04 | RMSE: 3.262713
+RandomForest | random  | split 05 | RMSE: 2.842216
+RandomForest | grouped | split 01 | RMSE: 2.759022
+RandomForest | grouped | split 02 | RMSE: 3.348159
+RandomForest | grouped | split 03 | RMSE: 3.060045
+RandomForest | grouped | split 04 | RMSE: 2.827265
+RandomForest | grouped | split 05 | RMSE: 3.019203
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (578 total on disk)
+MLP          | random  | split 01 | RMSE: 3.290769
+MLP          | random  | split 02 | RMSE: 3.840107
+MLP          | random  | split 03 | RMSE: 3.853930
+MLP          | random  | split 04 | RMSE: 3.605440
+MLP          | random  | split 05 | RMSE: 3.786480
+MLP          | grouped | split 01 | RMSE: 3.545579
+MLP          | grouped | split 02 | RMSE: 4.023612
+MLP          | grouped | split 03 | RMSE: 3.414872
+MLP          | grouped | split 04 | RMSE: 3.454685
+MLP          | grouped | split 05 | RMSE: 3.839448
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (588 total on disk)
+SVR          | random  | split 01 | RMSE: 4.868773
+SVR          | random  | split 02 | RMSE: 4.773517
+SVR          | random  | split 03 | RMSE: 4.833429
+SVR          | random  | split 04 | RMSE: 4.544346
+SVR          | random  | split 05 | RMSE: 4.668877
+SVR          | grouped | split 01 | RMSE: 4.475360
+SVR          | grouped | split 02 | RMSE: 5.120680
+SVR          | grouped | split 03 | RMSE: 4.321514
+SVR          | grouped | split 04 | RMSE: 4.903091
+SVR          | grouped | split 05 | RMSE: 5.137052
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (598 total on disk)
+XGBoost      | random  | split 01 | RMSE: 2.898260
+XGBoost      | random  | split 02 | RMSE: 3.066581
+XGBoost      | random  | split 03 | RMSE: 3.236467
+XGBoost      | random  | split 04 | RMSE: 3.259739
+XGBoost      | random  | split 05 | RMSE: 3.006407
+XGBoost      | grouped | split 01 | RMSE: 2.790684
+XGBoost      | grouped | split 02 | RMSE: 3.501485
+XGBoost      | grouped | split 03 | RMSE: 3.311445
+XGBoost      | grouped | split 04 | RMSE: 3.005539
+XGBoost      | grouped | split 05 | RMSE: 3.130827
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (608 total on disk)
+LightGBM     | random  | split 01 | RMSE: 2.907466
+LightGBM     | random  | split 02 | RMSE: 3.063870
+LightGBM     | random  | split 03 | RMSE: 3.042337
+LightGBM     | random  | split 04 | RMSE: 3.098000
+LightGBM     | random  | split 05 | RMSE: 2.871650
+LightGBM     | grouped | split 01 | RMSE: 2.914214
+LightGBM     | grouped | split 02 | RMSE: 3.427700
+LightGBM     | grouped | split 03 | RMSE: 3.090662
+LightGBM     | grouped | split 04 | RMSE: 2.950993
+LightGBM     | grouped | split 05 | RMSE: 3.075848
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (618 total on disk)
+CatBoost     | random  | split 01 | RMSE: 2.741806
+CatBoost     | random  | split 02 | RMSE: 2.973857
+CatBoost     | random  | split 03 | RMSE: 2.982444
+CatBoost     | random  | split 04 | RMSE: 3.054824
+CatBoost     | random  | split 05 | RMSE: 2.722739
+CatBoost     | grouped | split 01 | RMSE: 2.690578
+CatBoost     | grouped | split 02 | RMSE: 3.213879
+CatBoost     | grouped | split 03 | RMSE: 2.988053
+CatBoost     | grouped | split 04 | RMSE: 2.907370
+CatBoost     | grouped | split 05 | RMSE: 3.022306
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (628 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 2.160180
+TabPFN2.5    | random  | split 02 | RMSE: 2.266953
+TabPFN2.5    | random  | split 03 | RMSE: 2.750500
+TabPFN2.5    | random  | split 04 | RMSE: 2.615255
+TabPFN2.5    | random  | split 05 | RMSE: 2.430738
+TabPFN2.5    | grouped | split 01 | RMSE: 2.376393
+TabPFN2.5    | grouped | split 02 | RMSE: 2.887465
+TabPFN2.5    | grouped | split 03 | RMSE: 2.538805
+TabPFN2.5    | grouped | split 04 | RMSE: 2.432262
+TabPFN2.5    | grouped | split 05 | RMSE: 2.617287
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (638 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 2.156035
+TabPFN3.0    | random  | split 02 | RMSE: 2.105552
+TabPFN3.0    | random  | split 03 | RMSE: 2.607113
+TabPFN3.0    | random  | split 04 | RMSE: 2.505382
+TabPFN3.0    | random  | split 05 | RMSE: 2.398028
+TabPFN3.0    | grouped | split 01 | RMSE: 2.273521
+TabPFN3.0    | grouped | split 02 | RMSE: 2.863360
+TabPFN3.0    | grouped | split 03 | RMSE: 2.381808
+TabPFN3.0    | grouped | split 04 | RMSE: 2.385569
+TabPFN3.0    | grouped | split 05 | RMSE: 2.570989
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (648 total on disk)
+
+[6/20] 15_Jorgenson_Temp_Cpx_regression.csv (Regression)
+  Using configured target column 'T_C' for '15_Jorgenson_Temp_Cpx_regression'.
+  Using group column 'group_experiment' for '15_Jorgenson_Temp_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '15_Jorgenson_Temp_Cpx_regression': ['group_experiment']
+  X: (1772, 9), y: (1772,)
+LinReg       | random  | split 01 | RMSE: 87.281615
+LinReg       | random  | split 02 | RMSE: 91.147387
+LinReg       | random  | split 03 | RMSE: 92.072224
+LinReg       | random  | split 04 | RMSE: 87.147047
+LinReg       | random  | split 05 | RMSE: 90.799446
+LinReg       | grouped | split 01 | RMSE: 93.939946
+LinReg       | grouped | split 02 | RMSE: 98.640934
+LinReg       | grouped | split 03 | RMSE: 88.741112
+LinReg       | grouped | split 04 | RMSE: 85.690129
+LinReg       | grouped | split 05 | RMSE: 94.225837
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (658 total on disk)
+RandomForest | random  | split 01 | RMSE: 64.790755
+RandomForest | random  | split 02 | RMSE: 63.314621
+RandomForest | random  | split 03 | RMSE: 62.203120
+RandomForest | random  | split 04 | RMSE: 62.616476
+RandomForest | random  | split 05 | RMSE: 74.877599
+RandomForest | grouped | split 01 | RMSE: 91.831566
+RandomForest | grouped | split 02 | RMSE: 76.290717
+RandomForest | grouped | split 03 | RMSE: 70.912627
+RandomForest | grouped | split 04 | RMSE: 61.362289
+RandomForest | grouped | split 05 | RMSE: 71.239212
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (668 total on disk)
+MLP          | random  | split 01 | RMSE: 96.877800
+MLP          | random  | split 02 | RMSE: 90.543209
+MLP          | random  | split 03 | RMSE: 98.045638
+MLP          | random  | split 04 | RMSE: 98.497224
+MLP          | random  | split 05 | RMSE: 105.176101
+MLP          | grouped | split 01 | RMSE: 92.474172
+MLP          | grouped | split 02 | RMSE: 102.234865
+MLP          | grouped | split 03 | RMSE: 100.421489
+MLP          | grouped | split 04 | RMSE: 96.936133
+MLP          | grouped | split 05 | RMSE: 99.465248
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (678 total on disk)
+SVR          | random  | split 01 | RMSE: 140.381371
+SVR          | random  | split 02 | RMSE: 137.783980
+SVR          | random  | split 03 | RMSE: 137.631475
+SVR          | random  | split 04 | RMSE: 137.400778
+SVR          | random  | split 05 | RMSE: 151.038147
+SVR          | grouped | split 01 | RMSE: 114.008707
+SVR          | grouped | split 02 | RMSE: 148.913263
+SVR          | grouped | split 03 | RMSE: 142.238496
+SVR          | grouped | split 04 | RMSE: 144.001854
+SVR          | grouped | split 05 | RMSE: 156.228638
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (688 total on disk)
+XGBoost      | random  | split 01 | RMSE: 63.859936
+XGBoost      | random  | split 02 | RMSE: 64.111174
+XGBoost      | random  | split 03 | RMSE: 65.793791
+XGBoost      | random  | split 04 | RMSE: 63.009064
+XGBoost      | random  | split 05 | RMSE: 74.344378
+XGBoost      | grouped | split 01 | RMSE: 109.225345
+XGBoost      | grouped | split 02 | RMSE: 76.523984
+XGBoost      | grouped | split 03 | RMSE: 69.924301
+XGBoost      | grouped | split 04 | RMSE: 64.335474
+XGBoost      | grouped | split 05 | RMSE: 72.135379
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (698 total on disk)
+LightGBM     | random  | split 01 | RMSE: 64.268265
+LightGBM     | random  | split 02 | RMSE: 61.153063
+LightGBM     | random  | split 03 | RMSE: 64.818107
+LightGBM     | random  | split 04 | RMSE: 61.332379
+LightGBM     | random  | split 05 | RMSE: 64.564239
+LightGBM     | grouped | split 01 | RMSE: 94.666662
+LightGBM     | grouped | split 02 | RMSE: 71.585019
+LightGBM     | grouped | split 03 | RMSE: 67.340817
+LightGBM     | grouped | split 04 | RMSE: 65.353224
+LightGBM     | grouped | split 05 | RMSE: 70.748272
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (708 total on disk)
+CatBoost     | random  | split 01 | RMSE: 58.338904
+CatBoost     | random  | split 02 | RMSE: 61.146974
+CatBoost     | random  | split 03 | RMSE: 60.325815
+CatBoost     | random  | split 04 | RMSE: 58.856481
+CatBoost     | random  | split 05 | RMSE: 64.571491
+CatBoost     | grouped | split 01 | RMSE: 85.642128
+CatBoost     | grouped | split 02 | RMSE: 72.237540
+CatBoost     | grouped | split 03 | RMSE: 66.074233
+CatBoost     | grouped | split 04 | RMSE: 59.684055
+CatBoost     | grouped | split 05 | RMSE: 67.202511
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (718 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 47.294472
+TabPFN2.5    | random  | split 02 | RMSE: 46.569281
+TabPFN2.5    | random  | split 03 | RMSE: 52.464390
+TabPFN2.5    | random  | split 04 | RMSE: 48.481144
+TabPFN2.5    | random  | split 05 | RMSE: 53.643000
+TabPFN2.5    | grouped | split 01 | RMSE: 97.087775
+TabPFN2.5    | grouped | split 02 | RMSE: 59.399349
+TabPFN2.5    | grouped | split 03 | RMSE: 52.502064
+TabPFN2.5    | grouped | split 04 | RMSE: 53.008224
+TabPFN2.5    | grouped | split 05 | RMSE: 60.181990
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (728 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 47.251352
+TabPFN3.0    | random  | split 02 | RMSE: 46.792807
+TabPFN3.0    | random  | split 03 | RMSE: 51.841178
+TabPFN3.0    | random  | split 04 | RMSE: 44.987300
+TabPFN3.0    | random  | split 05 | RMSE: 54.686357
+TabPFN3.0    | grouped | split 01 | RMSE: 83.505483
+TabPFN3.0    | grouped | split 02 | RMSE: 57.214113
+TabPFN3.0    | grouped | split 03 | RMSE: 50.607456
+TabPFN3.0    | grouped | split 04 | RMSE: 53.531325
+TabPFN3.0    | grouped | split 05 | RMSE: 59.428018
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (738 total on disk)
+
+[7/20] 16_Jorgenson_Temp_Liq_regression.csv (Regression)
+  Using configured target column 'T_C' for '16_Jorgenson_Temp_Liq_regression'.
+  Using group column 'group_experiment' for '16_Jorgenson_Temp_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '16_Jorgenson_Temp_Liq_regression': ['group_experiment']
+  X: (1673, 9), y: (1673,)
+LinReg       | random  | split 01 | RMSE: 88.490521
+LinReg       | random  | split 02 | RMSE: 80.479424
+LinReg       | random  | split 03 | RMSE: 88.589194
+LinReg       | random  | split 04 | RMSE: 82.425464
+LinReg       | random  | split 05 | RMSE: 85.110786
+LinReg       | grouped | split 01 | RMSE: 86.011033
+LinReg       | grouped | split 02 | RMSE: 78.389254
+LinReg       | grouped | split 03 | RMSE: 89.953382
+LinReg       | grouped | split 04 | RMSE: 91.367020
+LinReg       | grouped | split 05 | RMSE: 79.821205
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (748 total on disk)
+RandomForest | random  | split 01 | RMSE: 67.188991
+RandomForest | random  | split 02 | RMSE: 58.425900
+RandomForest | random  | split 03 | RMSE: 62.046825
+RandomForest | random  | split 04 | RMSE: 63.797059
+RandomForest | random  | split 05 | RMSE: 53.437268
+RandomForest | grouped | split 01 | RMSE: 63.181136
+RandomForest | grouped | split 02 | RMSE: 58.646805
+RandomForest | grouped | split 03 | RMSE: 66.439700
+RandomForest | grouped | split 04 | RMSE: 62.544826
+RandomForest | grouped | split 05 | RMSE: 59.406098
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (758 total on disk)
+MLP          | random  | split 01 | RMSE: 96.757768
+MLP          | random  | split 02 | RMSE: 91.590773
+MLP          | random  | split 03 | RMSE: 97.086446
+MLP          | random  | split 04 | RMSE: 95.743707
+MLP          | random  | split 05 | RMSE: 90.994855
+MLP          | grouped | split 01 | RMSE: 93.670731
+MLP          | grouped | split 02 | RMSE: 89.246491
+MLP          | grouped | split 03 | RMSE: 96.435895
+MLP          | grouped | split 04 | RMSE: 100.717712
+MLP          | grouped | split 05 | RMSE: 94.366107
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (768 total on disk)
+SVR          | random  | split 01 | RMSE: 134.501244
+SVR          | random  | split 02 | RMSE: 130.179287
+SVR          | random  | split 03 | RMSE: 131.652402
+SVR          | random  | split 04 | RMSE: 142.828615
+SVR          | random  | split 05 | RMSE: 132.101301
+SVR          | grouped | split 01 | RMSE: 119.937683
+SVR          | grouped | split 02 | RMSE: 134.507156
+SVR          | grouped | split 03 | RMSE: 129.980266
+SVR          | grouped | split 04 | RMSE: 138.455893
+SVR          | grouped | split 05 | RMSE: 147.448740
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (778 total on disk)
+XGBoost      | random  | split 01 | RMSE: 67.168028
+XGBoost      | random  | split 02 | RMSE: 59.245337
+XGBoost      | random  | split 03 | RMSE: 61.459566
+XGBoost      | random  | split 04 | RMSE: 63.634165
+XGBoost      | random  | split 05 | RMSE: 52.832727
+XGBoost      | grouped | split 01 | RMSE: 67.457946
+XGBoost      | grouped | split 02 | RMSE: 64.177358
+XGBoost      | grouped | split 03 | RMSE: 71.501108
+XGBoost      | grouped | split 04 | RMSE: 64.156924
+XGBoost      | grouped | split 05 | RMSE: 62.841645
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (788 total on disk)
+LightGBM     | random  | split 01 | RMSE: 66.938527
+LightGBM     | random  | split 02 | RMSE: 56.039060
+LightGBM     | random  | split 03 | RMSE: 61.977378
+LightGBM     | random  | split 04 | RMSE: 64.724088
+LightGBM     | random  | split 05 | RMSE: 54.146208
+LightGBM     | grouped | split 01 | RMSE: 65.514252
+LightGBM     | grouped | split 02 | RMSE: 59.848417
+LightGBM     | grouped | split 03 | RMSE: 65.317857
+LightGBM     | grouped | split 04 | RMSE: 61.264477
+LightGBM     | grouped | split 05 | RMSE: 60.645606
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (798 total on disk)
+CatBoost     | random  | split 01 | RMSE: 64.995452
+CatBoost     | random  | split 02 | RMSE: 53.044091
+CatBoost     | random  | split 03 | RMSE: 59.039073
+CatBoost     | random  | split 04 | RMSE: 61.465394
+CatBoost     | random  | split 05 | RMSE: 50.100446
+CatBoost     | grouped | split 01 | RMSE: 60.998629
+CatBoost     | grouped | split 02 | RMSE: 57.308414
+CatBoost     | grouped | split 03 | RMSE: 60.465827
+CatBoost     | grouped | split 04 | RMSE: 61.084510
+CatBoost     | grouped | split 05 | RMSE: 58.152063
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (808 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 55.221576
+TabPFN2.5    | random  | split 02 | RMSE: 44.744083
+TabPFN2.5    | random  | split 03 | RMSE: 40.341762
+TabPFN2.5    | random  | split 04 | RMSE: 52.078290
+TabPFN2.5    | random  | split 05 | RMSE: 37.676625
+TabPFN2.5    | grouped | split 01 | RMSE: 49.289684
+TabPFN2.5    | grouped | split 02 | RMSE: 56.328316
+TabPFN2.5    | grouped | split 03 | RMSE: 49.132893
+TabPFN2.5    | grouped | split 04 | RMSE: 49.167636
+TabPFN2.5    | grouped | split 05 | RMSE: 49.071840
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (818 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 52.236048
+TabPFN3.0    | random  | split 02 | RMSE: 39.803214
+TabPFN3.0    | random  | split 03 | RMSE: 39.971191
+TabPFN3.0    | random  | split 04 | RMSE: 48.031500
+TabPFN3.0    | random  | split 05 | RMSE: 38.145487
+TabPFN3.0    | grouped | split 01 | RMSE: 43.178570
+TabPFN3.0    | grouped | split 02 | RMSE: 51.957693
+TabPFN3.0    | grouped | split 03 | RMSE: 45.564000
+TabPFN3.0    | grouped | split 04 | RMSE: 45.182933
+TabPFN3.0    | grouped | split 05 | RMSE: 49.290474
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (828 total on disk)
+
+[8/20] 17_Pressure_Liq_regression.csv (Regression)
+  Using configured target column 'P_GPa' for '17_Pressure_Liq_regression'.
+  Using group column 'group_experiment' for '17_Pressure_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '17_Pressure_Liq_regression': ['group_experiment']
+  X: (821, 12), y: (821,)
+LinReg       | random  | split 01 | RMSE: 0.649683
+LinReg       | random  | split 02 | RMSE: 0.637520
+LinReg       | random  | split 03 | RMSE: 0.703375
+LinReg       | random  | split 04 | RMSE: 0.717773
+LinReg       | random  | split 05 | RMSE: 0.599424
+LinReg       | grouped | split 01 | RMSE: 0.693752
+LinReg       | grouped | split 02 | RMSE: 0.532094
+LinReg       | grouped | split 03 | RMSE: 0.752427
+LinReg       | grouped | split 04 | RMSE: 0.723218
+LinReg       | grouped | split 05 | RMSE: 0.732510
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (838 total on disk)
+RandomForest | random  | split 01 | RMSE: 0.384169
+RandomForest | random  | split 02 | RMSE: 0.311909
+RandomForest | random  | split 03 | RMSE: 0.509968
+RandomForest | random  | split 04 | RMSE: 0.497808
+RandomForest | random  | split 05 | RMSE: 0.388319
+RandomForest | grouped | split 01 | RMSE: 0.572488
+RandomForest | grouped | split 02 | RMSE: 0.394000
+RandomForest | grouped | split 03 | RMSE: 0.488033
+RandomForest | grouped | split 04 | RMSE: 0.434499
+RandomForest | grouped | split 05 | RMSE: 0.454281
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (848 total on disk)
+MLP          | random  | split 01 | RMSE: 0.539721
+MLP          | random  | split 02 | RMSE: 0.564649
+MLP          | random  | split 03 | RMSE: 0.670829
+MLP          | random  | split 04 | RMSE: 0.623681
+MLP          | random  | split 05 | RMSE: 0.568182
+MLP          | grouped | split 01 | RMSE: 0.614118
+MLP          | grouped | split 02 | RMSE: 0.498411
+MLP          | grouped | split 03 | RMSE: 0.693038
+MLP          | grouped | split 04 | RMSE: 0.585125
+MLP          | grouped | split 05 | RMSE: 0.687940
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (858 total on disk)
+SVR          | random  | split 01 | RMSE: 0.666123
+SVR          | random  | split 02 | RMSE: 0.594222
+SVR          | random  | split 03 | RMSE: 0.773196
+SVR          | random  | split 04 | RMSE: 0.753462
+SVR          | random  | split 05 | RMSE: 0.572523
+SVR          | grouped | split 01 | RMSE: 0.710029
+SVR          | grouped | split 02 | RMSE: 0.537260
+SVR          | grouped | split 03 | RMSE: 0.872464
+SVR          | grouped | split 04 | RMSE: 0.669819
+SVR          | grouped | split 05 | RMSE: 0.644914
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (868 total on disk)
+XGBoost      | random  | split 01 | RMSE: 0.409525
+XGBoost      | random  | split 02 | RMSE: 0.366618
+XGBoost      | random  | split 03 | RMSE: 0.518450
+XGBoost      | random  | split 04 | RMSE: 0.537093
+XGBoost      | random  | split 05 | RMSE: 0.401709
+XGBoost      | grouped | split 01 | RMSE: 0.584070
+XGBoost      | grouped | split 02 | RMSE: 0.439506
+XGBoost      | grouped | split 03 | RMSE: 0.537353
+XGBoost      | grouped | split 04 | RMSE: 0.436075
+XGBoost      | grouped | split 05 | RMSE: 0.521106
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (878 total on disk)
+LightGBM     | random  | split 01 | RMSE: 0.378639
+LightGBM     | random  | split 02 | RMSE: 0.341161
+LightGBM     | random  | split 03 | RMSE: 0.495532
+LightGBM     | random  | split 04 | RMSE: 0.488327
+LightGBM     | random  | split 05 | RMSE: 0.409508
+LightGBM     | grouped | split 01 | RMSE: 0.554059
+LightGBM     | grouped | split 02 | RMSE: 0.403547
+LightGBM     | grouped | split 03 | RMSE: 0.502418
+LightGBM     | grouped | split 04 | RMSE: 0.405528
+LightGBM     | grouped | split 05 | RMSE: 0.425716
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (888 total on disk)
+CatBoost     | random  | split 01 | RMSE: 0.359846
+CatBoost     | random  | split 02 | RMSE: 0.308566
+CatBoost     | random  | split 03 | RMSE: 0.466955
+CatBoost     | random  | split 04 | RMSE: 0.454101
+CatBoost     | random  | split 05 | RMSE: 0.355553
+CatBoost     | grouped | split 01 | RMSE: 0.513307
+CatBoost     | grouped | split 02 | RMSE: 0.388072
+CatBoost     | grouped | split 03 | RMSE: 0.468000
+CatBoost     | grouped | split 04 | RMSE: 0.373627
+CatBoost     | grouped | split 05 | RMSE: 0.419422
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (898 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 0.253224
+TabPFN2.5    | random  | split 02 | RMSE: 0.254015
+TabPFN2.5    | random  | split 03 | RMSE: 0.345444
+TabPFN2.5    | random  | split 04 | RMSE: 0.390501
+TabPFN2.5    | random  | split 05 | RMSE: 0.251338
+TabPFN2.5    | grouped | split 01 | RMSE: 0.448167
+TabPFN2.5    | grouped | split 02 | RMSE: 0.329813
+TabPFN2.5    | grouped | split 03 | RMSE: 0.353255
+TabPFN2.5    | grouped | split 04 | RMSE: 0.319884
+TabPFN2.5    | grouped | split 05 | RMSE: 0.278595
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (908 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 0.240193
+TabPFN3.0    | random  | split 02 | RMSE: 0.231537
+TabPFN3.0    | random  | split 03 | RMSE: 0.350991
+TabPFN3.0    | random  | split 04 | RMSE: 0.378641
+TabPFN3.0    | random  | split 05 | RMSE: 0.249446
+TabPFN3.0    | grouped | split 01 | RMSE: 0.406161
+TabPFN3.0    | grouped | split 02 | RMSE: 0.312080
+TabPFN3.0    | grouped | split 03 | RMSE: 0.326816
+TabPFN3.0    | grouped | split 04 | RMSE: 0.337784
+TabPFN3.0    | grouped | split 05 | RMSE: 0.224195
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (918 total on disk)
+
+[9/20] 18_Temp_Liq_regression.csv (Regression)
+  Using configured target column 'T_K' for '18_Temp_Liq_regression'.
+  Using group column 'group_experiment' for '18_Temp_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '18_Temp_Liq_regression': ['group_experiment']
+  X: (821, 12), y: (821,)
+LinReg       | random  | split 01 | RMSE: 86.810449
+LinReg       | random  | split 02 | RMSE: 78.090516
+LinReg       | random  | split 03 | RMSE: 100.008603
+LinReg       | random  | split 04 | RMSE: 90.158143
+LinReg       | random  | split 05 | RMSE: 74.351657
+LinReg       | grouped | split 01 | RMSE: 89.182849
+LinReg       | grouped | split 02 | RMSE: 70.455267
+LinReg       | grouped | split 03 | RMSE: 89.358121
+LinReg       | grouped | split 04 | RMSE: 93.284382
+LinReg       | grouped | split 05 | RMSE: 92.344987
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (928 total on disk)
+RandomForest | random  | split 01 | RMSE: 54.748661
+RandomForest | random  | split 02 | RMSE: 50.166258
+RandomForest | random  | split 03 | RMSE: 68.336095
+RandomForest | random  | split 04 | RMSE: 66.652067
+RandomForest | random  | split 05 | RMSE: 50.303060
+RandomForest | grouped | split 01 | RMSE: 75.393785
+RandomForest | grouped | split 02 | RMSE: 52.917156
+RandomForest | grouped | split 03 | RMSE: 60.415983
+RandomForest | grouped | split 04 | RMSE: 62.660882
+RandomForest | grouped | split 05 | RMSE: 59.090593
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (938 total on disk)
+MLP          | random  | split 01 | RMSE: 118.296042
+MLP          | random  | split 02 | RMSE: 131.839022
+MLP          | random  | split 03 | RMSE: 156.019221
+MLP          | random  | split 04 | RMSE: 106.655178
+MLP          | random  | split 05 | RMSE: 113.087398
+MLP          | grouped | split 01 | RMSE: 113.542700
+MLP          | grouped | split 02 | RMSE: 106.990508
+MLP          | grouped | split 03 | RMSE: 129.923711
+MLP          | grouped | split 04 | RMSE: 146.309586
+MLP          | grouped | split 05 | RMSE: 136.767899
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (948 total on disk)
+SVR          | random  | split 01 | RMSE: 147.920609
+SVR          | random  | split 02 | RMSE: 161.530817
+SVR          | random  | split 03 | RMSE: 156.876898
+SVR          | random  | split 04 | RMSE: 132.878006
+SVR          | random  | split 05 | RMSE: 132.010894
+SVR          | grouped | split 01 | RMSE: 132.929270
+SVR          | grouped | split 02 | RMSE: 129.864810
+SVR          | grouped | split 03 | RMSE: 162.424900
+SVR          | grouped | split 04 | RMSE: 145.810261
+SVR          | grouped | split 05 | RMSE: 165.863587
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (958 total on disk)
+XGBoost      | random  | split 01 | RMSE: 55.579822
+XGBoost      | random  | split 02 | RMSE: 47.742673
+XGBoost      | random  | split 03 | RMSE: 66.564774
+XGBoost      | random  | split 04 | RMSE: 63.548433
+XGBoost      | random  | split 05 | RMSE: 53.806101
+XGBoost      | grouped | split 01 | RMSE: 69.953854
+XGBoost      | grouped | split 02 | RMSE: 55.623253
+XGBoost      | grouped | split 03 | RMSE: 58.523502
+XGBoost      | grouped | split 04 | RMSE: 58.950003
+XGBoost      | grouped | split 05 | RMSE: 66.503104
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (968 total on disk)
+LightGBM     | random  | split 01 | RMSE: 53.152425
+LightGBM     | random  | split 02 | RMSE: 53.106527
+LightGBM     | random  | split 03 | RMSE: 67.602736
+LightGBM     | random  | split 04 | RMSE: 64.339138
+LightGBM     | random  | split 05 | RMSE: 48.256868
+LightGBM     | grouped | split 01 | RMSE: 68.487869
+LightGBM     | grouped | split 02 | RMSE: 52.294723
+LightGBM     | grouped | split 03 | RMSE: 57.059980
+LightGBM     | grouped | split 04 | RMSE: 58.387209
+LightGBM     | grouped | split 05 | RMSE: 63.456405
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (978 total on disk)
+CatBoost     | random  | split 01 | RMSE: 47.536221
+CatBoost     | random  | split 02 | RMSE: 47.354654
+CatBoost     | random  | split 03 | RMSE: 62.069013
+CatBoost     | random  | split 04 | RMSE: 54.396409
+CatBoost     | random  | split 05 | RMSE: 45.131291
+CatBoost     | grouped | split 01 | RMSE: 60.379053
+CatBoost     | grouped | split 02 | RMSE: 48.015999
+CatBoost     | grouped | split 03 | RMSE: 51.777430
+CatBoost     | grouped | split 04 | RMSE: 51.788134
+CatBoost     | grouped | split 05 | RMSE: 53.702085
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (988 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 42.149596
+TabPFN2.5    | random  | split 02 | RMSE: 42.531625
+TabPFN2.5    | random  | split 03 | RMSE: 54.637115
+TabPFN2.5    | random  | split 04 | RMSE: 49.471959
+TabPFN2.5    | random  | split 05 | RMSE: 35.195599
+TabPFN2.5    | grouped | split 01 | RMSE: 60.565526
+TabPFN2.5    | grouped | split 02 | RMSE: 39.323820
+TabPFN2.5    | grouped | split 03 | RMSE: 40.978698
+TabPFN2.5    | grouped | split 04 | RMSE: 45.310405
+TabPFN2.5    | grouped | split 05 | RMSE: 39.159390
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (998 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 41.030946
+TabPFN3.0    | random  | split 02 | RMSE: 38.650291
+TabPFN3.0    | random  | split 03 | RMSE: 52.862826
+TabPFN3.0    | random  | split 04 | RMSE: 49.662275
+TabPFN3.0    | random  | split 05 | RMSE: 34.716062
+TabPFN3.0    | grouped | split 01 | RMSE: 55.992334
+TabPFN3.0    | grouped | split 02 | RMSE: 37.845713
+TabPFN3.0    | grouped | split 03 | RMSE: 38.384303
+TabPFN3.0    | grouped | split 04 | RMSE: 41.609574
+TabPFN3.0    | grouped | split 05 | RMSE: 38.703496
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (1008 total on disk)
+
+[10/20] 19_Pressure_Cpx_regression.csv (Regression)
+  Using configured target column 'P_GPa' for '19_Pressure_Cpx_regression'.
+  Using group column 'group_experiment' for '19_Pressure_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '19_Pressure_Cpx_regression': ['group_experiment']
+  X: (826, 10), y: (826,)
+LinReg       | random  | split 01 | RMSE: 0.475456
+LinReg       | random  | split 02 | RMSE: 0.566500
+LinReg       | random  | split 03 | RMSE: 0.544886
+LinReg       | random  | split 04 | RMSE: 0.511959
+LinReg       | random  | split 05 | RMSE: 0.414258
+LinReg       | grouped | split 01 | RMSE: 0.530354
+LinReg       | grouped | split 02 | RMSE: 0.476334
+LinReg       | grouped | split 03 | RMSE: 0.557883
+LinReg       | grouped | split 04 | RMSE: 0.485679
+LinReg       | grouped | split 05 | RMSE: 0.475181
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1018 total on disk)
+RandomForest | random  | split 01 | RMSE: 0.349006
+RandomForest | random  | split 02 | RMSE: 0.385261
+RandomForest | random  | split 03 | RMSE: 0.383706
+RandomForest | random  | split 04 | RMSE: 0.374273
+RandomForest | random  | split 05 | RMSE: 0.343825
+RandomForest | grouped | split 01 | RMSE: 0.407392
+RandomForest | grouped | split 02 | RMSE: 0.310272
+RandomForest | grouped | split 03 | RMSE: 0.390821
+RandomForest | grouped | split 04 | RMSE: 0.361668
+RandomForest | grouped | split 05 | RMSE: 0.325919
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1028 total on disk)
+MLP          | random  | split 01 | RMSE: 0.406101
+MLP          | random  | split 02 | RMSE: 0.463335
+MLP          | random  | split 03 | RMSE: 0.472159
+MLP          | random  | split 04 | RMSE: 0.424666
+MLP          | random  | split 05 | RMSE: 0.369688
+MLP          | grouped | split 01 | RMSE: 0.563930
+MLP          | grouped | split 02 | RMSE: 0.380667
+MLP          | grouped | split 03 | RMSE: 0.472339
+MLP          | grouped | split 04 | RMSE: 0.433896
+MLP          | grouped | split 05 | RMSE: 0.396148
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1038 total on disk)
+SVR          | random  | split 01 | RMSE: 0.461755
+SVR          | random  | split 02 | RMSE: 0.507165
+SVR          | random  | split 03 | RMSE: 0.515556
+SVR          | random  | split 04 | RMSE: 0.491918
+SVR          | random  | split 05 | RMSE: 0.394850
+SVR          | grouped | split 01 | RMSE: 0.512711
+SVR          | grouped | split 02 | RMSE: 0.376003
+SVR          | grouped | split 03 | RMSE: 0.564087
+SVR          | grouped | split 04 | RMSE: 0.455428
+SVR          | grouped | split 05 | RMSE: 0.467754
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1048 total on disk)
+XGBoost      | random  | split 01 | RMSE: 0.360723
+XGBoost      | random  | split 02 | RMSE: 0.426201
+XGBoost      | random  | split 03 | RMSE: 0.402905
+XGBoost      | random  | split 04 | RMSE: 0.409792
+XGBoost      | random  | split 05 | RMSE: 0.353075
+XGBoost      | grouped | split 01 | RMSE: 0.432840
+XGBoost      | grouped | split 02 | RMSE: 0.307948
+XGBoost      | grouped | split 03 | RMSE: 0.378601
+XGBoost      | grouped | split 04 | RMSE: 0.385360
+XGBoost      | grouped | split 05 | RMSE: 0.355661
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1058 total on disk)
+LightGBM     | random  | split 01 | RMSE: 0.331922
+LightGBM     | random  | split 02 | RMSE: 0.391180
+LightGBM     | random  | split 03 | RMSE: 0.406051
+LightGBM     | random  | split 04 | RMSE: 0.397215
+LightGBM     | random  | split 05 | RMSE: 0.329853
+LightGBM     | grouped | split 01 | RMSE: 0.392883
+LightGBM     | grouped | split 02 | RMSE: 0.328314
+LightGBM     | grouped | split 03 | RMSE: 0.360799
+LightGBM     | grouped | split 04 | RMSE: 0.371304
+LightGBM     | grouped | split 05 | RMSE: 0.342866
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1068 total on disk)
+CatBoost     | random  | split 01 | RMSE: 0.313628
+CatBoost     | random  | split 02 | RMSE: 0.344354
+CatBoost     | random  | split 03 | RMSE: 0.384842
+CatBoost     | random  | split 04 | RMSE: 0.347949
+CatBoost     | random  | split 05 | RMSE: 0.347197
+CatBoost     | grouped | split 01 | RMSE: 0.376995
+CatBoost     | grouped | split 02 | RMSE: 0.291264
+CatBoost     | grouped | split 03 | RMSE: 0.367386
+CatBoost     | grouped | split 04 | RMSE: 0.349468
+CatBoost     | grouped | split 05 | RMSE: 0.324383
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1078 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 0.269513
+TabPFN2.5    | random  | split 02 | RMSE: 0.291245
+TabPFN2.5    | random  | split 03 | RMSE: 0.351819
+TabPFN2.5    | random  | split 04 | RMSE: 0.291416
+TabPFN2.5    | random  | split 05 | RMSE: 0.322037
+TabPFN2.5    | grouped | split 01 | RMSE: 0.360389
+TabPFN2.5    | grouped | split 02 | RMSE: 0.230846
+TabPFN2.5    | grouped | split 03 | RMSE: 0.313771
+TabPFN2.5    | grouped | split 04 | RMSE: 0.295661
+TabPFN2.5    | grouped | split 05 | RMSE: 0.283983
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1088 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 0.268204
+TabPFN3.0    | random  | split 02 | RMSE: 0.271121
+TabPFN3.0    | random  | split 03 | RMSE: 0.359098
+TabPFN3.0    | random  | split 04 | RMSE: 0.284818
+TabPFN3.0    | random  | split 05 | RMSE: 0.339960
+TabPFN3.0    | grouped | split 01 | RMSE: 0.373096
+TabPFN3.0    | grouped | split 02 | RMSE: 0.244639
+TabPFN3.0    | grouped | split 03 | RMSE: 0.326206
+TabPFN3.0    | grouped | split 04 | RMSE: 0.304760
+TabPFN3.0    | grouped | split 05 | RMSE: 0.272257
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1098 total on disk)
+Skipping 1_TE_Data_classification.csv: detected as classification (not regression)
+
+[12/20] 20_Temp_Cpx_regression.csv (Regression)
+  Using configured target column 'T_K' for '20_Temp_Cpx_regression'.
+  Using group column 'group_experiment' for '20_Temp_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '20_Temp_Cpx_regression': ['group_experiment']
+  X: (826, 10), y: (826,)
+LinReg       | random  | split 01 | RMSE: 89.958170
+LinReg       | random  | split 02 | RMSE: 96.016681
+LinReg       | random  | split 03 | RMSE: 98.507074
+LinReg       | random  | split 04 | RMSE: 89.624901
+LinReg       | random  | split 05 | RMSE: 90.848933
+LinReg       | grouped | split 01 | RMSE: 102.309089
+LinReg       | grouped | split 02 | RMSE: 91.792197
+LinReg       | grouped | split 03 | RMSE: 94.085495
+LinReg       | grouped | split 04 | RMSE: 84.669607
+LinReg       | grouped | split 05 | RMSE: 96.743113
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1108 total on disk)
+RandomForest | random  | split 01 | RMSE: 77.169465
+RandomForest | random  | split 02 | RMSE: 75.818742
+RandomForest | random  | split 03 | RMSE: 69.585623
+RandomForest | random  | split 04 | RMSE: 78.053804
+RandomForest | random  | split 05 | RMSE: 69.154267
+RandomForest | grouped | split 01 | RMSE: 79.303016
+RandomForest | grouped | split 02 | RMSE: 74.793508
+RandomForest | grouped | split 03 | RMSE: 70.653805
+RandomForest | grouped | split 04 | RMSE: 68.118743
+RandomForest | grouped | split 05 | RMSE: 77.877356
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1118 total on disk)
+MLP          | random  | split 01 | RMSE: 151.122095
+MLP          | random  | split 02 | RMSE: 154.271561
+MLP          | random  | split 03 | RMSE: 138.393062
+MLP          | random  | split 04 | RMSE: 127.792043
+MLP          | random  | split 05 | RMSE: 141.166804
+MLP          | grouped | split 01 | RMSE: 127.974276
+MLP          | grouped | split 02 | RMSE: 124.772953
+MLP          | grouped | split 03 | RMSE: 154.493632
+MLP          | grouped | split 04 | RMSE: 137.694761
+MLP          | grouped | split 05 | RMSE: 164.457454
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1128 total on disk)
+SVR          | random  | split 01 | RMSE: 164.108122
+SVR          | random  | split 02 | RMSE: 166.026141
+SVR          | random  | split 03 | RMSE: 148.204458
+SVR          | random  | split 04 | RMSE: 135.590830
+SVR          | random  | split 05 | RMSE: 153.033569
+SVR          | grouped | split 01 | RMSE: 139.423696
+SVR          | grouped | split 02 | RMSE: 138.248693
+SVR          | grouped | split 03 | RMSE: 168.594957
+SVR          | grouped | split 04 | RMSE: 150.168857
+SVR          | grouped | split 05 | RMSE: 176.239480
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1138 total on disk)
+XGBoost      | random  | split 01 | RMSE: 79.636789
+XGBoost      | random  | split 02 | RMSE: 73.424920
+XGBoost      | random  | split 03 | RMSE: 69.276257
+XGBoost      | random  | split 04 | RMSE: 77.615668
+XGBoost      | random  | split 05 | RMSE: 71.605876
+XGBoost      | grouped | split 01 | RMSE: 79.941095
+XGBoost      | grouped | split 02 | RMSE: 80.304169
+XGBoost      | grouped | split 03 | RMSE: 77.735190
+XGBoost      | grouped | split 04 | RMSE: 72.717884
+XGBoost      | grouped | split 05 | RMSE: 81.240996
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1148 total on disk)
+LightGBM     | random  | split 01 | RMSE: 74.355756
+LightGBM     | random  | split 02 | RMSE: 76.764410
+LightGBM     | random  | split 03 | RMSE: 72.484743
+LightGBM     | random  | split 04 | RMSE: 81.707893
+LightGBM     | random  | split 05 | RMSE: 73.206971
+LightGBM     | grouped | split 01 | RMSE: 79.961267
+LightGBM     | grouped | split 02 | RMSE: 76.466230
+LightGBM     | grouped | split 03 | RMSE: 70.380668
+LightGBM     | grouped | split 04 | RMSE: 68.787145
+LightGBM     | grouped | split 05 | RMSE: 76.460642
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1158 total on disk)
+CatBoost     | random  | split 01 | RMSE: 66.878928
+CatBoost     | random  | split 02 | RMSE: 71.104969
+CatBoost     | random  | split 03 | RMSE: 68.394119
+CatBoost     | random  | split 04 | RMSE: 71.593334
+CatBoost     | random  | split 05 | RMSE: 70.514227
+CatBoost     | grouped | split 01 | RMSE: 76.022060
+CatBoost     | grouped | split 02 | RMSE: 66.883590
+CatBoost     | grouped | split 03 | RMSE: 67.840221
+CatBoost     | grouped | split 04 | RMSE: 65.636242
+CatBoost     | grouped | split 05 | RMSE: 73.542695
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1168 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 60.371524
+TabPFN2.5    | random  | split 02 | RMSE: 51.084936
+TabPFN2.5    | random  | split 03 | RMSE: 55.587921
+TabPFN2.5    | random  | split 04 | RMSE: 58.477113
+TabPFN2.5    | random  | split 05 | RMSE: 64.686365
+TabPFN2.5    | grouped | split 01 | RMSE: 65.595495
+TabPFN2.5    | grouped | split 02 | RMSE: 59.931768
+TabPFN2.5    | grouped | split 03 | RMSE: 58.434150
+TabPFN2.5    | grouped | split 04 | RMSE: 57.081352
+TabPFN2.5    | grouped | split 05 | RMSE: 58.162503
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1178 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 58.680036
+TabPFN3.0    | random  | split 02 | RMSE: 51.251082
+TabPFN3.0    | random  | split 03 | RMSE: 56.216957
+TabPFN3.0    | random  | split 04 | RMSE: 60.385030
+TabPFN3.0    | random  | split 05 | RMSE: 62.390941
+TabPFN3.0    | grouped | split 01 | RMSE: 65.383332
+TabPFN3.0    | grouped | split 02 | RMSE: 55.658415
+TabPFN3.0    | grouped | split 03 | RMSE: 59.768182
+TabPFN3.0    | grouped | split 04 | RMSE: 56.273114
+TabPFN3.0    | grouped | split 05 | RMSE: 57.992878
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1188 total on disk)
+Skipping 2_Labelled_dataset_MajorI_classification.csv: detected as classification (not regression)
+Skipping 3_Labelled_dataset_Trace_classification.csv: detected as classification (not regression)
+Skipping 4_zircon_trace_classification.csv: detected as classification (not regression)
+
+[16/20] 5_water_prediction_regression.csv (Regression)
+  Using configured target column 'H2O' for '5_water_prediction_regression'.
+  X: (1467, 22), y: (1467,)
+LinReg       | random  | split 01 | RMSE: 0.110224
+LinReg       | random  | split 02 | RMSE: 0.101990
+LinReg       | random  | split 03 | RMSE: 0.100558
+LinReg       | random  | split 04 | RMSE: 0.085028
+LinReg       | random  | split 05 | RMSE: 0.095725
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1193 total on disk)
+RandomForest | random  | split 01 | RMSE: 0.090304
+RandomForest | random  | split 02 | RMSE: 0.084264
+RandomForest | random  | split 03 | RMSE: 0.086921
+RandomForest | random  | split 04 | RMSE: 0.070543
+RandomForest | random  | split 05 | RMSE: 0.084535
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1198 total on disk)
+MLP          | random  | split 01 | RMSE: 0.263404
+MLP          | random  | split 02 | RMSE: 0.166715
+MLP          | random  | split 03 | RMSE: 0.235169
+MLP          | random  | split 04 | RMSE: 0.165544
+MLP          | random  | split 05 | RMSE: 0.189721
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1203 total on disk)
+SVR          | random  | split 01 | RMSE: 0.118273
+SVR          | random  | split 02 | RMSE: 0.111901
+SVR          | random  | split 03 | RMSE: 0.121515
+SVR          | random  | split 04 | RMSE: 0.100579
+SVR          | random  | split 05 | RMSE: 0.096567
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1208 total on disk)
+XGBoost      | random  | split 01 | RMSE: 0.090248
+XGBoost      | random  | split 02 | RMSE: 0.084489
+XGBoost      | random  | split 03 | RMSE: 0.095100
+XGBoost      | random  | split 04 | RMSE: 0.072472
+XGBoost      | random  | split 05 | RMSE: 0.086881
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1213 total on disk)
+LightGBM     | random  | split 01 | RMSE: 0.090441
+LightGBM     | random  | split 02 | RMSE: 0.078817
+LightGBM     | random  | split 03 | RMSE: 0.087948
+LightGBM     | random  | split 04 | RMSE: 0.077710
+LightGBM     | random  | split 05 | RMSE: 0.075795
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1218 total on disk)
+CatBoost     | random  | split 01 | RMSE: 0.085502
+CatBoost     | random  | split 02 | RMSE: 0.075975
+CatBoost     | random  | split 03 | RMSE: 0.087581
+CatBoost     | random  | split 04 | RMSE: 0.071488
+CatBoost     | random  | split 05 | RMSE: 0.075335
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1223 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 0.066755
+TabPFN2.5    | random  | split 02 | RMSE: 0.072949
+TabPFN2.5    | random  | split 03 | RMSE: 0.073248
+TabPFN2.5    | random  | split 04 | RMSE: 0.062725
+TabPFN2.5    | random  | split 05 | RMSE: 0.080867
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1228 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 0.062304
+TabPFN3.0    | random  | split 02 | RMSE: 0.075964
+TabPFN3.0    | random  | split 03 | RMSE: 0.072863
+TabPFN3.0    | random  | split 04 | RMSE: 0.060368
+TabPFN3.0    | random  | split 05 | RMSE: 0.068664
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1233 total on disk)
+Skipping 6_Volcano_Rock_classification.csv: detected as classification (not regression)
+
+[18/20] 7_Zironc_database_Dataset_1_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '7_Zironc_database_Dataset_1_regression'.
+  Using group column 'group_ref' for '7_Zironc_database_Dataset_1_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '7_Zironc_database_Dataset_1_regression': ['group_ref']
+  X: (6030, 20), y: (6030,)
+LinReg       | random  | split 01 | RMSE: 874.357212
+LinReg       | random  | split 02 | RMSE: 853.279753
+LinReg       | random  | split 03 | RMSE: 889.354418
+LinReg       | random  | split 04 | RMSE: 955.248737
+LinReg       | random  | split 05 | RMSE: 926.281357
+LinReg       | grouped | split 01 | RMSE: 1204.038261
+LinReg       | grouped | split 02 | RMSE: 788.031318
+LinReg       | grouped | split 03 | RMSE: 698.151063
+LinReg       | grouped | split 04 | RMSE: 3314.519966
+LinReg       | grouped | split 05 | RMSE: 679.943026
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1243 total on disk)
+RandomForest | random  | split 01 | RMSE: 563.204471
+RandomForest | random  | split 02 | RMSE: 543.127011
+RandomForest | random  | split 03 | RMSE: 603.363900
+RandomForest | random  | split 04 | RMSE: 573.932322
+RandomForest | random  | split 05 | RMSE: 588.326819
+RandomForest | grouped | split 01 | RMSE: 1038.335607
+RandomForest | grouped | split 02 | RMSE: 664.933460
+RandomForest | grouped | split 03 | RMSE: 643.327445
+RandomForest | grouped | split 04 | RMSE: 1072.338195
+RandomForest | grouped | split 05 | RMSE: 650.184196
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1253 total on disk)
+MLP          | random  | split 01 | RMSE: 794.751097
+MLP          | random  | split 02 | RMSE: 772.142651
+MLP          | random  | split 03 | RMSE: 819.080069
+MLP          | random  | split 04 | RMSE: 795.695581
+MLP          | random  | split 05 | RMSE: 834.956183
+MLP          | grouped | split 01 | RMSE: 1255.959698
+MLP          | grouped | split 02 | RMSE: 774.414196
+MLP          | grouped | split 03 | RMSE: 690.312465
+MLP          | grouped | split 04 | RMSE: 1135.131019
+MLP          | grouped | split 05 | RMSE: 597.263160
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1263 total on disk)
+SVR          | random  | split 01 | RMSE: 980.230622
+SVR          | random  | split 02 | RMSE: 967.363385
+SVR          | random  | split 03 | RMSE: 1018.042621
+SVR          | random  | split 04 | RMSE: 1014.246660
+SVR          | random  | split 05 | RMSE: 1079.871409
+SVR          | grouped | split 01 | RMSE: 1248.666902
+SVR          | grouped | split 02 | RMSE: 889.098350
+SVR          | grouped | split 03 | RMSE: 600.685190
+SVR          | grouped | split 04 | RMSE: 1379.759583
+SVR          | grouped | split 05 | RMSE: 566.670816
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1273 total on disk)
+XGBoost      | random  | split 01 | RMSE: 575.580605
+XGBoost      | random  | split 02 | RMSE: 566.794135
+XGBoost      | random  | split 03 | RMSE: 630.205741
+XGBoost      | random  | split 04 | RMSE: 601.675895
+XGBoost      | random  | split 05 | RMSE: 629.025819
+XGBoost      | grouped | split 01 | RMSE: 1005.076317
+XGBoost      | grouped | split 02 | RMSE: 706.334305
+XGBoost      | grouped | split 03 | RMSE: 687.576527
+XGBoost      | grouped | split 04 | RMSE: 1164.836128
+XGBoost      | grouped | split 05 | RMSE: 706.912792
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1283 total on disk)
+LightGBM     | random  | split 01 | RMSE: 559.027062
+LightGBM     | random  | split 02 | RMSE: 536.904565
+LightGBM     | random  | split 03 | RMSE: 599.707667
+LightGBM     | random  | split 04 | RMSE: 564.074682
+LightGBM     | random  | split 05 | RMSE: 597.430183
+LightGBM     | grouped | split 01 | RMSE: 1037.523051
+LightGBM     | grouped | split 02 | RMSE: 674.756315
+LightGBM     | grouped | split 03 | RMSE: 601.974032
+LightGBM     | grouped | split 04 | RMSE: 1098.312084
+LightGBM     | grouped | split 05 | RMSE: 648.493695
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1293 total on disk)
+CatBoost     | random  | split 01 | RMSE: 545.682094
+CatBoost     | random  | split 02 | RMSE: 510.031483
+CatBoost     | random  | split 03 | RMSE: 581.667627
+CatBoost     | random  | split 04 | RMSE: 542.410752
+CatBoost     | random  | split 05 | RMSE: 552.568791
+CatBoost     | grouped | split 01 | RMSE: 994.701529
+CatBoost     | grouped | split 02 | RMSE: 675.185599
+CatBoost     | grouped | split 03 | RMSE: 597.737844
+CatBoost     | grouped | split 04 | RMSE: 1067.088881
+CatBoost     | grouped | split 05 | RMSE: 628.890605
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1303 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 378.851014
+TabPFN2.5    | random  | split 02 | RMSE: 391.220775
+TabPFN2.5    | random  | split 03 | RMSE: 450.448611
+TabPFN2.5    | random  | split 04 | RMSE: 414.856496
+TabPFN2.5    | random  | split 05 | RMSE: 430.806092
+TabPFN2.5    | grouped | split 01 | RMSE: 958.368277
+TabPFN2.5    | grouped | split 02 | RMSE: 655.758041
+TabPFN2.5    | grouped | split 03 | RMSE: 682.256048
+TabPFN2.5    | grouped | split 04 | RMSE: 1057.503581
+TabPFN2.5    | grouped | split 05 | RMSE: 568.197422
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1313 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 310.302307
+TabPFN3.0    | random  | split 02 | RMSE: 316.234328
+TabPFN3.0    | random  | split 03 | RMSE: 361.645251
+TabPFN3.0    | random  | split 04 | RMSE: 362.998686
+TabPFN3.0    | random  | split 05 | RMSE: 377.655667
+TabPFN3.0    | grouped | split 01 | RMSE: 962.688233
+TabPFN3.0    | grouped | split 02 | RMSE: 659.140769
+TabPFN3.0    | grouped | split 03 | RMSE: 685.951133
+TabPFN3.0    | grouped | split 04 | RMSE: 1065.327543
+TabPFN3.0    | grouped | split 05 | RMSE: 563.345589
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1323 total on disk)
+
+[19/20] 8_Zironc_database_Dataset_2_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '8_Zironc_database_Dataset_2_regression'.
+  Using group column 'group_ref' for '8_Zironc_database_Dataset_2_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '8_Zironc_database_Dataset_2_regression': ['group_ref']
+  X: (733, 20), y: (733,)
+  Warning: only 1 groups (<5 splits); skipping grouped CV for '8_Zironc_database_Dataset_2_regression'.
+LinReg       | random  | split 01 | RMSE: 34.604959
+LinReg       | random  | split 02 | RMSE: 36.750008
+LinReg       | random  | split 03 | RMSE: 38.606564
+LinReg       | random  | split 04 | RMSE: 38.128088
+LinReg       | random  | split 05 | RMSE: 37.308031
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1328 total on disk)
+RandomForest | random  | split 01 | RMSE: 30.398806
+RandomForest | random  | split 02 | RMSE: 33.381201
+RandomForest | random  | split 03 | RMSE: 35.342217
+RandomForest | random  | split 04 | RMSE: 33.444943
+RandomForest | random  | split 05 | RMSE: 33.396575
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1333 total on disk)
+MLP          | random  | split 01 | RMSE: 39.791345
+MLP          | random  | split 02 | RMSE: 43.255851
+MLP          | random  | split 03 | RMSE: 43.316102
+MLP          | random  | split 04 | RMSE: 44.505259
+MLP          | random  | split 05 | RMSE: 42.425487
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1338 total on disk)
+SVR          | random  | split 01 | RMSE: 37.746817
+SVR          | random  | split 02 | RMSE: 41.687807
+SVR          | random  | split 03 | RMSE: 43.353609
+SVR          | random  | split 04 | RMSE: 45.664806
+SVR          | random  | split 05 | RMSE: 40.839496
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1343 total on disk)
+XGBoost      | random  | split 01 | RMSE: 34.305314
+XGBoost      | random  | split 02 | RMSE: 34.587402
+XGBoost      | random  | split 03 | RMSE: 34.709648
+XGBoost      | random  | split 04 | RMSE: 34.037721
+XGBoost      | random  | split 05 | RMSE: 35.617143
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1348 total on disk)
+LightGBM     | random  | split 01 | RMSE: 32.995057
+LightGBM     | random  | split 02 | RMSE: 32.922173
+LightGBM     | random  | split 03 | RMSE: 34.712453
+LightGBM     | random  | split 04 | RMSE: 34.673329
+LightGBM     | random  | split 05 | RMSE: 33.318326
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1353 total on disk)
+CatBoost     | random  | split 01 | RMSE: 30.321423
+CatBoost     | random  | split 02 | RMSE: 31.598899
+CatBoost     | random  | split 03 | RMSE: 33.553341
+CatBoost     | random  | split 04 | RMSE: 31.174577
+CatBoost     | random  | split 05 | RMSE: 32.356833
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1358 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 26.474138
+TabPFN2.5    | random  | split 02 | RMSE: 27.681888
+TabPFN2.5    | random  | split 03 | RMSE: 26.557210
+TabPFN2.5    | random  | split 04 | RMSE: 26.683963
+TabPFN2.5    | random  | split 05 | RMSE: 29.999206
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1363 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 25.901966
+TabPFN3.0    | random  | split 02 | RMSE: 26.634123
+TabPFN3.0    | random  | split 03 | RMSE: 24.898334
+TabPFN3.0    | random  | split 04 | RMSE: 23.240858
+TabPFN3.0    | random  | split 05 | RMSE: 29.695843
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1368 total on disk)
+
+[20/20] 9_Zironc_database_Dataset_3_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '9_Zironc_database_Dataset_3_regression'.
+  Using group column 'group_ref' for '9_Zironc_database_Dataset_3_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '9_Zironc_database_Dataset_3_regression': ['group_ref']
+  X: (65, 20), y: (65,)
+  Warning: only 1 groups (<5 splits); skipping grouped CV for '9_Zironc_database_Dataset_3_regression'.
+LinReg       | random  | split 01 | RMSE: 173.318611
+LinReg       | random  | split 02 | RMSE: 149.623391
+LinReg       | random  | split 03 | RMSE: 249.723134
+LinReg       | random  | split 04 | RMSE: 174.227902
+LinReg       | random  | split 05 | RMSE: 196.248794
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1373 total on disk)
+RandomForest | random  | split 01 | RMSE: 160.715423
+RandomForest | random  | split 02 | RMSE: 127.798954
+RandomForest | random  | split 03 | RMSE: 154.768643
+RandomForest | random  | split 04 | RMSE: 145.465125
+RandomForest | random  | split 05 | RMSE: 156.304027
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1378 total on disk)
+MLP          | random  | split 01 | RMSE: 860.650547
+MLP          | random  | split 02 | RMSE: 1121.767415
+MLP          | random  | split 03 | RMSE: 890.152243
+MLP          | random  | split 04 | RMSE: 1031.225153
+MLP          | random  | split 05 | RMSE: 1244.532227
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1383 total on disk)
+SVR          | random  | split 01 | RMSE: 203.017560
+SVR          | random  | split 02 | RMSE: 58.520157
+SVR          | random  | split 03 | RMSE: 137.488555
+SVR          | random  | split 04 | RMSE: 171.698799
+SVR          | random  | split 05 | RMSE: 93.211973
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1388 total on disk)
+XGBoost      | random  | split 01 | RMSE: 452.305244
+XGBoost      | random  | split 02 | RMSE: 199.801594
+XGBoost      | random  | split 03 | RMSE: 333.783523
+XGBoost      | random  | split 04 | RMSE: 157.307668
+XGBoost      | random  | split 05 | RMSE: 312.896321
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1393 total on disk)
+LightGBM     | random  | split 01 | RMSE: 169.186593
+LightGBM     | random  | split 02 | RMSE: 129.034460
+LightGBM     | random  | split 03 | RMSE: 106.066772
+LightGBM     | random  | split 04 | RMSE: 141.103142
+LightGBM     | random  | split 05 | RMSE: 98.357583
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1398 total on disk)
+CatBoost     | random  | split 01 | RMSE: 167.880091
+CatBoost     | random  | split 02 | RMSE: 126.192512
+CatBoost     | random  | split 03 | RMSE: 102.486334
+CatBoost     | random  | split 04 | RMSE: 151.755610
+CatBoost     | random  | split 05 | RMSE: 99.135535
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1403 total on disk)
+TabPFN2.5    | random  | split 01 | RMSE: 178.871122
+TabPFN2.5    | random  | split 02 | RMSE: 100.194255
+TabPFN2.5    | random  | split 03 | RMSE: 170.114057
+TabPFN2.5    | random  | split 04 | RMSE: 153.041404
+TabPFN2.5    | random  | split 05 | RMSE: 98.838976
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1408 total on disk)
+TabPFN3.0    | random  | split 01 | RMSE: 182.665465
+TabPFN3.0    | random  | split 02 | RMSE: 106.181423
+TabPFN3.0    | random  | split 03 | RMSE: 229.355272
+TabPFN3.0    | random  | split 04 | RMSE: 150.871567
+TabPFN3.0    | random  | split 05 | RMSE: 100.433523
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1413 total on disk)
+
+Regression results: 1035 new rows
+
+Total results: 1413 rows across 20 datasets
+Tasks: {'regression': 1035, 'classification': 378}
+
+Saved leakage-gap report: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/leakage_gap_report.csv
+Relative gap = (random_score - grouped_score) / |grouped_score|, by (dataset, method) — positive means random-CV overstated performance:
+split_type                                       ds  ... gap_relative
+0            7_Zironc_database_Dataset_1_regression  ...     0.560814
+1            7_Zironc_database_Dataset_1_regression  ...     0.473192
+2           10_Zironc_database_Dataset_4_regression  ...     0.371668
+3                     4_zircon_trace_classification  ...     0.371284
+4            7_Zironc_database_Dataset_1_regression  ...     0.327040
+5                     4_zircon_trace_classification  ...     0.313982
+6                     4_zircon_trace_classification  ...     0.312952
+7            7_Zironc_database_Dataset_1_regression  ...     0.310637
+8            7_Zironc_database_Dataset_1_regression  ...     0.296776
+9            7_Zironc_database_Dataset_1_regression  ...     0.296453
+10           7_Zironc_database_Dataset_1_regression  ...     0.294207
+11                    4_zircon_trace_classification  ...     0.285272
+12                    4_zircon_trace_classification  ...     0.283942
+13                    4_zircon_trace_classification  ...     0.282922
+14          10_Zironc_database_Dataset_4_regression  ...     0.271400
+15                    4_zircon_trace_classification  ...     0.252726
+16                    4_zircon_trace_classification  ...     0.250734
+17          10_Zironc_database_Dataset_4_regression  ...     0.249650
+18          10_Zironc_database_Dataset_4_regression  ...     0.238418
+19                 15_Jorgenson_Temp_Cpx_regression  ...     0.228839
+
+[20 rows x 7 columns]
+
+26 (dataset, method) pairs show a relative gap > 15% — likely leakage-dominated, per TabArena/GeochemArena practice:
+split_type                                       ds        method  gap_relative
+0            7_Zironc_database_Dataset_1_regression     TabPFN3.0      0.560814
+1            7_Zironc_database_Dataset_1_regression     TabPFN2.5      0.473192
+2           10_Zironc_database_Dataset_4_regression        LinReg      0.371668
+3                     4_zircon_trace_classification     TabPFN3.0      0.371284
+4            7_Zironc_database_Dataset_1_regression        LinReg      0.327040
+5                     4_zircon_trace_classification      LightGBM      0.313982
+6                     4_zircon_trace_classification       XGBoost      0.312952
+7            7_Zironc_database_Dataset_1_regression      CatBoost      0.310637
+8            7_Zironc_database_Dataset_1_regression       XGBoost      0.296776
+9            7_Zironc_database_Dataset_1_regression      LightGBM      0.296453
+10           7_Zironc_database_Dataset_1_regression  RandomForest      0.294207
+11                    4_zircon_trace_classification     TabPFN2.5      0.285272
+12                    4_zircon_trace_classification  RandomForest      0.283942
+13                    4_zircon_trace_classification           MLP      0.282922
+14          10_Zironc_database_Dataset_4_regression     TabPFN2.5      0.271400
+15                    4_zircon_trace_classification           SVM      0.252726
+16                    4_zircon_trace_classification      CatBoost      0.250734
+17          10_Zironc_database_Dataset_4_regression     TabPFN3.0      0.249650
+18          10_Zironc_database_Dataset_4_regression           SVR      0.238418
+19                 15_Jorgenson_Temp_Cpx_regression     TabPFN2.5      0.228839
+
+============================================================
+CREATING RAW-METRIC BAR PLOTS (ROC-AUC / RMSE per dataset)
+============================================================
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_12_AutomaticRock_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_13_Jorgenson_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_17_Pressure_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_18_Temp_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_19_Pressure_Cpx_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_1_TE_Data_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_20_Temp_Cpx_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_4_zircon_trace_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_5_water_prediction_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_6_Volcano_Rock_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 raw-metric bar plots.
+
+============================================================
+NORMALIZING RESULTS (per dataset, per split)
+============================================================
+Saved normalized results: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/normalized_combined_results.csv
+
+============================================================
+CREATING AGGREGATE BAR PLOT (mean across datasets; error bars = SEM)
+============================================================
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/aggregate_barplot_ranked.pdf
+
+Method Rankings (mean ± SEM):
+  method_display      mean       sem  count
+8      TabPFN3.0  0.952947  0.029595     20
+7      TabPFN2.5  0.947327  0.015109     20
+0             CB  0.886523  0.021755     20
+4             RF  0.839178  0.028993     20
+1           LGBM  0.786279  0.051270     20
+9            XGB  0.785423  0.037844     20
+2         Linear  0.437822  0.075370     20
+5            SVM  0.373575  0.145536      7
+3            MLP  0.319147  0.061709     20
+6            SVR  0.262622  0.103205     13
+
+============================================================
+CREATING PER-DATASET BAR PLOTS (mean across splits; error bars = SEM)
+============================================================
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_12_AutomaticRock_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_13_Jorgenson_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_17_Pressure_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_18_Temp_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_19_Pressure_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_1_TE_Data_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_20_Temp_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_4_zircon_trace_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_5_water_prediction_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_6_Volcano_Rock_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 per-dataset bar plots
+
+============================================================
+SUMMARY STATISTICS BY TASK (mean ± SEM across datasets)
+============================================================
+              task        method      mean       std  count       sem
+0   classification      CatBoost  0.957249  0.056769      7  0.021457
+6   classification     TabPFN2.5  0.943813  0.100935      7  0.038150
+4   classification  RandomForest  0.931230  0.106157      7  0.040123
+8   classification       XGBoost  0.916624  0.143812      7  0.054356
+7   classification     TabPFN3.0  0.909409  0.216722      7  0.081913
+1   classification      LightGBM  0.773626  0.369310      7  0.139586
+3   classification           MLP  0.439454  0.352287      7  0.133152
+2   classification        LogReg  0.384244  0.413289      7  0.156209
+5   classification           SVM  0.373575  0.385051      7  0.145536
+16      regression     TabPFN3.0  0.976391  0.050500     13  0.014006
+15      regression     TabPFN2.5  0.949219  0.046083     13  0.012781
+9       regression      CatBoost  0.848440  0.094269     13  0.026146
+10      regression      LightGBM  0.793091  0.122071     13  0.033856
+13      regression  RandomForest  0.789612  0.115668     13  0.032080
+17      regression       XGBoost  0.714776  0.139866     13  0.038792
+11      regression        LinReg  0.466672  0.303159     13  0.084081
+14      regression           SVR  0.262622  0.372112     13  0.103205
+12      regression           MLP  0.254366  0.213410     13  0.059189
+
+============================================================
+CREATING BIG TABLE (dataset-level summary with ranks)
+============================================================
+Saved big table: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/big_table_all_datasets.csv
+  Shape: (20, 40)
+  Columns: 40
+  Datasets: 20
+
+General benchmark caveats:
+  [13-16] Same 1782 experiments feed all four Jorgenson tasks; do not treat as four independent datasets when aggregating benchmark scores.
+  [17-20] Same 850 rows feed all four tasks (Liq pair 17/18, Cpx pair 19/20).
+  [21_rruff_mineral_raw_classification] CAUTION: 257 classes after rare-class filtering; TabPFN2.5/3.0 wrap with ManyClassClassifier at this cardinality, which is very slow (a prior full run stalled >23h on this dataset alone). Consider capping models for this track.
+  [22_rruff_mineral_preprocess_classification] CAUTION: high class cardinality, same TabPFN many-class slowdown risk as dataset 21.
+  [23_mlrod_classification] CAUTION: MLROD is CC BY-NC licensed — do not redistribute/publish results derived from it without checking license terms. Also large (130k spectra, 16 classes); check runtime budget.
+
+Done. Outputs in: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined
+End Time: Fri Jul 24 01:53:50 AM CEST 2026
+Job completed successfully!

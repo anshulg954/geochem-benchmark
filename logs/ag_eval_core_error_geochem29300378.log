@@ -1,0 +1,213 @@
+cpu-bind=MASK - mlgpu13, task  0  0 [1602]: mask 0x1 set
+Eval failed [LogReg] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LogReg] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LogReg] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LogReg] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LogReg] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [XGBoost] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Fit failed [XGBoost] grouped split 2: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15], got [ 0  1  2  4  5  6  7  8  9 10 11 12 14 15 16 17]
+Fit failed [XGBoost] grouped split 3: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15], got [ 0  1  2  3  4  5  6  7  9 11 12 13 14 15 16 17]
+Fit failed [XGBoost] grouped split 4: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16], got [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 16 17]
+Fit failed [XGBoost] grouped split 5: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15], got [ 0  1  2  3  4  5  6  8  9 10 11 12 13 14 15 17]
+Eval failed [LightGBM] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LightGBM] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LightGBM] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LightGBM] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LightGBM] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 4: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 5: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LogReg] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LogReg] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LogReg] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [RandomForest] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [SVM] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [MLP] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [XGBoost] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [XGBoost] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [XGBoost] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LightGBM] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LightGBM] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [LightGBM] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [CatBoost] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN2.5] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 1: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 2: Number of classes in y_true not equal to the number of columns in 'y_score'
+Eval failed [TabPFN3.0] grouped split 3: Number of classes in y_true not equal to the number of columns in 'y_score'
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1284: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1335: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")

@@ -1,0 +1,145 @@
+cpu-bind=MASK - mlgpu13, task  0  0 [14924]: mask 0x1 set
+  Note [11_Lubbers23_major_trace_volcano_classification/TabICL] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabICL] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabICL] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabICL] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1354: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1405: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")

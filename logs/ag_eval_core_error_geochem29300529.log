@@ -1,0 +1,177 @@
+cpu-bind=MASK - mlgpu13, task  0  0 [12383]: mask 0x1 set
+  Note [11_Lubbers23_major_trace_volcano_classification/LogReg] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/LogReg] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/LogReg] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/LogReg] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/RandomForest] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/RandomForest] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/RandomForest] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/RandomForest] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/SVM] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/SVM] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/SVM] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/SVM] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/MLP] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/MLP] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/MLP] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/MLP] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+Fit failed [11_Lubbers23_major_trace_volcano_classification/XGBoost] grouped split 2: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15], got [ 0  1  2  4  5  6  7  8  9 10 11 12 14 15 16 17]
+Fit failed [11_Lubbers23_major_trace_volcano_classification/XGBoost] grouped split 3: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15], got [ 0  1  2  3  4  5  6  7  9 11 12 13 14 15 16 17]
+Fit failed [11_Lubbers23_major_trace_volcano_classification/XGBoost] grouped split 4: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16], got [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 16 17]
+Fit failed [11_Lubbers23_major_trace_volcano_classification/XGBoost] grouped split 5: Invalid classes inferred from unique values of `y`.  Expected: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15], got [ 0  1  2  3  4  5  6  8  9 10 11 12 13 14 15 17]
+  Note [11_Lubbers23_major_trace_volcano_classification/LightGBM] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/LightGBM] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/LightGBM] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/LightGBM] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/CatBoost] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/CatBoost] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/CatBoost] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/CatBoost] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN2.5] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN2.5] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN2.5] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN2.5] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN3.0] grouped split 2: test fold has 8 classes but only 6 were seen in training (small/rare group); ROC-AUC computed over those 6 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN3.0] grouped split 3: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN3.0] grouped split 4: test fold has 9 classes but only 8 were seen in training (small/rare group); ROC-AUC computed over those 8 only.
+  Note [11_Lubbers23_major_trace_volcano_classification/TabPFN3.0] grouped split 5: test fold has 11 classes but only 9 were seen in training (small/rare group); ROC-AUC computed over those 9 only.
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1326: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(
+/work/dlclarge1/guptaa-geochem/geochem-benchmark/benchmark.py:1377: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+  ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")

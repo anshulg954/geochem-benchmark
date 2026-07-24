@@ -1,0 +1,61 @@
+Job ID: 29300379
+Job Name: eval_spectral
+Node: mlgpu13
+Start Time: Thu Jul 23 10:43:22 PM CEST 2026
+Working Directory: /work/dlclarge1/guptaa-geochem/geochem-benchmark
+Python version: Python 3.12.3
+CUDA Available:...
+True
+Starting evaluation pipeline (spectral pass)...
+============================================================
+GEOCHEM BENCHMARK
+============================================================
+============================================================
+SPECTRAL TRACK (RAMAN) — SEPARATE FROM CORE BENCHMARK
+============================================================
+
+============================================================
+CLASSIFICATION EVALUATION
+============================================================
+
+[1/3] 21_rruff_mineral_raw_classification.csv (Classification)
+  Using configured target column 'target' for '21_rruff_mineral_raw_classification'.
+  Dropping 1428 rare classes (fewer than 5 samples).
+  Note: 257 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  X: (2231, 1142), y: (2231,)
+LogReg       | random  | split 01 | ROC AUC: 0.9728 | Train Sum: 1989117 | Test Sum: 498448
+LogReg       | random  | split 02 | ROC AUC: 0.9674 | Train Sum: 1991014 | Test Sum: 496551
+LogReg       | random  | split 03 | ROC AUC: 0.9690 | Train Sum: 1990456 | Test Sum: 497109
+LogReg       | random  | split 04 | ROC AUC: 0.9646 | Train Sum: 1990166 | Test Sum: 497399
+LogReg       | random  | split 05 | ROC AUC: 0.9608 | Train Sum: 1989507 | Test Sum: 498058
+  [checkpoint] saved 5 new row(s) for '21_rruff_mineral_raw_classification' (5 total on disk)
+RandomForest | random  | split 01 | ROC AUC: 0.9545 | Train Sum: 1989117 | Test Sum: 498448
+RandomForest | random  | split 02 | ROC AUC: 0.9574 | Train Sum: 1991014 | Test Sum: 496551
+RandomForest | random  | split 03 | ROC AUC: 0.9493 | Train Sum: 1990456 | Test Sum: 497109
+RandomForest | random  | split 04 | ROC AUC: 0.9566 | Train Sum: 1990166 | Test Sum: 497399
+RandomForest | random  | split 05 | ROC AUC: 0.9468 | Train Sum: 1989507 | Test Sum: 498058
+  [checkpoint] saved 5 new row(s) for '21_rruff_mineral_raw_classification' (10 total on disk)
+SVM          | random  | split 01 | ROC AUC: 0.7642 | Train Sum: 1989117 | Test Sum: 498448
+SVM          | random  | split 02 | ROC AUC: 0.7657 | Train Sum: 1991014 | Test Sum: 496551
+SVM          | random  | split 03 | ROC AUC: 0.7816 | Train Sum: 1990456 | Test Sum: 497109
+SVM          | random  | split 04 | ROC AUC: 0.7890 | Train Sum: 1990166 | Test Sum: 497399
+SVM          | random  | split 05 | ROC AUC: 0.7838 | Train Sum: 1989507 | Test Sum: 498058
+  [checkpoint] saved 5 new row(s) for '21_rruff_mineral_raw_classification' (15 total on disk)
+MLP          | random  | split 01 | ROC AUC: 0.7580 | Train Sum: 1989117 | Test Sum: 498448
+MLP          | random  | split 02 | ROC AUC: 0.7281 | Train Sum: 1991014 | Test Sum: 496551
+MLP          | random  | split 03 | ROC AUC: 0.7568 | Train Sum: 1990456 | Test Sum: 497109
+MLP          | random  | split 04 | ROC AUC: 0.7296 | Train Sum: 1990166 | Test Sum: 497399
+MLP          | random  | split 05 | ROC AUC: 0.7474 | Train Sum: 1989507 | Test Sum: 498058
+  [checkpoint] saved 5 new row(s) for '21_rruff_mineral_raw_classification' (20 total on disk)
+XGBoost      | random  | split 01 | ROC AUC: 0.9589 | Train Sum: 1989117 | Test Sum: 498448
+XGBoost      | random  | split 02 | ROC AUC: 0.9682 | Train Sum: 1991014 | Test Sum: 496551
+XGBoost      | random  | split 03 | ROC AUC: 0.9571 | Train Sum: 1990456 | Test Sum: 497109
+XGBoost      | random  | split 04 | ROC AUC: 0.9708 | Train Sum: 1990166 | Test Sum: 497399
+XGBoost      | random  | split 05 | ROC AUC: 0.9582 | Train Sum: 1989507 | Test Sum: 498058
+  [checkpoint] saved 5 new row(s) for '21_rruff_mineral_raw_classification' (25 total on disk)
+LightGBM     | random  | split 01 | ROC AUC: 0.7108 | Train Sum: 1989117 | Test Sum: 498448
+LightGBM     | random  | split 02 | ROC AUC: 0.6998 | Train Sum: 1991014 | Test Sum: 496551
+LightGBM     | random  | split 03 | ROC AUC: 0.6898 | Train Sum: 1990456 | Test Sum: 497109
+LightGBM     | random  | split 04 | ROC AUC: 0.6930 | Train Sum: 1990166 | Test Sum: 497399
+LightGBM     | random  | split 05 | ROC AUC: 0.7032 | Train Sum: 1989507 | Test Sum: 498058
+  [checkpoint] saved 5 new row(s) for '21_rruff_mineral_raw_classification' (30 total on disk)

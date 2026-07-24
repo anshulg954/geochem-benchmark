@@ -1,0 +1,702 @@
+Job ID: 29300543
+Job Name: eval_core
+Node: mlgpu13
+Start Time: Fri Jul 24 03:00:44 AM CEST 2026
+Working Directory: /work/dlclarge1/guptaa-geochem/geochem-benchmark
+Python version: Python 3.12.3
+CUDA Available:...
+True
+Starting evaluation pipeline (core pass)...
+============================================================
+GEOCHEM BENCHMARK
+============================================================
+============================================================
+CORE COMPOSITIONAL BENCHMARK
+============================================================
+Loaded cached results: 1481 rows across 20 dataset(s) from /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_combined_results.csv
+
+============================================================
+CLASSIFICATION EVALUATION
+============================================================
+Skipping 10_Zironc_database_Dataset_4_regression.csv: detected as regression (not classification)
+
+[2/20] 11_Lubbers23_major_trace_volcano_classification.csv (Classification)
+  Using configured target column 'volcano' for '11_Lubbers23_major_trace_volcano_classification'.
+  Note: 18 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  Using group column 'group_eruption' for '11_Lubbers23_major_trace_volcano_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '11_Lubbers23_major_trace_volcano_classification': ['group_eruption']
+  X: (1718, 43), y: (1718,)
+  Skipping LogReg for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping RandomForest for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping SVM for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping MLP for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping XGBoost for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping LightGBM for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping CatBoost for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping TabPFN2.5 for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+  Skipping TabPFN3.0 for '11_Lubbers23_major_trace_volcano_classification': already in cached results.
+TabICL       | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1179506 | Test Sum: 295397
+TabICL       | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1179841 | Test Sum: 295062
+TabICL       | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 1177374 | Test Sum: 297529
+TabICL       | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1182095 | Test Sum: 292808
+TabICL       | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 1180796 | Test Sum: 294107
+TabICL       | grouped | split 01 | ROC AUC: 1.0000 | Train Sum: 1172328 | Test Sum: 302575
+TabICL       | grouped | split 02 | ROC AUC: 1.0000 | Train Sum: 1279469 | Test Sum: 195434
+TabICL       | grouped | split 03 | ROC AUC: 1.0000 | Train Sum: 1144853 | Test Sum: 330050
+TabICL       | grouped | split 04 | ROC AUC: 0.9719 | Train Sum: 1116695 | Test Sum: 358208
+TabICL       | grouped | split 05 | ROC AUC: 0.9961 | Train Sum: 1186267 | Test Sum: 288636
+  [checkpoint] saved 10 new row(s) for '11_Lubbers23_major_trace_volcano_classification' (1491 total on disk)
+
+[3/20] 12_AutomaticRock_classification.csv (Classification)
+  Using configured target column 'Rock_name' for '12_AutomaticRock_classification'.
+Sampled 50000 rows (Stratified).
+  Note: 15 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  X: (50000, 10), y: (50000,)
+  Skipping LogReg for '12_AutomaticRock_classification': already in cached results.
+  Skipping RandomForest for '12_AutomaticRock_classification': already in cached results.
+  Skipping SVM for '12_AutomaticRock_classification': already in cached results.
+  Skipping MLP for '12_AutomaticRock_classification': already in cached results.
+  Skipping XGBoost for '12_AutomaticRock_classification': already in cached results.
+  Skipping LightGBM for '12_AutomaticRock_classification': already in cached results.
+  Skipping CatBoost for '12_AutomaticRock_classification': already in cached results.
+  Skipping TabPFN2.5 for '12_AutomaticRock_classification': already in cached results.
+  Skipping TabPFN3.0 for '12_AutomaticRock_classification': already in cached results.
+TabICL       | random  | split 01 | ROC AUC: 1.0000 | Train Sum: 1000579823 | Test Sum: 249395177
+TabICL       | random  | split 02 | ROC AUC: 1.0000 | Train Sum: 1000071538 | Test Sum: 249903462
+TabICL       | random  | split 03 | ROC AUC: 1.0000 | Train Sum: 999379764 | Test Sum: 250595236
+TabICL       | random  | split 04 | ROC AUC: 1.0000 | Train Sum: 1000131555 | Test Sum: 249843445
+TabICL       | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 999737320 | Test Sum: 250237680
+  [checkpoint] saved 5 new row(s) for '12_AutomaticRock_classification' (1496 total on disk)
+Skipping 13_Jorgenson_Liq_regression.csv: detected as regression (not classification)
+Skipping 14_Jorgenson_Pressure_Cpx_regression.csv: detected as regression (not classification)
+Skipping 15_Jorgenson_Temp_Cpx_regression.csv: detected as regression (not classification)
+Skipping 16_Jorgenson_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 17_Pressure_Liq_regression.csv: detected as regression (not classification)
+Skipping 18_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 19_Pressure_Cpx_regression.csv: detected as regression (not classification)
+
+[11/20] 1_TE_Data_classification.csv (Classification)
+  Using configured target column 'Label' for '1_TE_Data_classification'.
+  Using group column 'group_deposit' for '1_TE_Data_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '1_TE_Data_classification': ['group_deposit']
+  X: (3632, 12), y: (3632,)
+  Skipping LogReg for '1_TE_Data_classification': already in cached results.
+  Skipping RandomForest for '1_TE_Data_classification': already in cached results.
+  Skipping SVM for '1_TE_Data_classification': already in cached results.
+  Skipping MLP for '1_TE_Data_classification': already in cached results.
+  Skipping XGBoost for '1_TE_Data_classification': already in cached results.
+  Skipping LightGBM for '1_TE_Data_classification': already in cached results.
+  Skipping CatBoost for '1_TE_Data_classification': already in cached results.
+  Skipping TabPFN2.5 for '1_TE_Data_classification': already in cached results.
+  Skipping TabPFN3.0 for '1_TE_Data_classification': already in cached results.
+TabICL       | random  | split 01 | ROC AUC: 0.9998 | Train Sum: 5282041 | Test Sum: 1311855
+TabICL       | random  | split 02 | ROC AUC: 0.9994 | Train Sum: 5283570 | Test Sum: 1310326
+TabICL       | random  | split 03 | ROC AUC: 0.9998 | Train Sum: 5278948 | Test Sum: 1314948
+TabICL       | random  | split 04 | ROC AUC: 0.9998 | Train Sum: 5269679 | Test Sum: 1324217
+TabICL       | random  | split 05 | ROC AUC: 0.9996 | Train Sum: 5261346 | Test Sum: 1332550
+TabICL       | grouped | split 01 | ROC AUC: 0.9253 | Train Sum: 5379107 | Test Sum: 1214789
+TabICL       | grouped | split 02 | ROC AUC: 0.9879 | Train Sum: 5468640 | Test Sum: 1125256
+TabICL       | grouped | split 03 | ROC AUC: 0.9554 | Train Sum: 5032648 | Test Sum: 1561248
+TabICL       | grouped | split 04 | ROC AUC: 0.9593 | Train Sum: 4971197 | Test Sum: 1622699
+TabICL       | grouped | split 05 | ROC AUC: 0.9922 | Train Sum: 5523992 | Test Sum: 1069904
+  [checkpoint] saved 10 new row(s) for '1_TE_Data_classification' (1506 total on disk)
+Skipping 20_Temp_Cpx_regression.csv: detected as regression (not classification)
+
+[13/20] 2_Labelled_dataset_MajorI_classification.csv (Classification)
+  Using configured target column 'TRUE_VALUE' for '2_Labelled_dataset_MajorI_classification'.
+  X: (2089, 9), y: (2089,)
+  Skipping LogReg for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping RandomForest for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping SVM for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping MLP for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping XGBoost for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping LightGBM for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping CatBoost for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping TabPFN2.5 for '2_Labelled_dataset_MajorI_classification': already in cached results.
+  Skipping TabPFN3.0 for '2_Labelled_dataset_MajorI_classification': already in cached results.
+TabICL       | random  | split 01 | ROC AUC: 0.9915 | Train Sum: 1749984 | Test Sum: 430932
+TabICL       | random  | split 02 | ROC AUC: 0.9780 | Train Sum: 1757301 | Test Sum: 423615
+TabICL       | random  | split 03 | ROC AUC: 0.9902 | Train Sum: 1735348 | Test Sum: 445568
+TabICL       | random  | split 04 | ROC AUC: 0.9809 | Train Sum: 1750610 | Test Sum: 430306
+TabICL       | random  | split 05 | ROC AUC: 0.9921 | Train Sum: 1730421 | Test Sum: 450495
+  [checkpoint] saved 5 new row(s) for '2_Labelled_dataset_MajorI_classification' (1511 total on disk)
+
+[14/20] 3_Labelled_dataset_Trace_classification.csv (Classification)
+  Using configured target column 'TRUE_VALUE' for '3_Labelled_dataset_Trace_classification'.
+  X: (872, 30), y: (872,)
+  Skipping LogReg for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping RandomForest for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping SVM for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping MLP for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping XGBoost for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping LightGBM for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping CatBoost for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping TabPFN2.5 for '3_Labelled_dataset_Trace_classification': already in cached results.
+  Skipping TabPFN3.0 for '3_Labelled_dataset_Trace_classification': already in cached results.
+TabICL       | random  | split 01 | ROC AUC: 0.9977 | Train Sum: 305104 | Test Sum: 74652
+TabICL       | random  | split 02 | ROC AUC: 0.9992 | Train Sum: 303465 | Test Sum: 76291
+TabICL       | random  | split 03 | ROC AUC: 0.9944 | Train Sum: 301523 | Test Sum: 78233
+TabICL       | random  | split 04 | ROC AUC: 0.9986 | Train Sum: 305264 | Test Sum: 74492
+TabICL       | random  | split 05 | ROC AUC: 1.0000 | Train Sum: 303668 | Test Sum: 76088
+  [checkpoint] saved 5 new row(s) for '3_Labelled_dataset_Trace_classification' (1516 total on disk)
+
+[15/20] 4_zircon_trace_classification.csv (Classification)
+  Using configured target column 'Rock_Name' for '4_zircon_trace_classification'.
+  Note: 11 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  Using group column 'group_ref' for '4_zircon_trace_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '4_zircon_trace_classification': ['group_ref']
+  X: (7995, 31), y: (7995,)
+  Skipping LogReg for '4_zircon_trace_classification': already in cached results.
+  Skipping RandomForest for '4_zircon_trace_classification': already in cached results.
+  Skipping SVM for '4_zircon_trace_classification': already in cached results.
+  Skipping MLP for '4_zircon_trace_classification': already in cached results.
+  Skipping XGBoost for '4_zircon_trace_classification': already in cached results.
+  Skipping LightGBM for '4_zircon_trace_classification': already in cached results.
+  Skipping CatBoost for '4_zircon_trace_classification': already in cached results.
+  Skipping TabPFN2.5 for '4_zircon_trace_classification': already in cached results.
+  Skipping TabPFN3.0 for '4_zircon_trace_classification': already in cached results.
+TabICL       | random  | split 01 | ROC AUC: 0.9975 | Train Sum: 25555909 | Test Sum: 6400106
+TabICL       | random  | split 02 | ROC AUC: 0.9981 | Train Sum: 25685345 | Test Sum: 6270670
+TabICL       | random  | split 03 | ROC AUC: 0.9983 | Train Sum: 25521098 | Test Sum: 6434917
+TabICL       | random  | split 04 | ROC AUC: 0.9978 | Train Sum: 25556601 | Test Sum: 6399414
+TabICL       | random  | split 05 | ROC AUC: 0.9981 | Train Sum: 25505107 | Test Sum: 6450908
+TabICL       | grouped | split 01 | ROC AUC: 0.6565 | Train Sum: 23761872 | Test Sum: 8194143
+TabICL       | grouped | split 02 | ROC AUC: 0.8169 | Train Sum: 26350132 | Test Sum: 5605883
+TabICL       | grouped | split 03 | ROC AUC: 0.7764 | Train Sum: 25655289 | Test Sum: 6300726
+TabICL       | grouped | split 04 | ROC AUC: 0.8134 | Train Sum: 26758532 | Test Sum: 5197483
+TabICL       | grouped | split 05 | ROC AUC: 0.6703 | Train Sum: 25298235 | Test Sum: 6657780
+  [checkpoint] saved 10 new row(s) for '4_zircon_trace_classification' (1526 total on disk)
+Skipping 5_water_prediction_regression.csv: detected as regression (not classification)
+
+[17/20] 6_Volcano_Rock_classification.csv (Classification)
+  Using configured target column 'Rock Type' for '6_Volcano_Rock_classification'.
+  Note: 20 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  X: (8067, 13), y: (8067,)
+  Skipping LogReg for '6_Volcano_Rock_classification': already in cached results.
+  Skipping RandomForest for '6_Volcano_Rock_classification': already in cached results.
+  Skipping SVM for '6_Volcano_Rock_classification': already in cached results.
+  Skipping MLP for '6_Volcano_Rock_classification': already in cached results.
+  Skipping XGBoost for '6_Volcano_Rock_classification': already in cached results.
+  Skipping LightGBM for '6_Volcano_Rock_classification': already in cached results.
+  Skipping CatBoost for '6_Volcano_Rock_classification': already in cached results.
+  Skipping TabPFN2.5 for '6_Volcano_Rock_classification': already in cached results.
+  Skipping TabPFN3.0 for '6_Volcano_Rock_classification': already in cached results.
+TabICL       | random  | split 01 | ROC AUC: 0.9903 | Train Sum: 26058478 | Test Sum: 6475733
+TabICL       | random  | split 02 | ROC AUC: 0.9917 | Train Sum: 26016504 | Test Sum: 6517707
+TabICL       | random  | split 03 | ROC AUC: 0.9919 | Train Sum: 26013143 | Test Sum: 6521068
+TabICL       | random  | split 04 | ROC AUC: 0.9917 | Train Sum: 26038875 | Test Sum: 6495336
+TabICL       | random  | split 05 | ROC AUC: 0.9902 | Train Sum: 26009844 | Test Sum: 6524367
+  [checkpoint] saved 5 new row(s) for '6_Volcano_Rock_classification' (1531 total on disk)
+Skipping 7_Zironc_database_Dataset_1_regression.csv: detected as regression (not classification)
+Skipping 8_Zironc_database_Dataset_2_regression.csv: detected as regression (not classification)
+Skipping 9_Zironc_database_Dataset_3_regression.csv: detected as regression (not classification)
+
+Classification results: 50 new rows
+
+============================================================
+REGRESSION EVALUATION
+============================================================
+
+[1/20] 10_Zironc_database_Dataset_4_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '10_Zironc_database_Dataset_4_regression'.
+  Using group column 'group_ref' for '10_Zironc_database_Dataset_4_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '10_Zironc_database_Dataset_4_regression': ['group_ref']
+  X: (666, 20), y: (666,)
+  Skipping LinReg for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping RandomForest for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping MLP for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping SVR for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping XGBoost for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping LightGBM for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping CatBoost for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping TabPFN2.5 for '10_Zironc_database_Dataset_4_regression': already in cached results.
+  Skipping TabPFN3.0 for '10_Zironc_database_Dataset_4_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 199.381787
+TabICL       | random  | split 02 | RMSE: 222.890317
+TabICL       | random  | split 03 | RMSE: 191.527989
+TabICL       | random  | split 04 | RMSE: 180.031063
+TabICL       | random  | split 05 | RMSE: 209.628729
+TabICL       | grouped | split 01 | RMSE: 300.175198
+TabICL       | grouped | split 02 | RMSE: 251.074181
+TabICL       | grouped | split 03 | RMSE: 235.254059
+TabICL       | grouped | split 04 | RMSE: 223.470798
+TabICL       | grouped | split 05 | RMSE: 303.707495
+  [checkpoint] saved 10 new row(s) for '10_Zironc_database_Dataset_4_regression' (1541 total on disk)
+Skipping 11_Lubbers23_major_trace_volcano_classification.csv: detected as classification (not regression)
+Skipping 12_AutomaticRock_classification.csv: detected as classification (not regression)
+
+[4/20] 13_Jorgenson_Liq_regression.csv (Regression)
+  Using configured target column 'P_kbar' for '13_Jorgenson_Liq_regression'.
+  Using group column 'group_experiment' for '13_Jorgenson_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '13_Jorgenson_Liq_regression': ['group_experiment']
+  X: (1673, 9), y: (1673,)
+  Skipping LinReg for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping RandomForest for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping MLP for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping SVR for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping XGBoost for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping LightGBM for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping CatBoost for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping TabPFN2.5 for '13_Jorgenson_Liq_regression': already in cached results.
+  Skipping TabPFN3.0 for '13_Jorgenson_Liq_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 3.422403
+TabICL       | random  | split 02 | RMSE: 2.873006
+TabICL       | random  | split 03 | RMSE: 2.882005
+TabICL       | random  | split 04 | RMSE: 3.362443
+TabICL       | random  | split 05 | RMSE: 2.554902
+TabICL       | grouped | split 01 | RMSE: 3.370490
+TabICL       | grouped | split 02 | RMSE: 3.885456
+TabICL       | grouped | split 03 | RMSE: 3.238874
+TabICL       | grouped | split 04 | RMSE: 3.318464
+TabICL       | grouped | split 05 | RMSE: 3.212832
+  [checkpoint] saved 10 new row(s) for '13_Jorgenson_Liq_regression' (1551 total on disk)
+
+[5/20] 14_Jorgenson_Pressure_Cpx_regression.csv (Regression)
+  Using configured target column 'P_kbar' for '14_Jorgenson_Pressure_Cpx_regression'.
+  Using group column 'group_experiment' for '14_Jorgenson_Pressure_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '14_Jorgenson_Pressure_Cpx_regression': ['group_experiment']
+  X: (1772, 9), y: (1772,)
+  Skipping LinReg for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping RandomForest for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping MLP for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping SVR for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping XGBoost for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping LightGBM for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping CatBoost for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping TabPFN2.5 for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+  Skipping TabPFN3.0 for '14_Jorgenson_Pressure_Cpx_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 2.254855
+TabICL       | random  | split 02 | RMSE: 2.137411
+TabICL       | random  | split 03 | RMSE: 2.552208
+TabICL       | random  | split 04 | RMSE: 2.513352
+TabICL       | random  | split 05 | RMSE: 2.400438
+TabICL       | grouped | split 01 | RMSE: 2.287173
+TabICL       | grouped | split 02 | RMSE: 2.821654
+TabICL       | grouped | split 03 | RMSE: 2.376381
+TabICL       | grouped | split 04 | RMSE: 2.417506
+TabICL       | grouped | split 05 | RMSE: 2.707738
+  [checkpoint] saved 10 new row(s) for '14_Jorgenson_Pressure_Cpx_regression' (1561 total on disk)
+
+[6/20] 15_Jorgenson_Temp_Cpx_regression.csv (Regression)
+  Using configured target column 'T_C' for '15_Jorgenson_Temp_Cpx_regression'.
+  Using group column 'group_experiment' for '15_Jorgenson_Temp_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '15_Jorgenson_Temp_Cpx_regression': ['group_experiment']
+  X: (1772, 9), y: (1772,)
+  Skipping LinReg for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping RandomForest for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping MLP for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping SVR for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping XGBoost for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping LightGBM for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping CatBoost for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping TabPFN2.5 for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+  Skipping TabPFN3.0 for '15_Jorgenson_Temp_Cpx_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 48.563738
+TabICL       | random  | split 02 | RMSE: 46.542223
+TabICL       | random  | split 03 | RMSE: 50.848575
+TabICL       | random  | split 04 | RMSE: 47.064534
+TabICL       | random  | split 05 | RMSE: 55.588794
+TabICL       | grouped | split 01 | RMSE: 86.503299
+TabICL       | grouped | split 02 | RMSE: 59.012769
+TabICL       | grouped | split 03 | RMSE: 51.310494
+TabICL       | grouped | split 04 | RMSE: 49.307534
+TabICL       | grouped | split 05 | RMSE: 62.856408
+  [checkpoint] saved 10 new row(s) for '15_Jorgenson_Temp_Cpx_regression' (1571 total on disk)
+
+[7/20] 16_Jorgenson_Temp_Liq_regression.csv (Regression)
+  Using configured target column 'T_C' for '16_Jorgenson_Temp_Liq_regression'.
+  Using group column 'group_experiment' for '16_Jorgenson_Temp_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '16_Jorgenson_Temp_Liq_regression': ['group_experiment']
+  X: (1673, 9), y: (1673,)
+  Skipping LinReg for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping RandomForest for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping MLP for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping SVR for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping XGBoost for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping LightGBM for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping CatBoost for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping TabPFN2.5 for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+  Skipping TabPFN3.0 for '16_Jorgenson_Temp_Liq_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 53.449346
+TabICL       | random  | split 02 | RMSE: 41.934170
+TabICL       | random  | split 03 | RMSE: 41.985027
+TabICL       | random  | split 04 | RMSE: 48.185526
+TabICL       | random  | split 05 | RMSE: 40.371245
+TabICL       | grouped | split 01 | RMSE: 48.853283
+TabICL       | grouped | split 02 | RMSE: 55.102963
+TabICL       | grouped | split 03 | RMSE: 48.743477
+TabICL       | grouped | split 04 | RMSE: 44.846769
+TabICL       | grouped | split 05 | RMSE: 49.194665
+  [checkpoint] saved 10 new row(s) for '16_Jorgenson_Temp_Liq_regression' (1581 total on disk)
+
+[8/20] 17_Pressure_Liq_regression.csv (Regression)
+  Using configured target column 'P_GPa' for '17_Pressure_Liq_regression'.
+  Using group column 'group_experiment' for '17_Pressure_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '17_Pressure_Liq_regression': ['group_experiment']
+  X: (821, 12), y: (821,)
+  Skipping LinReg for '17_Pressure_Liq_regression': already in cached results.
+  Skipping RandomForest for '17_Pressure_Liq_regression': already in cached results.
+  Skipping MLP for '17_Pressure_Liq_regression': already in cached results.
+  Skipping SVR for '17_Pressure_Liq_regression': already in cached results.
+  Skipping XGBoost for '17_Pressure_Liq_regression': already in cached results.
+  Skipping LightGBM for '17_Pressure_Liq_regression': already in cached results.
+  Skipping CatBoost for '17_Pressure_Liq_regression': already in cached results.
+  Skipping TabPFN2.5 for '17_Pressure_Liq_regression': already in cached results.
+  Skipping TabPFN3.0 for '17_Pressure_Liq_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 0.255985
+TabICL       | random  | split 02 | RMSE: 0.219757
+TabICL       | random  | split 03 | RMSE: 0.365736
+TabICL       | random  | split 04 | RMSE: 0.380392
+TabICL       | random  | split 05 | RMSE: 0.241029
+TabICL       | grouped | split 01 | RMSE: 0.400346
+TabICL       | grouped | split 02 | RMSE: 0.291275
+TabICL       | grouped | split 03 | RMSE: 0.335943
+TabICL       | grouped | split 04 | RMSE: 0.306212
+TabICL       | grouped | split 05 | RMSE: 0.265391
+  [checkpoint] saved 10 new row(s) for '17_Pressure_Liq_regression' (1591 total on disk)
+
+[9/20] 18_Temp_Liq_regression.csv (Regression)
+  Using configured target column 'T_K' for '18_Temp_Liq_regression'.
+  Using group column 'group_experiment' for '18_Temp_Liq_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '18_Temp_Liq_regression': ['group_experiment']
+  X: (821, 12), y: (821,)
+  Skipping LinReg for '18_Temp_Liq_regression': already in cached results.
+  Skipping RandomForest for '18_Temp_Liq_regression': already in cached results.
+  Skipping MLP for '18_Temp_Liq_regression': already in cached results.
+  Skipping SVR for '18_Temp_Liq_regression': already in cached results.
+  Skipping XGBoost for '18_Temp_Liq_regression': already in cached results.
+  Skipping LightGBM for '18_Temp_Liq_regression': already in cached results.
+  Skipping CatBoost for '18_Temp_Liq_regression': already in cached results.
+  Skipping TabPFN2.5 for '18_Temp_Liq_regression': already in cached results.
+  Skipping TabPFN3.0 for '18_Temp_Liq_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 42.791579
+TabICL       | random  | split 02 | RMSE: 36.989636
+TabICL       | random  | split 03 | RMSE: 55.078577
+TabICL       | random  | split 04 | RMSE: 52.373686
+TabICL       | random  | split 05 | RMSE: 35.698563
+TabICL       | grouped | split 01 | RMSE: 55.244840
+TabICL       | grouped | split 02 | RMSE: 38.638919
+TabICL       | grouped | split 03 | RMSE: 41.542358
+TabICL       | grouped | split 04 | RMSE: 42.815596
+TabICL       | grouped | split 05 | RMSE: 41.775658
+  [checkpoint] saved 10 new row(s) for '18_Temp_Liq_regression' (1601 total on disk)
+
+[10/20] 19_Pressure_Cpx_regression.csv (Regression)
+  Using configured target column 'P_GPa' for '19_Pressure_Cpx_regression'.
+  Using group column 'group_experiment' for '19_Pressure_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '19_Pressure_Cpx_regression': ['group_experiment']
+  X: (826, 10), y: (826,)
+  Skipping LinReg for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping RandomForest for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping MLP for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping SVR for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping XGBoost for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping LightGBM for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping CatBoost for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping TabPFN2.5 for '19_Pressure_Cpx_regression': already in cached results.
+  Skipping TabPFN3.0 for '19_Pressure_Cpx_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 0.257607
+TabICL       | random  | split 02 | RMSE: 0.280924
+TabICL       | random  | split 03 | RMSE: 0.358096
+TabICL       | random  | split 04 | RMSE: 0.284304
+TabICL       | random  | split 05 | RMSE: 0.342737
+TabICL       | grouped | split 01 | RMSE: 0.348083
+TabICL       | grouped | split 02 | RMSE: 0.236029
+TabICL       | grouped | split 03 | RMSE: 0.310864
+TabICL       | grouped | split 04 | RMSE: 0.292239
+TabICL       | grouped | split 05 | RMSE: 0.270893
+  [checkpoint] saved 10 new row(s) for '19_Pressure_Cpx_regression' (1611 total on disk)
+Skipping 1_TE_Data_classification.csv: detected as classification (not regression)
+
+[12/20] 20_Temp_Cpx_regression.csv (Regression)
+  Using configured target column 'T_K' for '20_Temp_Cpx_regression'.
+  Using group column 'group_experiment' for '20_Temp_Cpx_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '20_Temp_Cpx_regression': ['group_experiment']
+  X: (826, 10), y: (826,)
+  Skipping LinReg for '20_Temp_Cpx_regression': already in cached results.
+  Skipping RandomForest for '20_Temp_Cpx_regression': already in cached results.
+  Skipping MLP for '20_Temp_Cpx_regression': already in cached results.
+  Skipping SVR for '20_Temp_Cpx_regression': already in cached results.
+  Skipping XGBoost for '20_Temp_Cpx_regression': already in cached results.
+  Skipping LightGBM for '20_Temp_Cpx_regression': already in cached results.
+  Skipping CatBoost for '20_Temp_Cpx_regression': already in cached results.
+  Skipping TabPFN2.5 for '20_Temp_Cpx_regression': already in cached results.
+  Skipping TabPFN3.0 for '20_Temp_Cpx_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 57.891602
+TabICL       | random  | split 02 | RMSE: 54.221464
+TabICL       | random  | split 03 | RMSE: 54.682571
+TabICL       | random  | split 04 | RMSE: 61.459177
+TabICL       | random  | split 05 | RMSE: 63.641439
+TabICL       | grouped | split 01 | RMSE: 62.711523
+TabICL       | grouped | split 02 | RMSE: 56.791676
+TabICL       | grouped | split 03 | RMSE: 58.530962
+TabICL       | grouped | split 04 | RMSE: 56.184184
+TabICL       | grouped | split 05 | RMSE: 57.087744
+  [checkpoint] saved 10 new row(s) for '20_Temp_Cpx_regression' (1621 total on disk)
+Skipping 2_Labelled_dataset_MajorI_classification.csv: detected as classification (not regression)
+Skipping 3_Labelled_dataset_Trace_classification.csv: detected as classification (not regression)
+Skipping 4_zircon_trace_classification.csv: detected as classification (not regression)
+
+[16/20] 5_water_prediction_regression.csv (Regression)
+  Using configured target column 'H2O' for '5_water_prediction_regression'.
+  X: (1467, 22), y: (1467,)
+  Skipping LinReg for '5_water_prediction_regression': already in cached results.
+  Skipping RandomForest for '5_water_prediction_regression': already in cached results.
+  Skipping MLP for '5_water_prediction_regression': already in cached results.
+  Skipping SVR for '5_water_prediction_regression': already in cached results.
+  Skipping XGBoost for '5_water_prediction_regression': already in cached results.
+  Skipping LightGBM for '5_water_prediction_regression': already in cached results.
+  Skipping CatBoost for '5_water_prediction_regression': already in cached results.
+  Skipping TabPFN2.5 for '5_water_prediction_regression': already in cached results.
+  Skipping TabPFN3.0 for '5_water_prediction_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 0.068363
+TabICL       | random  | split 02 | RMSE: 0.071846
+TabICL       | random  | split 03 | RMSE: 0.066606
+TabICL       | random  | split 04 | RMSE: 0.057544
+TabICL       | random  | split 05 | RMSE: 0.070892
+  [checkpoint] saved 5 new row(s) for '5_water_prediction_regression' (1626 total on disk)
+Skipping 6_Volcano_Rock_classification.csv: detected as classification (not regression)
+
+[18/20] 7_Zironc_database_Dataset_1_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '7_Zironc_database_Dataset_1_regression'.
+  Using group column 'group_ref' for '7_Zironc_database_Dataset_1_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '7_Zironc_database_Dataset_1_regression': ['group_ref']
+  X: (6030, 20), y: (6030,)
+  Skipping LinReg for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping RandomForest for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping MLP for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping SVR for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping XGBoost for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping LightGBM for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping CatBoost for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping TabPFN2.5 for '7_Zironc_database_Dataset_1_regression': already in cached results.
+  Skipping TabPFN3.0 for '7_Zironc_database_Dataset_1_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 365.177366
+TabICL       | random  | split 02 | RMSE: 363.664252
+TabICL       | random  | split 03 | RMSE: 431.497332
+TabICL       | random  | split 04 | RMSE: 405.628488
+TabICL       | random  | split 05 | RMSE: 433.837568
+TabICL       | grouped | split 01 | RMSE: 955.185265
+TabICL       | grouped | split 02 | RMSE: 662.559286
+TabICL       | grouped | split 03 | RMSE: 704.178987
+TabICL       | grouped | split 04 | RMSE: 1078.036885
+TabICL       | grouped | split 05 | RMSE: 603.151743
+  [checkpoint] saved 10 new row(s) for '7_Zironc_database_Dataset_1_regression' (1636 total on disk)
+
+[19/20] 8_Zironc_database_Dataset_2_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '8_Zironc_database_Dataset_2_regression'.
+  Using group column 'group_ref' for '8_Zironc_database_Dataset_2_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '8_Zironc_database_Dataset_2_regression': ['group_ref']
+  X: (733, 20), y: (733,)
+  Warning: only 1 groups (<5 splits); skipping grouped CV for '8_Zironc_database_Dataset_2_regression'.
+  Skipping LinReg for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping RandomForest for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping MLP for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping SVR for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping XGBoost for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping LightGBM for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping CatBoost for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping TabPFN2.5 for '8_Zironc_database_Dataset_2_regression': already in cached results.
+  Skipping TabPFN3.0 for '8_Zironc_database_Dataset_2_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 26.641718
+TabICL       | random  | split 02 | RMSE: 27.020117
+TabICL       | random  | split 03 | RMSE: 26.802025
+TabICL       | random  | split 04 | RMSE: 27.821772
+TabICL       | random  | split 05 | RMSE: 29.631579
+  [checkpoint] saved 5 new row(s) for '8_Zironc_database_Dataset_2_regression' (1641 total on disk)
+
+[20/20] 9_Zironc_database_Dataset_3_regression.csv (Regression)
+  Using configured target column 'Age (Ma)' for '9_Zironc_database_Dataset_3_regression'.
+  Using group column 'group_ref' for '9_Zironc_database_Dataset_3_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '9_Zironc_database_Dataset_3_regression': ['group_ref']
+  X: (65, 20), y: (65,)
+  Warning: only 1 groups (<5 splits); skipping grouped CV for '9_Zironc_database_Dataset_3_regression'.
+  Skipping LinReg for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping RandomForest for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping MLP for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping SVR for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping XGBoost for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping LightGBM for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping CatBoost for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping TabPFN2.5 for '9_Zironc_database_Dataset_3_regression': already in cached results.
+  Skipping TabPFN3.0 for '9_Zironc_database_Dataset_3_regression': already in cached results.
+TabICL       | random  | split 01 | RMSE: 184.162412
+TabICL       | random  | split 02 | RMSE: 158.584473
+TabICL       | random  | split 03 | RMSE: 158.282570
+TabICL       | random  | split 04 | RMSE: 160.129671
+TabICL       | random  | split 05 | RMSE: 100.219126
+  [checkpoint] saved 5 new row(s) for '9_Zironc_database_Dataset_3_regression' (1646 total on disk)
+
+Regression results: 115 new rows
+
+Total results: 1646 rows across 20 datasets
+Tasks: {'regression': 1150, 'classification': 496}
+
+Saved leakage-gap report: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/leakage_gap_report.csv
+Relative gap = (random_score - grouped_score) / |grouped_score|, by (dataset, method) — positive means random-CV overstated performance:
+split_type                                       ds  ... gap_relative
+0            7_Zironc_database_Dataset_1_regression  ...     0.560814
+1            7_Zironc_database_Dataset_1_regression  ...     0.500437
+2            7_Zironc_database_Dataset_1_regression  ...     0.473192
+3           10_Zironc_database_Dataset_4_regression  ...     0.371668
+4                     4_zircon_trace_classification  ...     0.370095
+5                     4_zircon_trace_classification  ...     0.336494
+6            7_Zironc_database_Dataset_1_regression  ...     0.327040
+7                     4_zircon_trace_classification  ...     0.321496
+8            7_Zironc_database_Dataset_1_regression  ...     0.310637
+9                     4_zircon_trace_classification  ...     0.303847
+10                    4_zircon_trace_classification  ...     0.302166
+11           7_Zironc_database_Dataset_1_regression  ...     0.296776
+12           7_Zironc_database_Dataset_1_regression  ...     0.296453
+13           7_Zironc_database_Dataset_1_regression  ...     0.294207
+14                    4_zircon_trace_classification  ...     0.289156
+15                    4_zircon_trace_classification  ...     0.273312
+16          10_Zironc_database_Dataset_4_regression  ...     0.271400
+17                    4_zircon_trace_classification  ...     0.257803
+18          10_Zironc_database_Dataset_4_regression  ...     0.249650
+19          10_Zironc_database_Dataset_4_regression  ...     0.238418
+
+[20 rows x 7 columns]
+
+32 (dataset, method) pairs show a relative gap > 15% — likely leakage-dominated, per TabArena/GeochemArena practice:
+split_type                                       ds        method  gap_relative
+0            7_Zironc_database_Dataset_1_regression     TabPFN3.0      0.560814
+1            7_Zironc_database_Dataset_1_regression        TabICL      0.500437
+2            7_Zironc_database_Dataset_1_regression     TabPFN2.5      0.473192
+3           10_Zironc_database_Dataset_4_regression        LinReg      0.371668
+4                     4_zircon_trace_classification     TabPFN3.0      0.370095
+5                     4_zircon_trace_classification        TabICL      0.336494
+6            7_Zironc_database_Dataset_1_regression        LinReg      0.327040
+7                     4_zircon_trace_classification           MLP      0.321496
+8            7_Zironc_database_Dataset_1_regression      CatBoost      0.310637
+9                     4_zircon_trace_classification      LightGBM      0.303847
+10                    4_zircon_trace_classification     TabPFN2.5      0.302166
+11           7_Zironc_database_Dataset_1_regression       XGBoost      0.296776
+12           7_Zironc_database_Dataset_1_regression      LightGBM      0.296453
+13           7_Zironc_database_Dataset_1_regression  RandomForest      0.294207
+14                    4_zircon_trace_classification       XGBoost      0.289156
+15                    4_zircon_trace_classification  RandomForest      0.273312
+16          10_Zironc_database_Dataset_4_regression     TabPFN2.5      0.271400
+17                    4_zircon_trace_classification           SVM      0.257803
+18          10_Zironc_database_Dataset_4_regression     TabPFN3.0      0.249650
+19          10_Zironc_database_Dataset_4_regression           SVR      0.238418
+
+============================================================
+CREATING RAW-METRIC BAR PLOTS (ROC-AUC / RMSE per dataset)
+============================================================
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_12_AutomaticRock_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_13_Jorgenson_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_17_Pressure_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_18_Temp_Liq_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_19_Pressure_Cpx_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_1_TE_Data_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_20_Temp_Cpx_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_4_zircon_trace_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_5_water_prediction_regression.pdf
+Saved (classification): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_6_Volcano_Rock_classification.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved (regression): /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_metric_plots/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 raw-metric bar plots.
+
+============================================================
+NORMALIZING RESULTS (per dataset, per split)
+============================================================
+Saved normalized results: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/normalized_combined_results.csv
+
+============================================================
+CREATING AGGREGATE BAR PLOT (mean across datasets; error bars = SEM)
+============================================================
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/aggregate_barplot_ranked.pdf
+
+Method Rankings (mean ± SEM):
+   method_display      mean       sem  count
+9       TabPFN3.0  0.950539  0.027262     20
+7          TabICL  0.947905  0.023612     20
+8       TabPFN2.5  0.939957  0.016580     20
+0              CB  0.885757  0.022268     20
+4              RF  0.836688  0.028652     20
+10            XGB  0.781034  0.035733     20
+1            LGBM  0.780561  0.050088     20
+2          Linear  0.416358  0.072357     20
+5             SVM  0.335648  0.125546      7
+3             MLP  0.316239  0.061979     20
+6             SVR  0.261507  0.102972     13
+
+============================================================
+CREATING PER-DATASET BAR PLOTS (mean across splits; error bars = SEM)
+============================================================
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_10_Zironc_database_Dataset_4_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_11_Lubbers23_major_trace_volcano_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_12_AutomaticRock_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_13_Jorgenson_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_14_Jorgenson_Pressure_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_15_Jorgenson_Temp_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_16_Jorgenson_Temp_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_17_Pressure_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_18_Temp_Liq_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_19_Pressure_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_1_TE_Data_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_20_Temp_Cpx_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_2_Labelled_dataset_MajorI_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_3_Labelled_dataset_Trace_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_4_zircon_trace_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_5_water_prediction_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_6_Volcano_Rock_classification.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_7_Zironc_database_Dataset_1_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_8_Zironc_database_Dataset_2_regression.pdf
+Saved: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/barplot_9_Zironc_database_Dataset_3_regression.pdf
+
+Created 20 per-dataset bar plots
+
+============================================================
+SUMMARY STATISTICS BY TASK (mean ± SEM across datasets)
+============================================================
+              task        method      mean       std  count       sem
+0   classification      CatBoost  0.966182  0.032735      7  0.012373
+7   classification     TabPFN2.5  0.934472  0.116019      7  0.043851
+4   classification  RandomForest  0.933635  0.086513      7  0.032699
+6   classification        TabICL  0.928909  0.158222      7  0.059802
+8   classification     TabPFN3.0  0.914287  0.200458      7  0.075766
+9   classification       XGBoost  0.911911  0.105273      7  0.039789
+1   classification      LightGBM  0.767474  0.357494      7  0.135120
+3   classification           MLP  0.432460  0.357722      7  0.135206
+5   classification           SVM  0.335648  0.332164      7  0.125546
+2   classification        LogReg  0.325515  0.367732      7  0.138989
+18      regression     TabPFN3.0  0.970060  0.047590     13  0.013199
+16      regression        TabICL  0.958134  0.069388     13  0.019245
+17      regression     TabPFN2.5  0.942910  0.044130     13  0.012239
+10      regression      CatBoost  0.842452  0.096757     13  0.026836
+11      regression      LightGBM  0.787608  0.124058     13  0.034408
+14      regression  RandomForest  0.784485  0.117554     13  0.032604
+19      regression       XGBoost  0.710562  0.139714     13  0.038750
+12      regression        LinReg  0.465274  0.301288     13  0.083562
+15      regression           SVR  0.261507  0.371272     13  0.102972
+13      regression           MLP  0.253659  0.213405     13  0.059188
+
+============================================================
+CREATING BIG TABLE (dataset-level summary with ranks)
+============================================================
+Saved big table: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/big_table_all_datasets.csv
+  Shape: (20, 43)
+  Columns: 43
+  Datasets: 20
+
+General benchmark caveats:
+  [13-16] Same 1782 experiments feed all four Jorgenson tasks; do not treat as four independent datasets when aggregating benchmark scores.
+  [17-20] Same 850 rows feed all four tasks (Liq pair 17/18, Cpx pair 19/20).
+  [21_rruff_mineral_raw_classification] CAUTION: 257 classes after rare-class filtering; TabPFN2.5/3.0 wrap with ManyClassClassifier at this cardinality, which is very slow (a prior full run stalled >23h on this dataset alone). Consider capping models for this track.
+  [22_rruff_mineral_preprocess_classification] CAUTION: high class cardinality, same TabPFN many-class slowdown risk as dataset 21.
+  [23_mlrod_classification] CAUTION: MLROD is CC BY-NC licensed — do not redistribute/publish results derived from it without checking license terms. Also large (130k spectra, 16 classes); check runtime budget.
+
+Done. Outputs in: /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined
+End Time: Fri Jul 24 03:07:36 AM CEST 2026
+Job completed successfully!

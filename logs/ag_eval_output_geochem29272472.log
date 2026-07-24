@@ -1,0 +1,66 @@
+Job ID: 29272472
+Job Name: eval_pipeline
+Node: mlgpu14
+Start Time: Thu Jul  9 08:19:43 PM CEST 2026
+Working Directory: /work/dlclarge1/guptaa-geochem/geochem-benchmark
+Python version: Python 3.10.12
+CUDA Available:...
+True
+Starting evaluation pipeline...
+============================================================
+COMBINED CLASSIFICATION AND REGRESSION BENCHMARK
+============================================================
+Loaded cached results: 900 rows across 20 dataset(s) from /work/dlclarge1/guptaa-geochem/geochem-benchmark/results/benchmark_outputs_combined/raw_combined_results.csv
+
+============================================================
+CLASSIFICATION EVALUATION
+============================================================
+Skipping 10_Zironc_database_Dataset_4_regression.csv: detected as regression (not classification)
+Skipping 11_Lubbers23_major_trace_volcano_classification.csv: already in cached results.
+Skipping 12_AutomaticRock_classification.csv: already in cached results.
+Skipping 13_Jorgenson_Liq_regression.csv: detected as regression (not classification)
+Skipping 14_Jorgenson_Pressure_Cpx_regression.csv: detected as regression (not classification)
+Skipping 15_Jorgenson_Temp_Cpx_regression.csv: detected as regression (not classification)
+Skipping 16_Jorgenson_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 17_Pressure_Liq_regression.csv: detected as regression (not classification)
+Skipping 18_Temp_Liq_regression.csv: detected as regression (not classification)
+Skipping 19_Pressure_Cpx_regression.csv: detected as regression (not classification)
+Skipping 1_TE_Data_classification.csv: already in cached results.
+Skipping 20_Temp_Cpx_regression.csv: detected as regression (not classification)
+
+[13/23] 21_rruff_mineral_raw_classification.csv (Classification)
+  Using configured target column 'target' for '21_rruff_mineral_raw_classification'.
+  Dropping 1428 rare classes (fewer than 5 samples).
+  Note: 257 classes. TabPFN2.5 wraps with ManyClassClassifier above 10; TabPFN3.0 handles up to 160 natively.
+  X: (2231, 1142), y: (2231,)
+LogReg       | split 01 | ROC AUC: 0.9728 | Train Sum: 1989117 | Test Sum: 498448
+LogReg       | split 02 | ROC AUC: 0.9674 | Train Sum: 1991014 | Test Sum: 496551
+LogReg       | split 03 | ROC AUC: 0.9690 | Train Sum: 1990456 | Test Sum: 497109
+LogReg       | split 04 | ROC AUC: 0.9646 | Train Sum: 1990166 | Test Sum: 497399
+LogReg       | split 05 | ROC AUC: 0.9608 | Train Sum: 1989507 | Test Sum: 498058
+RandomForest | split 01 | ROC AUC: 0.9545 | Train Sum: 1989117 | Test Sum: 498448
+RandomForest | split 02 | ROC AUC: 0.9574 | Train Sum: 1991014 | Test Sum: 496551
+RandomForest | split 03 | ROC AUC: 0.9493 | Train Sum: 1990456 | Test Sum: 497109
+RandomForest | split 04 | ROC AUC: 0.9566 | Train Sum: 1990166 | Test Sum: 497399
+RandomForest | split 05 | ROC AUC: 0.9468 | Train Sum: 1989507 | Test Sum: 498058
+SVM          | split 01 | ROC AUC: 0.7642 | Train Sum: 1989117 | Test Sum: 498448
+SVM          | split 02 | ROC AUC: 0.7657 | Train Sum: 1991014 | Test Sum: 496551
+SVM          | split 03 | ROC AUC: 0.7816 | Train Sum: 1990456 | Test Sum: 497109
+SVM          | split 04 | ROC AUC: 0.7890 | Train Sum: 1990166 | Test Sum: 497399
+SVM          | split 05 | ROC AUC: 0.7838 | Train Sum: 1989507 | Test Sum: 498058
+MLP          | split 01 | ROC AUC: 0.7580 | Train Sum: 1989117 | Test Sum: 498448
+MLP          | split 02 | ROC AUC: 0.7281 | Train Sum: 1991014 | Test Sum: 496551
+MLP          | split 03 | ROC AUC: 0.7568 | Train Sum: 1990456 | Test Sum: 497109
+MLP          | split 04 | ROC AUC: 0.7296 | Train Sum: 1990166 | Test Sum: 497399
+MLP          | split 05 | ROC AUC: 0.7474 | Train Sum: 1989507 | Test Sum: 498058
+XGBoost      | split 01 | ROC AUC: 0.9613 | Train Sum: 1989117 | Test Sum: 498448
+XGBoost      | split 02 | ROC AUC: 0.9638 | Train Sum: 1991014 | Test Sum: 496551
+XGBoost      | split 03 | ROC AUC: 0.9568 | Train Sum: 1990456 | Test Sum: 497109
+XGBoost      | split 04 | ROC AUC: 0.9693 | Train Sum: 1990166 | Test Sum: 497399
+XGBoost      | split 05 | ROC AUC: 0.9561 | Train Sum: 1989507 | Test Sum: 498058
+LightGBM     | split 01 | ROC AUC: 0.7108 | Train Sum: 1989117 | Test Sum: 498448
+LightGBM     | split 02 | ROC AUC: 0.6998 | Train Sum: 1991014 | Test Sum: 496551
+LightGBM     | split 03 | ROC AUC: 0.6898 | Train Sum: 1990456 | Test Sum: 497109
+LightGBM     | split 04 | ROC AUC: 0.6930 | Train Sum: 1990166 | Test Sum: 497399
+LightGBM     | split 05 | ROC AUC: 0.7032 | Train Sum: 1989507 | Test Sum: 498058
+CatBoost     | split 01 | ROC AUC: 0.9783 | Train Sum: 1989117 | Test Sum: 498448

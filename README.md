@@ -30,9 +30,10 @@ living benchmark for the field, built on the audit and design work in
 8. [Configuration](#configuration)
 9. [Usage](#usage)
 10. [Outputs](#outputs)
-11. [Limitations](#limitations)
-12. [Roadmap / future contributions](#roadmap)
-13. [References](#references)
+11. [Results](#results)
+12. [Limitations](#limitations)
+13. [Roadmap / future contributions](#roadmap)
+14. [References](#references)
 
 ---
 
@@ -434,8 +435,152 @@ Written under `results/benchmark_outputs_{combined,spectral}/`:
 
 ---
 
+<a id="results"></a>
+## 11. Results
+
+Numbers below are from the completed core run (20 compositional datasets, headline split
+per §4.3 — grouped where available, random otherwise). `LogReg`/`LinReg` are pooled into
+`Linear` as in the aggregate plots. The spectral track (Raman, 21–23) runs separately and
+is not included here.
+
+### 11.1 Headline leaderboards
+
+**Classification** (7 datasets — the other 13 core datasets are regression):
+
+| Rank | Model | Mean normalized score | SEM |
+|---|---|---|---|
+| 1 | CatBoost | 0.966 | ±0.012 |
+| 2 | TabPFN2.5 | 0.934 | ±0.044 |
+| 3 | RandomForest | 0.934 | ±0.033 |
+| 4 | TabICL | 0.929 | ±0.060 |
+| 5 | TabPFN3.0 | 0.914 | ±0.076 |
+| 6 | XGBoost | 0.912 | ±0.040 |
+| 7 | LightGBM | 0.767 | ±0.135 |
+| 8 | MLP | 0.432 | ±0.135 |
+| 9 | SVM | 0.336 | ±0.126 |
+| 10 | Linear | 0.326 | ±0.139 |
+
+![Classification leaderboard](assets/leaderboard_classification.png)
+
+**Regression** (13 datasets):
+
+| Rank | Model | Mean normalized score | SEM |
+|---|---|---|---|
+| 1 | TabPFN3.0 | 0.970 | ±0.013 |
+| 2 | TabICL | 0.958 | ±0.019 |
+| 3 | TabPFN2.5 | 0.943 | ±0.012 |
+| 4 | CatBoost | 0.842 | ±0.027 |
+| 5 | LightGBM | 0.788 | ±0.034 |
+| 6 | RandomForest | 0.784 | ±0.033 |
+| 7 | XGBoost | 0.711 | ±0.039 |
+| 8 | Linear | 0.465 | ±0.084 |
+| 9 | SVR | 0.262 | ±0.103 |
+| 10 | MLP | 0.254 | ±0.059 |
+
+![Regression leaderboard](assets/leaderboard_regression.png)
+
+### 11.2 Best model per dataset
+
+| # | Dataset | Task | Split used | Best model | Score |
+|---|---|---|---|---|---|
+| 1 | TE_Data | Classification | grouped | **CatBoost** | 0.976 ROC-AUC |
+| 2 | Labelled_dataset_MajorI | Classification | random | **TabICL** | 0.987 ROC-AUC |
+| 3 | Labelled_dataset_Trace | Classification | random | **TabPFN2.5** | 0.999 ROC-AUC |
+| 4 | zircon_trace | Classification | grouped | **CatBoost** | 0.807 ROC-AUC |
+| 5 | water_prediction | Regression | random | **TabICL** | 0.067 RMSE |
+| 6 | Volcano_Rock | Classification | random | **TabPFN3.0** | 0.991 ROC-AUC |
+| 7 | Zironc_database_1 | Regression | grouped | **CatBoost** | 792.7 RMSE |
+| 8 | Zironc_database_2 | Regression | random | **TabPFN3.0** | 26.1 RMSE |
+| 9 | Zironc_database_3 | Regression | random | **LightGBM** | 128.8 RMSE |
+| 10 | Zironc_database_4 | Regression | grouped | **TabPFN3.0** | 253.4 RMSE |
+| 11 | Lubbers23 | Classification | grouped | **TabICL** | 0.994 ROC-AUC |
+| 12 | AutomaticRock | Classification | random | **TabPFN3.0** | 1.000 ROC-AUC — deterministic target, see caution below |
+| 13 | Jorgenson_Liq | Regression | grouped | **TabPFN3.0** | 3.39 RMSE |
+| 14 | Jorgenson_Pressure_Cpx | Regression | grouped | **TabPFN3.0** | 2.50 RMSE |
+| 15 | Jorgenson_Temp_Cpx | Regression | grouped | **TabPFN3.0** | 60.9 RMSE |
+| 16 | Jorgenson_Temp_Liq | Regression | grouped | **TabPFN3.0** | 47.0 RMSE |
+| 17 | Pressure_Liq | Regression | grouped | **TabICL** | 0.320 RMSE |
+| 18 | Temp_Liq | Regression | grouped | **TabPFN3.0** | 42.5 RMSE |
+| 19 | Pressure_Cpx | Regression | grouped | **TabICL** | 0.292 RMSE |
+| 20 | Temp_Cpx | Regression | grouped | **TabICL** | 58.3 RMSE |
+
+Row 12 (AutomaticRock) wins go to whichever model happens to fit the SiO2/Na2O/K2O → TAS
+formula best — every model scores ≥0.99 there (see `BENCHMARK_STATUS` in §2.3) — so it
+isn't a genuine model comparison and is excluded from the discussion below.
+
+### 11.3 Discussion — why isn't TabPFN outright SOTA here?
+
+**In regression it is.** TabPFN3.0/TabICL/TabPFN2.5 sweep the top 3 of the aggregate
+leaderboard (0.94–0.97) and, excluding row 12, win 11 of the 13 regression datasets
+outright — often by a wide margin (e.g. Jorgenson_Pressure_Cpx: TabPFN3.0 RMSE 2.50 vs.
+CatBoost 2.96). This matches Hollmann et al.'s original claim [[3]](#ref-3) cleanly.
+
+**In classification, CatBoost tops the aggregate — but foundation models still win more
+datasets by count** (TabICL/TabPFN2.5/TabPFN3.0 take 4 of 6 non-trivial classification
+datasets). The aggregate ranking is decided by *how much* each model wins or loses by, not
+how often — and that's where the two **grouped-CV** classification datasets (TE_Data,
+zircon_trace) matter disproportionately: CatBoost's wins there are wide, while the
+foundation models' wins elsewhere (mostly random-CV, near-saturated at 0.98–1.0) are
+narrow. The clearest single case is `zircon_trace`:
+
+![zircon_trace random vs grouped](assets/leakage_gap_zircon_trace.png)
+
+Under random-CV every model looks essentially perfect (0.98–1.00 ROC-AUC) — rows from the
+same reference study leak across train/test, so this number mostly reflects how well a
+model memorizes per-study idiosyncrasies, not genuine chemical discrimination. Once split
+by study (grouped-CV), the picture changes: CatBoost (0.807), RandomForest (0.776), and
+XGBoost (0.768) hold up best; TabPFN2.5 (0.765) and TabICL (0.747) fall slightly behind
+them; **TabPFN3.0 (0.728) drops to second-to-last of all 10 models**, ahead of only
+LogReg/MLP/SVM. The `leakage_gap_report.csv` relative-gap numbers tell the same story from
+a different angle: TabPFN3.0's random-vs-grouped gap here is 37.0%, TabICL's is 33.6%,
+TabPFN2.5's is 30.2% — all larger than CatBoost's 22.8% or RandomForest's 27.3%. The
+foundation models' apparent strength on this task was *more* inflated by leakage than the
+tree ensembles', and once that inflation is removed, they land behind CatBoost.
+
+**Why might this happen?** This is exploratory, not a mechanistic proof, but a few
+plausible, non-exclusive contributors:
+
+- **In-context learning has no explicit mechanism to separate "real chemical signal" from
+  "study-specific artifact."** TabPFN/TabICL adapt to whatever training rows they're given
+  at inference time; if the training context is dominated by a handful of reference
+  studies, subtle inter-study instrument/calibration signatures can look exactly like
+  class-discriminative structure. A tree ensemble's explicit, axis-aligned split rules on
+  named chemical features may happen to generalize past that more easily — though this is
+  a hypothesis, not something this benchmark isolates directly.
+- **This matches published literature at a larger scale.** BeyondArena's headline finding
+  [[4]](#ref-4) is that foundation models lead on small-to-medium *IID* data but tree/deep
+  models retake the lead on non-IID (temporal/grouped) data. `zircon_trace` is a small,
+  concrete, in-domain replication of exactly that pattern.
+- **Every model here runs on library/framework defaults** — no hyperparameter tuning, no
+  ensembling beyond each model's own built-in default (TabPFN's/TabICL's ensemble size,
+  CatBoost's default iteration count, etc.). A fair fixed-budget comparison, but it also
+  means neither side has been pushed toward its best achievable score.
+- **Single-repeat 5-fold CV** (not TabArena's 10×3) means these are noisy point estimates,
+  especially for the 5-of-18 zircon_trace classes with only one eruption/study each (see
+  the wide error bars above) — a genuine data-scarcity limit, not a modeling one.
+
+**Scope for improvement, in priority order:**
+
+1. **Repeated grouped CV** to shrink the noise visible in the error bars above before
+   drawing firmer conclusions about model ordering on any single grouped dataset.
+2. **Push each foundation model's own ensembling knobs** (TabPFN's `n_estimators`/context
+   permutations, TabICL's `n_estimators`) rather than leaving them at library defaults,
+   since both are designed to trade inference cost for accuracy this way.
+3. **Compositional log-ratio preprocessing** ([§13](#roadmap) below) — closure-driven spurious
+   correlation is exactly the kind of structure an in-context learner has no way to know is
+   spurious; a tree ensemble's split-based rules may be comparatively robust to it already.
+4. **Per-study/per-deposit normalization** ahead of the foundation models specifically, to
+   strip out study-level calibration artifacts before in-context learning ever sees them —
+   worth testing in isolation against the tree ensembles, which don't seem to need it as
+   much on this evidence.
+5. **Hyperparameter tuning for the tree ensembles**, so the "CatBoost wins" result isn't
+   itself an artifact of defaults happening to suit this data better than TabPFN's/TabICL's
+   defaults do.
+
+---
+
 <a id="limitations"></a>
-## 11. Limitations
+## 12. Limitations
 
 This is a seed implementation, not a finished GeochemArena. Known gaps, in rough priority
 order:
@@ -467,7 +612,7 @@ order:
 ---
 
 <a id="roadmap"></a>
-## 12. Roadmap / future contributions
+## 13. Roadmap / future contributions
 
 Following the staged plan in [`Geochemreport.md`](geochem-benchmark-datasets/Geochemreport.md)
 Part 5 / Recommendations:
@@ -501,7 +646,7 @@ full G1–G12 curation checklist a new dataset should pass before being added.
 ---
 
 <a id="references"></a>
-## 13. References
+## 14. References
 
 <a id="ref-1"></a>[1] Erickson, N., Purucker, L., Tschalzev, A., Holzmüller, D., Mutalik
 Desai, A., Salinas, D., & Hutter, F. (2025). *TabArena: A Living Benchmark for Machine
