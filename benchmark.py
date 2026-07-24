@@ -11,7 +11,7 @@ For regression, we use negative RMSE so higher is better (compatible with classi
 from __future__ import annotations
 import sys, warnings
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -22,7 +22,9 @@ import seaborn as sns
 
 from sklearn.compose import make_column_transformer, make_column_selector
 from sklearn.metrics import roc_auc_score, root_mean_squared_error
-from sklearn.model_selection import StratifiedKFold, KFold, train_test_split
+from sklearn.model_selection import (
+    StratifiedKFold, KFold, StratifiedGroupKFold, GroupKFold, train_test_split,
+)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OrdinalEncoder, LabelEncoder
 from sklearn.impute import SimpleImputer
@@ -76,9 +78,28 @@ try:
             file=sys.stderr,
         )
         EXCLUDE_COLUMNS = {}
+
+    # GROUP_COLUMNS: maps dataset -> group-key column name, for
+    # GroupKFold/StratifiedGroupKFold. Datasets without an entry get random
+    # (non-grouped) CV only.
+    GROUP_COLUMNS = getattr(_cfg, "GROUP_COLUMNS", None) or {}
+    if not isinstance(GROUP_COLUMNS, dict):
+        print("config.py found but GROUP_COLUMNS is not a dict; no grouped CV "
+              "will be run.", file=sys.stderr)
+        GROUP_COLUMNS = {}
+
+    # BENCHMARK_STATUS: maps dataset (or dataset family) -> a caution/exclusion
+    # note. Values starting with "EXCLUDE" cause the dataset to be skipped.
+    BENCHMARK_STATUS = getattr(_cfg, "BENCHMARK_STATUS", None) or {}
+    if not isinstance(BENCHMARK_STATUS, dict):
+        print("config.py found but BENCHMARK_STATUS is not a dict; ignoring.",
+              file=sys.stderr)
+        BENCHMARK_STATUS = {}
 except Exception as e:
     TARGET_COLUMNS = {}
     EXCLUDE_COLUMNS = {}
+    GROUP_COLUMNS = {}
+    BENCHMARK_STATUS = {}
     print(f"config.py not available ({e}); falling back to last column for targets "
           f"and no column exclusions.", file=sys.stderr)
 
@@ -129,13 +150,27 @@ except Exception as e:
     HAVE_REAL_TABPFN = False
     print("TabPFN not available:", e, file=sys.stderr)
 
+HAVE_TABICL = True
+try:
+    from tabicl import TabICLClassifier, TabICLRegressor
+    # Unlike TabPFN, TabICL handles high class cardinality natively
+    # (support_many_classes=True by default) — no ManyClassClassifier wrapper
+    # needed. It also handles missing values internally, like TabPFN.
+except Exception as e:
+    HAVE_TABICL = False
+    print("TabICL not available:", e, file=sys.stderr)
+
 # TabPFN native multi-class limits (above these, wrap with ManyClassClassifier).
 TABPFN25_MAX_CLASSES = 10
 TABPFN3_MAX_CLASSES = 160
 
 # Configuration
-DATA_DIR = Path("/home/guptaa/anshul/geochem-benchmark/datasets/")
-OUT_DIR = Path("/home/guptaa/anshul/geochem-benchmark/results/")
+DATA_DIR = Path("/work/dlclarge1/guptaa-geochem/geochem-benchmark/geochem-benchmark-datasets/")
+# Spectral track (Raman): separate modality from the compositional core, run
+# and reported independently. See BENCHMARK_STATUS in config.py for caveats
+# (TabPFN many-class slowdown risk, MLROD license).
+SPECTRAL_DATA_DIR = Path("/work/dlclarge1/guptaa-geochem/geochem-benchmark/geochem-benchmark-datasets-spectral/")
+OUT_DIR = Path("/work/dlclarge1/guptaa-geochem/geochem-benchmark/results/")
 
 
 # -----------------------
@@ -204,6 +239,31 @@ def resolve_excluded_columns(p: Path, columns) -> List[str]:
     if present:
         print(f"  Excluding {len(present)} configured column(s) from '{p.stem}': {present}")
     return present
+
+
+def resolve_group_column(p: Path, columns) -> str | None:
+    """
+    Resolve the group-key column for a dataset using the GROUP_COLUMNS config
+    mapping (lookup order: file stem, then full file name).
+
+    Returns None if no group key is configured, or if the configured column
+    is not actually present in the dataframe (reported as a warning rather
+    than raising, so a shared config doesn't crash a run over one dataset).
+    """
+    group_col = GROUP_COLUMNS.get(p.stem, GROUP_COLUMNS.get(p.name))
+    if group_col is None:
+        return None
+    if group_col not in columns:
+        print(f"  Warning: configured group column '{group_col}' for '{p.stem}' "
+              f"not found in CSV; grouped CV will be skipped for this dataset.")
+        return None
+    print(f"  Using group column '{group_col}' for '{p.stem}' (GroupKFold).")
+    return group_col
+
+
+def resolve_benchmark_status(p: Path) -> str | None:
+    """Look up an advisory/exclusion note for this dataset from BENCHMARK_STATUS."""
+    return BENCHMARK_STATUS.get(p.stem, BENCHMARK_STATUS.get(p.name))
 
 # -----------------------
 # Estimator factories
@@ -275,6 +335,14 @@ def make_classifier(name: str, n_classes: int | None = None):
                 random_state=42,
             )
         return clf
+    if name == "TabICL" and HAVE_TABICL:
+        # support_many_classes=True (default) handles high cardinality
+        # natively -- no external many-class wrapper needed.
+        return TabICLClassifier(
+            device=("cuda" if torch.cuda.is_available() else "cpu"),
+            random_state=42,
+            n_jobs=-1,
+        )
     return None
 
 def make_regressor(name: str):
@@ -300,6 +368,12 @@ def make_regressor(name: str):
         return _build_tabpfn(TabPFNRegressor, ModelVersion.V2_5)
     if name == "TabPFN3.0" and HAVE_TABPFN3:
         return _build_tabpfn(TabPFNRegressor, ModelVersion.V3)
+    if name == "TabICL" and HAVE_TABICL:
+        return TabICLRegressor(
+            device=("cuda" if torch.cuda.is_available() else "cpu"),
+            random_state=42,
+            n_jobs=-1,
+        )
     return None
 
 def available_classification_models() -> List[str]:
@@ -311,6 +385,7 @@ def available_classification_models() -> List[str]:
     if HAVE_TABPFN: names.append("TabPFN2.5")
     if HAVE_TABPFN3: names.append("TabPFN3.0")
     if HAVE_REAL_TABPFN: names.append("RealTabPFN")
+    if HAVE_TABICL: names.append("TabICL")
     return names
 
 def available_regression_models() -> List[str]:
@@ -322,6 +397,7 @@ def available_regression_models() -> List[str]:
     if HAVE_TABPFN: names.append("TabPFN2.5")
     if HAVE_TABPFN3: names.append("TabPFN3.0")
     if HAVE_REAL_TABPFN: names.append("RealTabPFN")
+    if HAVE_TABICL: names.append("TabICL")
     return names
 
 # -----------------------
@@ -387,23 +463,59 @@ def build_preprocessor_for_others(
 # Metrics
 # -----------------------
 
-def roc_auc_safe(y_true, proba) -> float:
-    y_true = np.asarray(y_true)
-    if proba.ndim == 2 and proba.shape[1] == 2:
-        return float(roc_auc_score(y_true, proba[:, 1]))
-    return float(roc_auc_score(y_true, proba, multi_class="ovr", average="weighted"))
+def roc_auc_safe(y_true, proba, model_classes=None) -> float:
+    """
+    ROC-AUC, robust to a fold with incomplete class coverage — which grouped
+    CV can produce whenever a class is tied to very few groups (e.g. a
+    volcano sampled in only one eruption: that eruption/group must go
+    entirely to train or entirely to test, so the class can never appear on
+    both sides no matter which group-respecting splitter is used).
 
-def predict_proba_safe(clf: Pipeline, X: pd.DataFrame) -> np.ndarray:
+    Rows whose true label the model never saw in training are dropped (no
+    probability column exists for them — they cannot be scored). The metric
+    is then computed over whichever known classes remain represented, rather
+    than discarding the whole fold outright.
+    """
+    y_true = np.asarray(y_true)
+    if model_classes is None:
+        model_classes = np.arange(proba.shape[1])
+    model_classes = np.asarray(model_classes)
+
+    if proba.ndim == 2 and proba.shape[1] == 2:
+        if len(np.unique(y_true)) < 2:
+            return float("nan")
+        return float(roc_auc_score(y_true, proba[:, 1]))
+
+    known_mask = np.isin(y_true, model_classes)
+    y_eval, proba_eval = y_true[known_mask], proba[known_mask]
+    present = np.unique(y_eval)
+    if len(present) < 2:
+        return float("nan")
+    if len(present) < len(model_classes):
+        idx = [int(np.where(model_classes == c)[0][0]) for c in present]
+        proba_eval = proba_eval[:, idx]
+        row_sums = proba_eval.sum(axis=1, keepdims=True)
+        proba_eval = proba_eval / np.where(row_sums == 0, 1, row_sums)
+    return float(roc_auc_score(y_eval, proba_eval, multi_class="ovr", average="weighted", labels=present))
+
+def predict_proba_safe(clf: Pipeline, X: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """Returns (proba, classes_) — classes_ gives the class label each proba column
+    corresponds to, needed by roc_auc_safe to handle incomplete-class-coverage folds."""
     est = clf.named_steps["clf"]
     if hasattr(est, "predict_proba"):
-        return clf.predict_proba(X)
+        proba = clf.predict_proba(X)
+        classes = getattr(est, "classes_", np.arange(proba.shape[1]))
+        return proba, np.asarray(classes)
     if hasattr(est, "decision_function"):
         dec = clf.decision_function(X)
+        classes = getattr(est, "classes_", None)
         if dec.ndim == 1:
             p1 = 1.0 / (1.0 + np.exp(-dec))
-            return np.vstack([1 - p1, p1]).T
+            proba = np.vstack([1 - p1, p1]).T
+            return proba, np.asarray(classes if classes is not None else [0, 1])
         e = np.exp(dec - dec.max(axis=1, keepdims=True))
-        return e / e.sum(axis=1, keepdims=True)
+        proba = e / e.sum(axis=1, keepdims=True)
+        return proba, np.asarray(classes if classes is not None else np.arange(proba.shape[1]))
     raise RuntimeError(f"{est.__class__.__name__} cannot produce probabilities.")
 
 def rmse_safe(y_true, y_pred) -> float:
@@ -435,21 +547,50 @@ def evaluate_classification(
     numeric_strategy: str = "mean",
     numeric_constant: float = 0.0,
     cat_missing_token: str = "__MISSING__",
+    completed_models: set[tuple[str, str]] | None = None,
+    on_dataset_done: Callable[[str, pd.DataFrame], None] | None = None,
 ) -> pd.DataFrame:
-    """Evaluate classification datasets."""
+    """Evaluate classification datasets.
+
+    completed_models is a set of (dataset_stem, method) pairs already present
+    in a prior cache. A dataset is skipped entirely, without even opening its
+    CSV, only if EVERY model that would actually run for it is already in
+    completed_models. Otherwise the file is read and only the still-missing
+    models are (re-)fit — this lets a dataset resume correctly after a job
+    dies partway through it (e.g. one slow model, like TabPFN on a
+    high-cardinality target, hangs after several other models already
+    completed and got checkpointed).
+
+    For datasets with a configured group key (see GROUP_COLUMNS in config.py),
+    BOTH a random-CV (StratifiedKFold) and a grouped-CV (StratifiedGroupKFold)
+    pass are run, tagged by the "split_type" column ("random"/"grouped"), so
+    the gap between them can be used to quantify group leakage. Datasets
+    without a group key only get the random-CV pass.
+
+    on_dataset_done, if given, is called with (dataset_stem, new_rows_df)
+    immediately after each model finishes (all its split types) — used to
+    checkpoint progress to disk mid-run, so a killed/timed-out job doesn't
+    lose everything computed before the point it died.
+    """
     csvs = sorted(data_dir.glob("*.csv"))
     if models is None:
         models = available_classification_models()
-    
+    completed_models = completed_models or set()
+    available_names = set(models) & set(available_classification_models())
+    completed_by_ds: Dict[str, set] = {}
+    for ds_stem, method in completed_models:
+        completed_by_ds.setdefault(ds_stem, set()).add(method)
+
     rows: List[Dict] = []
-    
+
     # -------------------------------------------------------------
-    # CRITICAL: We define StratifiedKFold HERE with a fixed seed.
-    # This generator will produce the EXACT same split indices 
-    # every time we call .split(X, y) as long as X and y are unchanged.
+    # CRITICAL: We define the splitters HERE with a fixed seed. Each
+    # generator will produce the EXACT same split indices every time we
+    # call .split(X, y, groups) as long as X, y and groups are unchanged.
     # -------------------------------------------------------------
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
-    
+    sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+
     for i, p in enumerate(csvs, 1):
         # Detect task type from filename - skip if not classification
         task_type = detect_task_type_from_filename(p.name)
@@ -459,7 +600,16 @@ def evaluate_classification(
             else:
                 print(f"Skipping {p.name}: no task type found in filename")
             continue
-        
+
+        if available_names and available_names <= completed_by_ds.get(p.stem, set()):
+            print(f"Skipping {p.name}: all {len(available_names)} model(s) already in cached results.")
+            continue
+
+        status = resolve_benchmark_status(p)
+        if status and status.upper().startswith("EXCLUDE"):
+            print(f"Skipping {p.name}: {status}")
+            continue
+
         print(f"\n[{i}/{len(csvs)}] {p.name} (Classification)")
         df = pd.read_csv(p)
         df.replace({"": np.nan, "NA": np.nan, "N/A": np.nan}, inplace=True)
@@ -507,7 +657,12 @@ def evaluate_classification(
             print(f"  Note: {n_classes} classes. TabPFN2.5 wraps with ManyClassClassifier "
                   f"above {TABPFN25_MAX_CLASSES}; TabPFN3.0 handles up to "
                   f"{TABPFN3_MAX_CLASSES} natively.")
-        
+
+        # Group key (if configured) is captured now, from the fully row-filtered
+        # df, so it stays row-aligned with X/y below.
+        group_col = resolve_group_column(p, df.columns)
+        groups = df[group_col].to_numpy() if group_col else None
+
         X = df.drop(columns=[target_col])
 
         # Drop any configured excluded feature columns for this dataset
@@ -515,21 +670,40 @@ def evaluate_classification(
         if cols_to_exclude:
             X = X.drop(columns=cols_to_exclude)
 
+        # Defensive: the group key must never leak into the feature matrix,
+        # even if EXCLUDE_COLUMNS in config.py forgets to list it.
+        if group_col and group_col in X.columns:
+            X = X.drop(columns=[group_col])
+
         if max_columns is not None and X.shape[1] > max_columns:
             print(f"Skipping {p.name}: more than {max_columns} columns.")
             continue
-        
+
         X = X.loc[:, X.nunique(dropna=False) > 1]
         print(f"  X: {X.shape}, y: {y.shape}")
 
+        # Random-CV always runs; grouped-CV is added when a usable group key
+        # was resolved (enough distinct groups to fill every fold).
+        split_variants = [("random", skf, None)]
+        if groups is not None:
+            n_groups = len(np.unique(groups))
+            if n_groups >= n_splits:
+                split_variants.append(("grouped", sgkf, groups))
+            else:
+                print(f"  Warning: only {n_groups} groups (<{n_splits} splits); "
+                      f"skipping grouped CV for '{p.stem}'.")
 
         for name in models:
+            if name in completed_by_ds.get(p.stem, set()):
+                print(f"  Skipping {name} for '{p.stem}': already in cached results.")
+                continue
+
             est = make_classifier(name, n_classes=n_classes)
             if est is None:
                 print(f"Skipping {name}: not available.")
                 continue
-            
-            if name in ["TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"]:
+
+            if name in ["TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN", "TabICL"]:
                 pre = build_preprocessor_for_tabpfn()
             else:
                 pre = build_preprocessor_for_others(
@@ -537,40 +711,64 @@ def evaluate_classification(
                     numeric_constant=numeric_constant,
                     cat_missing_token=cat_missing_token,
                 )
-            
+
             pipe = Pipeline([("pre", pre), ("clf", est)])
-            
-            for split_id, (tr, te) in enumerate(skf.split(X, y), 1):
-                # --- SANITY CHECK: ENSURE IDENTICAL DATA SPLITS ---
-                train_sum = tr.sum()
-                test_sum = te.sum()
-                # print(f"DEBUG: {name} | Split {split_id} | Train Sum: {train_sum} | Test Sum: {test_sum}")
-                # Uncomment the above line if you want to see the checksums in your terminal
-                
-                try:
-                    with warnings.catch_warnings():
-                        warnings.simplefilter("ignore")
-                        pipe.fit(X.iloc[tr], y[tr])
-                except Exception as e:
-                    print(f"Fit failed [{name}] split {split_id}: {e}", file=sys.stderr)
-                    continue
-                
-                try:
-                    proba = predict_proba_safe(pipe, X.iloc[te])
-                    roc = roc_auc_safe(y[te], proba)
-                    rows.append({
-                        "ds": p.stem,
-                        "task": "classification",
-                        "method": name,
-                        "split_number": split_id,
-                        "roc": roc,
-                        "score": roc,  # For compatibility
-                        "split_checksum": train_sum # Store checksum for later verification
-                    })
-                    print(f"{name:12s} | split {split_id:02d} | ROC AUC: {roc:.4f} | Train Sum: {train_sum} | Test Sum: {test_sum}")
-                except Exception as e:
-                    print(f"Eval failed [{name}] split {split_id}: {e}", file=sys.stderr)
-    
+            rows_before_model = len(rows)
+
+            for split_type, splitter, split_groups in split_variants:
+                for split_id, (tr, te) in enumerate(splitter.split(X, y, groups=split_groups), 1):
+                    # --- SANITY CHECK: ENSURE IDENTICAL DATA SPLITS ---
+                    train_sum = tr.sum()
+                    test_sum = te.sum()
+                    # print(f"DEBUG: {name} | {split_type} | Split {split_id} | Train Sum: {train_sum} | Test Sum: {test_sum}")
+                    # Uncomment the above line if you want to see the checksums in your terminal
+
+                    try:
+                        with warnings.catch_warnings():
+                            warnings.simplefilter("ignore")
+                            pipe.fit(X.iloc[tr], y[tr])
+                    except Exception as e:
+                        print(f"Fit failed [{p.stem}/{name}] {split_type} split {split_id}: {e}", file=sys.stderr)
+                        continue
+
+                    try:
+                        proba, model_classes = predict_proba_safe(pipe, X.iloc[te])
+                        n_test_classes = len(np.unique(y[te]))
+                        n_common = len(np.intersect1d(np.unique(y[te]), model_classes))
+                        if n_common < n_test_classes:
+                            print(f"  Note [{p.stem}/{name}] {split_type} split {split_id}: "
+                                  f"test fold has {n_test_classes} classes but only {n_common} were "
+                                  f"seen in training (small/rare group); ROC-AUC computed over those "
+                                  f"{n_common} only.", file=sys.stderr)
+                        roc = roc_auc_safe(y[te], proba, model_classes=model_classes)
+                        if not np.isfinite(roc):
+                            # Fewer than 2 scoreable classes remain even after restricting to
+                            # known/present classes — most common with grouped CV on a class
+                            # tied to very few groups. Skip rather than record an undefined score.
+                            print(f"Skipping [{p.stem}/{name}] {split_type} split {split_id}: "
+                                  f"ROC AUC undefined (fewer than 2 scoreable classes).",
+                                  file=sys.stderr)
+                            continue
+                        rows.append({
+                            "ds": p.stem,
+                            "task": "classification",
+                            "method": name,
+                            "split_type": split_type,
+                            "split_number": split_id,
+                            "roc": roc,
+                            "score": roc,  # For compatibility
+                            "split_checksum": train_sum # Store checksum for later verification
+                        })
+                        print(f"{name:12s} | {split_type:7s} | split {split_id:02d} | ROC AUC: {roc:.4f} | Train Sum: {train_sum} | Test Sum: {test_sum}")
+                    except Exception as e:
+                        print(f"Eval failed [{p.stem}/{name}] {split_type} split {split_id}: {e}", file=sys.stderr)
+
+            # Checkpoint after every model (not just every dataset): a slow
+            # model like TabPFN hanging on one dataset must not discard the
+            # other models already completed for it.
+            if on_dataset_done is not None:
+                on_dataset_done(p.stem, pd.DataFrame(rows[rows_before_model:]))
+
     return pd.DataFrame(rows)
 
 def evaluate_regression(
@@ -583,21 +781,49 @@ def evaluate_regression(
     numeric_strategy: str = "mean",
     numeric_constant: float = 0.0,
     cat_missing_token: str = "__MISSING__",
+    completed_models: set[tuple[str, str]] | None = None,
+    on_dataset_done: Callable[[str, pd.DataFrame], None] | None = None,
 ) -> pd.DataFrame:
-    """Evaluate regression datasets."""
+    """Evaluate regression datasets.
+
+    completed_models is a set of (dataset_stem, method) pairs already present
+    in a prior cache. A dataset is skipped entirely, without even opening its
+    CSV, only if EVERY model that would actually run for it is already in
+    completed_models. Otherwise the file is read and only the still-missing
+    models are (re-)fit — this lets a dataset resume correctly after a job
+    dies partway through it (e.g. one slow model hangs after several other
+    models already completed and got checkpointed).
+
+    For datasets with a configured group key (see GROUP_COLUMNS in config.py),
+    BOTH a random-CV (KFold) and a grouped-CV (GroupKFold) pass are run,
+    tagged by the "split_type" column ("random"/"grouped"), so the gap
+    between them can be used to quantify group leakage. Datasets without a
+    group key only get the random-CV pass.
+
+    on_dataset_done, if given, is called with (dataset_stem, new_rows_df)
+    immediately after each model finishes (all its split types) — used to
+    checkpoint progress to disk mid-run, so a killed/timed-out job doesn't
+    lose everything computed before the point it died.
+    """
     csvs = sorted(data_dir.glob("*.csv"))
     if models is None:
         models = available_regression_models()
-    
+    completed_models = completed_models or set()
+    available_names = set(models) & set(available_regression_models())
+    completed_by_ds: Dict[str, set] = {}
+    for ds_stem, method in completed_models:
+        completed_by_ds.setdefault(ds_stem, set()).add(method)
+
     rows: List[Dict] = []
-    
+
     # -------------------------------------------------------------
-    # CRITICAL: We define KFold HERE with a fixed seed.
-    # This generator will produce the EXACT same split indices 
-    # every time we call .split(X, y) as long as X and y are unchanged.
+    # CRITICAL: We define the splitters HERE with a fixed seed. Each
+    # generator will produce the EXACT same split indices every time we
+    # call .split(X, y, groups) as long as X, y and groups are unchanged.
     # -------------------------------------------------------------
     kf = KFold(n_splits=n_splits, shuffle=True, random_state=seed)
-    
+    gkf = GroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+
     for i, p in enumerate(csvs, 1):
         # Detect task type from filename - skip if not regression
         task_type = detect_task_type_from_filename(p.name)
@@ -607,7 +833,16 @@ def evaluate_regression(
             else:
                 print(f"Skipping {p.name}: no task type found in filename")
             continue
-        
+
+        if available_names and available_names <= completed_by_ds.get(p.stem, set()):
+            print(f"Skipping {p.name}: all {len(available_names)} model(s) already in cached results.")
+            continue
+
+        status = resolve_benchmark_status(p)
+        if status and status.upper().startswith("EXCLUDE"):
+            print(f"Skipping {p.name}: {status}")
+            continue
+
         print(f"\n[{i}/{len(csvs)}] {p.name} (Regression)")
         df = pd.read_csv(p)
         df.replace({"": np.nan, "NA": np.nan, "N/A": np.nan}, inplace=True)
@@ -633,7 +868,12 @@ def evaluate_regression(
         if y.isna().all() or y.nunique(dropna=True) < 2:
             print(f"Skipping {p.name}: non-numeric or near-constant target.")
             continue
-        
+
+        # Group key (if configured) is captured now, from the fully row-filtered
+        # df, so it stays row-aligned with X/y below.
+        group_col = resolve_group_column(p, df.columns)
+        groups = df[group_col].to_numpy() if group_col else None
+
         X = df.drop(columns=[target_col])
 
         # Drop any configured excluded feature columns for this dataset
@@ -641,20 +881,40 @@ def evaluate_regression(
         if cols_to_exclude:
             X = X.drop(columns=cols_to_exclude)
 
+        # Defensive: the group key must never leak into the feature matrix,
+        # even if EXCLUDE_COLUMNS in config.py forgets to list it.
+        if group_col and group_col in X.columns:
+            X = X.drop(columns=[group_col])
+
         if max_columns is not None and X.shape[1] > max_columns:
             print(f"Skipping {p.name}: more than {max_columns} columns.")
             continue
-        
+
         X = X.loc[:, X.nunique(dropna=False) > 1]
         print(f"  X: {X.shape}, y: {y.shape}")
-        
+
+        # Random-CV always runs; grouped-CV is added when a usable group key
+        # was resolved (enough distinct groups to fill every fold).
+        split_variants = [("random", kf, None)]
+        if groups is not None:
+            n_groups = len(np.unique(groups))
+            if n_groups >= n_splits:
+                split_variants.append(("grouped", gkf, groups))
+            else:
+                print(f"  Warning: only {n_groups} groups (<{n_splits} splits); "
+                      f"skipping grouped CV for '{p.stem}'.")
+
         for name in models:
+            if name in completed_by_ds.get(p.stem, set()):
+                print(f"  Skipping {name} for '{p.stem}': already in cached results.")
+                continue
+
             est = make_regressor(name)
             if est is None:
                 print(f"Skipping {name}: not available.")
                 continue
-            
-            if name in ["TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"]:
+
+            if name in ["TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN", "TabICL"]:
                 pre = build_preprocessor_for_tabpfn()
             else:
                 pre = build_preprocessor_for_others(
@@ -662,44 +922,53 @@ def evaluate_regression(
                     numeric_constant=numeric_constant,
                     cat_missing_token=cat_missing_token,
                 )
-            
+
             pipe = Pipeline([("pre", pre), ("reg", est)])
-            
-            for split_id, (tr, te) in enumerate(kf.split(X, y), 1):
-                # --- SANITY CHECK: ENSURE IDENTICAL DATA SPLITS ---
-                train_sum = tr.sum()
-                test_sum = te.sum()
-                # print(f"DEBUG: {name} | Split {split_id} | Train Sum: {train_sum} | Test Sum: {test_sum}")
-                # Uncomment the above line if you want to see the checksums in your terminal
-                
-                try:
-                    with warnings.catch_warnings():
-                        warnings.simplefilter("ignore")
-                        pipe.fit(X.iloc[tr], y.iloc[tr])
-                except Exception as e:
-                    print(f"Fit failed [{name}] split {split_id}: {e}", file=sys.stderr)
-                    continue
-                
-                try:
-                    preds = pipe.predict(X.iloc[te])
-                    rmse = rmse_safe(y.iloc[te].values, preds)
-                    neg_rmse = -rmse  # Higher is better
-                    rows.append({
-                        "ds": p.stem,
-                        "task": "regression",
-                        "method": name,
-                        "split_number": split_id,
-                        "rmse": rmse,
-                        "neg_rmse": neg_rmse,
-                        "score": neg_rmse,  # For compatibility
-                        "split_checksum": train_sum # Store checksum for later verification
-                    })
-                    print(f"{name:12s} | split {split_id:02d} | RMSE: {rmse:.6f}")
-                    gc.collect()
-                    torch.cuda.empty_cache()
-                except Exception as e:
-                    print(f"Eval failed [{name}] split {split_id}: {e}", file=sys.stderr)
-    
+            rows_before_model = len(rows)
+
+            for split_type, splitter, split_groups in split_variants:
+                for split_id, (tr, te) in enumerate(splitter.split(X, y, groups=split_groups), 1):
+                    # --- SANITY CHECK: ENSURE IDENTICAL DATA SPLITS ---
+                    train_sum = tr.sum()
+                    test_sum = te.sum()
+                    # print(f"DEBUG: {name} | {split_type} | Split {split_id} | Train Sum: {train_sum} | Test Sum: {test_sum}")
+                    # Uncomment the above line if you want to see the checksums in your terminal
+
+                    try:
+                        with warnings.catch_warnings():
+                            warnings.simplefilter("ignore")
+                            pipe.fit(X.iloc[tr], y.iloc[tr])
+                    except Exception as e:
+                        print(f"Fit failed [{p.stem}/{name}] {split_type} split {split_id}: {e}", file=sys.stderr)
+                        continue
+
+                    try:
+                        preds = pipe.predict(X.iloc[te])
+                        rmse = rmse_safe(y.iloc[te].values, preds)
+                        neg_rmse = -rmse  # Higher is better
+                        rows.append({
+                            "ds": p.stem,
+                            "task": "regression",
+                            "method": name,
+                            "split_type": split_type,
+                            "split_number": split_id,
+                            "rmse": rmse,
+                            "neg_rmse": neg_rmse,
+                            "score": neg_rmse,  # For compatibility
+                            "split_checksum": train_sum # Store checksum for later verification
+                        })
+                        print(f"{name:12s} | {split_type:7s} | split {split_id:02d} | RMSE: {rmse:.6f}")
+                        gc.collect()
+                        torch.cuda.empty_cache()
+                    except Exception as e:
+                        print(f"Eval failed [{p.stem}/{name}] {split_type} split {split_id}: {e}", file=sys.stderr)
+
+            # Checkpoint after every model (not just every dataset): a slow
+            # model like TabPFN hanging on one dataset must not discard the
+            # other models already completed for it.
+            if on_dataset_done is not None:
+                on_dataset_done(p.stem, pd.DataFrame(rows[rows_before_model:]))
+
     return pd.DataFrame(rows)
 
 # -----------------------
@@ -707,16 +976,78 @@ def evaluate_regression(
 # -----------------------
 
 def normalized_per_dataset_split(df: pd.DataFrame, metric="score") -> pd.DataFrame:
-    """Normalize scores per dataset and split (min-max normalization)."""
+    """Normalize scores per dataset, split type, and split (min-max normalization).
+
+    Grouping includes split_type so "random" and "grouped" CV scores are never
+    normalized against each other — they are different evaluation regimes on
+    different fold partitions. Older cached results without a split_type
+    column are treated as "random" for backward compatibility.
+    """
     tmp = df.copy()
-    mins = tmp.groupby(["ds", "split_number"])[metric].min()
-    maxs = tmp.groupby(["ds", "split_number"])[metric].max()
+    if "split_type" not in tmp.columns:
+        tmp["split_type"] = "random"
+    else:
+        tmp["split_type"] = tmp["split_type"].fillna("random")
+    key = ["ds", "split_type", "split_number"]
+    mins = tmp.groupby(key)[metric].min()
+    maxs = tmp.groupby(key)[metric].max()
     tmp["normalized"] = tmp.apply(
-        lambda r: (r[metric] - mins[(r["ds"], r["split_number"])]) /
-                  (maxs[(r["ds"], r["split_number"])] - mins[(r["ds"], r["split_number"])] + 1e-12),
+        lambda r: (r[metric] - mins[(r["ds"], r["split_type"], r["split_number"])]) /
+                  (maxs[(r["ds"], r["split_type"], r["split_number"])] -
+                   mins[(r["ds"], r["split_type"], r["split_number"])] + 1e-12),
         axis=1
     )
     return tmp
+
+
+def select_headline_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Pick one split_type per dataset for headline reporting (plots, big table,
+    task summaries): "grouped" where it was computed (the honest,
+    leakage-free evaluation), falling back to "random" for datasets with no
+    usable group key. Both split types remain in the raw/normalized CSVs;
+    this filtered view is only for the summary artifacts.
+    """
+    if "split_type" not in df.columns:
+        return df.copy()
+    has_grouped = set(df.loc[df["split_type"] == "grouped", "ds"].unique())
+    is_headline = df["ds"].isin(has_grouped) & (df["split_type"] == "grouped")
+    is_headline |= ~df["ds"].isin(has_grouped) & (df["split_type"] == "random")
+    return df.loc[is_headline].copy()
+
+
+def build_leakage_gap_report(df_combined: pd.DataFrame) -> pd.DataFrame:
+    """
+    For every (dataset, method) with both a random-CV and a grouped-CV score,
+    compute how much random-CV overstated performance relative to the
+    leakage-free grouped split.
+
+    The unified "score" column (higher is always better) is on wildly
+    different scales across tasks: bounded ~[0,1] ROC-AUC for classification,
+    but -RMSE in the target's raw physical units (kbar, °C, ppm...) for
+    regression. A flat absolute-point threshold is meaningless for the
+    latter, so the headline metric here is a unit-free RELATIVE gap,
+    (random_score - grouped_score) / abs(grouped_score) — e.g. 0.20 means
+    random-CV looked 20% better than the grouped, leakage-free evaluation.
+    The raw absolute gap is included too, for reference within one task.
+    """
+    if "split_type" not in df_combined.columns:
+        return pd.DataFrame()
+
+    means = (
+        df_combined
+        .groupby(["ds", "task", "method", "split_type"], as_index=False)["score"]
+        .mean()
+    )
+    wide = means.pivot(index=["ds", "task", "method"], columns="split_type", values="score").reset_index()
+    if "random" not in wide.columns or "grouped" not in wide.columns:
+        return pd.DataFrame()
+
+    wide = wide.dropna(subset=["random", "grouped"]).copy()
+    wide["gap_absolute"] = wide["random"] - wide["grouped"]
+    wide["gap_relative"] = wide["gap_absolute"] / (wide["grouped"].abs() + 1e-9)
+    wide = wide.rename(columns={"random": "random_score", "grouped": "grouped_score"})
+    return wide.sort_values("gap_relative", ascending=False).reset_index(drop=True)
 
 # -----------------------
 # Plotting
@@ -773,6 +1104,7 @@ def create_aggregate_barplot(df_normalized: pd.DataFrame, out_png: Path):
         "TabPFN2.5": "TabPFN2.5",
         "TabPFN3.0": "TabPFN3.0",
         "RealTabPFN": "Real-TabPFN-2.5",
+        "TabICL": "TabICL",
         "KNN": "KNN",
         "MLP": "MLP",
     }
@@ -798,7 +1130,7 @@ def create_aggregate_barplot(df_normalized: pd.DataFrame, out_png: Path):
     x = np.arange(len(methods_disp))
 
     # Highlight TabPFN / RealTabPFN by raw method name
-    highlight = {"TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"}
+    highlight = {"TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN", "TabICL"}
     colors = ["#101075" if m in highlight else "#1f77b4" for m in methods_raw]
 
     bars = ax.bar(
@@ -862,6 +1194,7 @@ def create_per_dataset_barplots(df_normalized: pd.DataFrame, out_dir: Path):
         "TabPFN2.5": "TabPFN2.5",
         "TabPFN3.0": "TabPFN3.0",
         "RealTabPFN": "Real-TabPFN-2.5",
+        "TabICL": "TabICL",
         "KNN": "KNN",
         "MLP": "MLP",
     }
@@ -904,7 +1237,7 @@ def create_per_dataset_barplots(df_normalized: pd.DataFrame, out_dir: Path):
         x = np.arange(len(methods_disp))
         
         # Highlight TabPFN / RealTabPFN
-        highlight = {"TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN"}
+        highlight = {"TabPFNv2", "TabPFN2.5", "TabPFN3.0", "RealTabPFN", "TabICL"}
         colors = ["#101075" if m in highlight else "#1f77b4" for m in methods_raw]
         
         bars = ax.bar(
@@ -1024,7 +1357,12 @@ def create_raw_metric_barplots(df_raw: pd.DataFrame, out_dir: Path) -> None:
             y=metric,
             order=method_order,
             palette="viridis",
-            errorbar=("ci", 95),
+            # Analytic mean +/- 1.96*SEM, not a bootstrap CI: with n_splits=5
+            # folds a bootstrap 95% CI is unreliable, and it also wouldn't
+            # match the 1.96*SEM formula the regression label placement below
+            # already uses — this keeps the drawn whisker and printed label
+            # numerically consistent with each other.
+            errorbar=("se", 1.96),
             capsize=0.1,
             ax=ax,
         )
@@ -1082,16 +1420,19 @@ def create_raw_metric_barplots(df_raw: pd.DataFrame, out_dir: Path) -> None:
 
 def extract_domain_from_dataset_name(dataset_name: str, task: str) -> str:
     """
-    Extract domain from dataset name.
-    Format: {domain}_{task_type}_{dataset_name}
+    Extract a short domain/name label from a dataset stem.
+
+    Actual naming convention in this project is "{number}_{name}_{task}"
+    (e.g. "13_Jorgenson_Liq_regression") — the task type is always a SUFFIX,
+    never a "_task_" middle infix. (The previous implementation searched for
+    a middle infix and so returned "unknown" for every dataset, always.)
     """
-    # Remove task type prefix to get domain
-    task_prefix = f"_{task}_"
-    if task_prefix in dataset_name:
-        domain = dataset_name.split(task_prefix)[0]
-        return domain
-    # If pattern doesn't match, return "unknown"
-    return "unknown"
+    import re
+    name = re.sub(r'^\d+_', '', dataset_name)  # strip leading "<number>_"
+    suffix = f"_{task}"
+    if name.endswith(suffix):
+        name = name[: -len(suffix)]
+    return name if name else "unknown"
 
 def get_dataset_shape(data_dir: Path, dataset_name: str, task: str) -> Tuple[int | None, int | None]:
     """Get the number of rows and columns for a dataset."""
@@ -1156,7 +1497,14 @@ def build_big_table(
         
         # Get all methods
         all_methods = sorted(set(raw_mean.index.tolist() + norm_mean.index.tolist()))
-        
+
+        # Which split_type these headline scores come from ("grouped" if a
+        # group key was available, else "random" — see select_headline_rows).
+        split_type_used = (
+            raw_ds["split_type"].iloc[0] if "split_type" in raw_ds.columns and len(raw_ds) > 0
+            else "random"
+        )
+
         # Create row dictionary
         row_dict = {
             "dataset": ds_name,
@@ -1164,6 +1512,8 @@ def build_big_table(
             "task": task,
             "num_rows": num_rows,
             "num_columns": num_columns,
+            "split_type": split_type_used,
+            "benchmark_status": BENCHMARK_STATUS.get(ds_name, ""),
         }
         
         # Add raw scores
@@ -1210,7 +1560,8 @@ def build_big_table(
             method_set.add(method)
     
     method_list = sorted(method_set)
-    ordered_cols = ["dataset", "domain", "task", "num_rows", "num_columns"]
+    ordered_cols = ["dataset", "domain", "task", "num_rows", "num_columns",
+                     "split_type", "benchmark_status"]
     for method in method_list:
         ordered_cols.extend([f"{method}_raw", f"{method}_normalized", f"{method}_rank"])
     
@@ -1224,23 +1575,58 @@ def build_big_table(
 # Main
 # -----------------------
 
-def main():
-    # Configuration
-    data_dir = DATA_DIR
-    out_dir = OUT_DIR / "benchmark_outputs_combined"
-    out_dir.mkdir(exist_ok=True)
-
+def run_benchmark_pass(
+    data_dir: Path,
+    out_dir: Path,
+    pass_name: str,
+    models: List[str] | None = None,
+    n_splits: int = 5,
+    seed: int = 42,
+    max_rows: int | None = 50000,
+    max_columns: int | None = 2000,
+) -> None:
+    """
+    Run one full benchmark pass (classification + regression) over every CSV
+    in data_dir, writing all outputs under out_dir. Used for both the core
+    compositional benchmark and the separate spectral track, so results from
+    the two never mix.
+    """
+    out_dir.mkdir(exist_ok=True, parents=True)
     raw_plots_dir = out_dir / "raw_metric_plots"
     raw_plots_dir.mkdir(exist_ok=True)
 
-    n_splits = 5
-    seed = 42
-    max_rows = 50000
-    max_columns = 2000
+    print("=" * 60)
+    print(f"{pass_name}")
+    print("=" * 60)
 
-    print("=" * 60)
-    print("COMBINED CLASSIFICATION AND REGRESSION BENCHMARK")
-    print("=" * 60)
+    # Load cached results (if any) so already-evaluated (dataset, model) pairs
+    # are not re-run. Delete raw_combined_results.csv to force a full re-run
+    # (e.g. after changing models or preprocessing).
+    raw_csv = out_dir / "raw_combined_results.csv"
+    df_cached = pd.DataFrame()
+    if raw_csv.exists():
+        df_cached = pd.read_csv(raw_csv)
+        print(f"Loaded cached results: {df_cached.shape[0]} rows across "
+              f"{df_cached['ds'].nunique()} dataset(s) from {raw_csv}")
+    completed_models = (
+        set(zip(df_cached["ds"], df_cached["method"])) if not df_cached.empty else set()
+    )
+    key_cols = ["ds", "task", "method", "split_type", "split_number"]
+
+    def checkpoint(ds_stem: str, new_rows: pd.DataFrame) -> None:
+        """Merge one model's newly-computed rows into the on-disk cache
+        immediately, so a killed/timed-out job keeps whatever it finished."""
+        nonlocal df_cached
+        if new_rows.empty:
+            return
+        combined = pd.concat([df_cached, new_rows], ignore_index=True)
+        present_key_cols = [c for c in key_cols if c in combined.columns]
+        if present_key_cols:
+            combined = combined.drop_duplicates(subset=present_key_cols, keep="last").reset_index(drop=True)
+        combined.to_csv(raw_csv, index=False)
+        df_cached = combined
+        print(f"  [checkpoint] saved {len(new_rows)} new row(s) for '{ds_stem}' "
+              f"({len(combined)} total on disk)")
 
     # Classification
     print("\n" + "=" * 60)
@@ -1252,8 +1638,11 @@ def main():
         seed=seed,
         max_rows=max_rows,
         max_columns=max_columns,
+        models=models,
+        completed_models=completed_models,
+        on_dataset_done=checkpoint,
     )
-    print(f"\nClassification results: {df_class.shape[0]} rows")
+    print(f"\nClassification results: {df_class.shape[0]} new rows")
 
     # Regression
     print("\n" + "=" * 60)
@@ -1265,24 +1654,52 @@ def main():
         seed=seed,
         max_rows=max_rows,
         max_columns=max_columns,
+        models=models,
+        completed_models=completed_models,
+        on_dataset_done=checkpoint,
     )
-    print(f"\nRegression results: {df_reg.shape[0]} rows")
+    print(f"\nRegression results: {df_reg.shape[0]} new rows")
 
-    # Combine and save raw
-    df_combined = pd.concat([df_class, df_reg], ignore_index=True)
-    raw_csv = out_dir / "raw_combined_results.csv"
-    df_combined.to_csv(raw_csv, index=False)
-    print(f"\nSaved raw results: {raw_csv}")
-    print(f"Total results: {df_combined.shape[0]} rows across {df_combined['ds'].nunique()} datasets")
+    # df_cached already reflects every checkpointed model, both from this run
+    # and any prior one — it IS the full combined result set at this point.
+    df_combined = df_cached
+    if df_combined.empty:
+        print("No results available (no cached data and no datasets found). Exiting.")
+        return
+
+    print(f"\nTotal results: {df_combined.shape[0]} rows across {df_combined['ds'].nunique()} datasets")
     print(f"Tasks: {df_combined['task'].value_counts().to_dict()}")
+
+    # Random-vs-grouped leakage-gap report (only meaningful for datasets that
+    # got both split types; empty if none did).
+    gap_report = build_leakage_gap_report(df_combined)
+    if not gap_report.empty:
+        gap_csv = out_dir / "leakage_gap_report.csv"
+        gap_report.to_csv(gap_csv, index=False)
+        print(f"\nSaved leakage-gap report: {gap_csv}")
+        print("Relative gap = (random_score - grouped_score) / |grouped_score|, by "
+              "(dataset, method) — positive means random-CV overstated performance:")
+        print(gap_report[["ds", "task", "method", "random_score", "grouped_score",
+                           "gap_absolute", "gap_relative"]].head(20))
+        large_gap = gap_report[gap_report["gap_relative"].abs() > 0.15]
+        if not large_gap.empty:
+            print(f"\n{len(large_gap)} (dataset, method) pairs show a relative gap "
+                  f"> 15% — likely leakage-dominated, per TabArena/GeochemArena practice:")
+            print(large_gap[["ds", "method", "gap_relative"]].head(20))
+
+    # Headline view: one split_type per dataset (grouped where available, else
+    # random) — used for every downstream plot/table below. The full,
+    # both-split-types data stays in raw_combined_results.csv above.
+    df_combined_headline = select_headline_rows(df_combined)
 
     # Raw-metric bar plots (before normalization)
     print("\n" + "=" * 60)
     print("CREATING RAW-METRIC BAR PLOTS (ROC-AUC / RMSE per dataset)")
     print("=" * 60)
-    create_raw_metric_barplots(df_combined, raw_plots_dir)
+    create_raw_metric_barplots(df_combined_headline, raw_plots_dir)
 
-    # Normalize per dataset & split
+    # Normalize per dataset & split (on the full data, so both split types
+    # stay comparably normalized within their own group)
     print("\n" + "=" * 60)
     print("NORMALIZING RESULTS (per dataset, per split)")
     print("=" * 60)
@@ -1293,12 +1710,14 @@ def main():
     df_normalized.to_csv(norm_csv, index=False)
     print(f"Saved normalized results: {norm_csv}")
 
+    df_normalized_headline = select_headline_rows(df_normalized)
+
     # Bar plot with SEM error bars (after per-dataset averaging)
     print("\n" + "=" * 60)
     print("CREATING AGGREGATE BAR PLOT (mean across datasets; error bars = SEM)")
     print("=" * 60)
     summary_df = create_aggregate_barplot(
-        df_normalized,
+        df_normalized_headline,
         out_dir / "aggregate_barplot_ranked.pdf"
     )
 
@@ -1309,14 +1728,14 @@ def main():
     print("\n" + "=" * 60)
     print("CREATING PER-DATASET BAR PLOTS (mean across splits; error bars = SEM)")
     print("=" * 60)
-    create_per_dataset_barplots(df_normalized, out_dir)
+    create_per_dataset_barplots(df_normalized_headline, out_dir)
 
     # Also print per-task summaries following the same rule (collapse splits → SEM across datasets)
     print("\n" + "=" * 60)
     print("SUMMARY STATISTICS BY TASK (mean ± SEM across datasets)")
     print("=" * 60)
     per_ds_task = (
-        df_normalized
+        df_normalized_headline
         .groupby(["ds", "task", "method"], as_index=False)["normalized"]
         .mean()
         .rename(columns={"normalized": "score_per_dataset"})
@@ -1333,8 +1752,8 @@ def main():
     print("\n" + "=" * 60)
     print("CREATING BIG TABLE (dataset-level summary with ranks)")
     print("=" * 60)
-    big_table = build_big_table(df_combined, df_normalized, data_dir)
-    
+    big_table = build_big_table(df_combined_headline, df_normalized_headline, data_dir)
+
     if not big_table.empty:
         big_table_csv = out_dir / "big_table_all_datasets.csv"
         big_table.to_csv(big_table_csv, index=False)
@@ -1345,7 +1764,69 @@ def main():
     else:
         print("Warning: Big table is empty!")
 
+    # Aggregate-level caveats (e.g. "these 4 tasks share one experimental
+    # compilation") don't key to a single dataset stem, so print them here.
+    dataset_stems = set(df_combined["ds"].unique())
+    aggregate_notes = {k: v for k, v in BENCHMARK_STATUS.items() if k not in dataset_stems}
+    if aggregate_notes:
+        print("\nGeneral benchmark caveats:")
+        for key, note in aggregate_notes.items():
+            print(f"  [{key}] {note}")
+
     print(f"\nDone. Outputs in: {out_dir}")
 
+
+def main(which: str = "both"):
+    """
+    which: "core" (20 compositional datasets), "spectral" (Raman 21-23), or
+    "both". Split into separate SLURM jobs via run_eval_core.slurm /
+    run_eval_spectral.slurm so a spectral-track stall (known risk: TabPFN's
+    ManyClassClassifier is very slow at 257 classes) can't burn the walltime
+    budget that would otherwise also cover the core benchmark.
+    """
+    n_splits = 5
+    seed = 42
+    max_rows = 50000
+    max_columns = 2000
+
+    print("=" * 60)
+    print("GEOCHEM BENCHMARK")
+    print("=" * 60)
+
+    if which in ("core", "both"):
+        # Core compositional benchmark (20 datasets, corrected data, grouped
+        # CV where a group key is available).
+        run_benchmark_pass(
+            data_dir=DATA_DIR,
+            out_dir=OUT_DIR / "benchmark_outputs_combined",
+            pass_name="CORE COMPOSITIONAL BENCHMARK",
+            n_splits=n_splits,
+            seed=seed,
+            max_rows=max_rows,
+            max_columns=max_columns,
+        )
+
+    if which in ("spectral", "both"):
+        # Spectral track (Raman: 21-23) — separate modality, separate output
+        # dir, never mixed into the core aggregate/leaderboard. See
+        # BENCHMARK_STATUS in config.py for per-dataset caveats (TabPFN
+        # many-class slowdown risk on datasets 21/22, MLROD license on 23).
+        if which == "both":
+            print("\n\n")
+        run_benchmark_pass(
+            data_dir=SPECTRAL_DATA_DIR,
+            out_dir=OUT_DIR / "benchmark_outputs_spectral",
+            pass_name="SPECTRAL TRACK (RAMAN) — SEPARATE FROM CORE BENCHMARK",
+            n_splits=n_splits,
+            seed=seed,
+            max_rows=max_rows,
+            max_columns=max_columns,
+        )
+
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description="Geochem tabular ML benchmark.")
+    parser.add_argument("--pass", dest="which", choices=["core", "spectral", "both"],
+                         default="both", help="Which benchmark pass to run.")
+    args = parser.parse_args()
+    main(which=args.which)

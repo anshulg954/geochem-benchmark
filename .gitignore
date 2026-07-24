@@ -24,6 +24,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Ignore specific files
+# Ignore specific files (contain hardcoded HF_TOKEN/TABPFN_TOKEN)
 run_eval.slurm
+run_eval_core.slurm
+run_eval_spectral.slurm
 catboost_info/
