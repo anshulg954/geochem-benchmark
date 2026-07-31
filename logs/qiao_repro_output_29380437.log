@@ -1,0 +1,95 @@
+Job ID: 29380437
+Node: dlc2gpu28
+Start Time: Fri Jul 31 01:41:39 AM CEST 2026
+CUDA available:
+True
+
+======================================================================
+Feature set: NoLiquid
+======================================================================
+  Train pool: 1730, fixed test set: 349 (349 populated P-T bins)
+  Resuming: 11 experiment(s) already checkpointed.
+  [01] G1 ExtraTrees -- already checkpointed, skipping
+  [02] G1 CatBoost   -- already checkpointed, skipping
+  [03] G1 Stacking   -- already checkpointed, skipping
+  [13] G1 TabPFN2.5  T_cv_rmse=46.48 P_cv_rmse=2.186 (27.9s)
+  [14] G1 TabPFN3.0  T_cv_rmse=45.73 P_cv_rmse=2.092 (23.2s)
+  [15] G1 TabICL     T_cv_rmse=46.14 P_cv_rmse=2.058 (9.0s)
+  [04] G2 ExtraTrees -- already checkpointed, skipping
+  [05] G2 CatBoost   -- already checkpointed, skipping
+  [06] G2 Stacking   -- already checkpointed, skipping
+  [16] G2 TabPFN2.5  T_cv_rmse=46.48 P_cv_rmse=2.186 (21.1s)
+  [17] G2 TabPFN3.0  T_cv_rmse=45.73 P_cv_rmse=2.092 (23.1s)
+  [18] G2 TabICL     T_cv_rmse=46.14 P_cv_rmse=2.058 (9.6s)
+  [07] G3 ExtraTrees -- already checkpointed, skipping
+  [08] G3 CatBoost   -- already checkpointed, skipping
+  [09] G3 Stacking   -- already checkpointed, skipping
+  [19] G3 TabPFN2.5  T_cv_rmse=52.97 P_cv_rmse=2.277 (93.8s)
+  [20] G3 TabPFN3.0  T_cv_rmse=55.70 P_cv_rmse=2.434 (77.3s)
+  [21] G3 TabICL     T_cv_rmse=53.02 P_cv_rmse=2.286 (50.9s)
+  [10] G4 ExtraTrees -- already checkpointed, skipping
+  [11] G4 CatBoost   -- already checkpointed, skipping
+  [12] G4 Stacking   T_cv_rmse=53.18 P_cv_rmse=2.435 (2155.0s)
+  [22] G4 TabPFN2.5  T_cv_rmse=52.18 P_cv_rmse=2.265 (94.1s)
+  [23] G4 TabPFN3.0  T_cv_rmse=54.34 P_cv_rmse=2.395 (77.3s)
+  [24] G4 TabICL     T_cv_rmse=52.36 P_cv_rmse=2.272 (51.0s)
+
+======================================================================
+Feature set: Liquid
+======================================================================
+  Train pool: 1730, fixed test set: 349 (349 populated P-T bins)
+  [01] G1 ExtraTrees T_cv_rmse=32.13 P_cv_rmse=2.039 (9.0s)
+  [02] G1 CatBoost   T_cv_rmse=31.01 P_cv_rmse=1.962 (44.3s)
+  [03] G1 Stacking   T_cv_rmse=30.26 P_cv_rmse=1.922 (434.2s)
+  [13] G1 TabPFN2.5  T_cv_rmse=25.23 P_cv_rmse=1.427 (21.0s)
+  [14] G1 TabPFN3.0  T_cv_rmse=24.82 P_cv_rmse=1.357 (23.9s)
+  [15] G1 TabICL     T_cv_rmse=24.40 P_cv_rmse=1.361 (11.5s)
+  [04] G2 ExtraTrees T_cv_rmse=32.28 P_cv_rmse=2.053 (9.1s)
+  [05] G2 CatBoost   T_cv_rmse=31.02 P_cv_rmse=1.974 (44.2s)
+  [06] G2 Stacking   T_cv_rmse=30.36 P_cv_rmse=1.930 (431.9s)
+  [16] G2 TabPFN2.5  T_cv_rmse=25.23 P_cv_rmse=1.427 (20.5s)
+  [17] G2 TabPFN3.0  T_cv_rmse=24.82 P_cv_rmse=1.357 (23.8s)
+  [18] G2 TabICL     T_cv_rmse=24.40 P_cv_rmse=1.361 (11.3s)
+  [07] G3 ExtraTrees T_cv_rmse=30.98 P_cv_rmse=1.932 (91.7s)
+  [08] G3 CatBoost   T_cv_rmse=29.68 P_cv_rmse=1.874 (92.3s)
+  [09] G3 Stacking   T_cv_rmse=31.70 P_cv_rmse=1.961 (3992.6s)
+  [19] G3 TabPFN2.5  T_cv_rmse=28.60 P_cv_rmse=1.687 (156.1s)
+  [20] G3 TabPFN3.0  T_cv_rmse=29.97 P_cv_rmse=1.687 (79.8s)
+  [21] G3 TabICL     T_cv_rmse=27.92 P_cv_rmse=1.549 (67.4s)
+  [10] G4 ExtraTrees T_cv_rmse=30.51 P_cv_rmse=1.887 (91.5s)
+  [11] G4 CatBoost   T_cv_rmse=29.57 P_cv_rmse=1.855 (92.3s)
+  [12] G4 Stacking   T_cv_rmse=31.49 P_cv_rmse=1.945 (3992.0s)
+  [22] G4 TabPFN2.5  T_cv_rmse=28.46 P_cv_rmse=1.670 (156.9s)
+  [23] G4 TabPFN3.0  T_cv_rmse=29.57 P_cv_rmse=1.654 (79.7s)
+  [24] G4 TabICL     T_cv_rmse=27.79 P_cv_rmse=1.541 (67.5s)
+
+Wrote results to /work/dlclarge1/guptaa-geochem/geochem-benchmark/qiao_reproduction/results/
+
+Augmented vs. raw (paired t-test, per-fold RMSE):
+feature_set  algorithm target  raw_rmse_mean  augmented_rmse_mean  pct_change    t_stat      p_value
+   NoLiquid ExtraTrees      T      54.349735            52.922501   -2.626018 -4.644395 1.211694e-03
+   NoLiquid ExtraTrees      P       2.429923             2.349135   -3.324707 -2.527315 3.237769e-02
+   NoLiquid   CatBoost      T      55.785829            54.433068   -2.424918 -1.976596 7.949400e-02
+   NoLiquid   CatBoost      P       2.485075             2.404509   -3.241976 -2.277019 4.879979e-02
+   NoLiquid   Stacking      T      53.725151            53.344886   -0.707797 -0.611762 5.558320e-01
+   NoLiquid   Stacking      P       2.398867             2.440658    1.742085  0.924475 3.793588e-01
+   NoLiquid  TabPFN2.5      T      46.479220            52.970314   13.965583  6.153802 1.679485e-04
+   NoLiquid  TabPFN2.5      P       2.186412             2.277067    4.146298  2.596037 2.892561e-02
+   NoLiquid  TabPFN3.0      T      45.730057            55.698371   21.798166  8.505518 1.352287e-05
+   NoLiquid  TabPFN3.0      P       2.091717             2.434374   16.381632  5.256133 5.234145e-04
+   NoLiquid     TabICL      T      46.142584            53.021252   14.907417  5.530028 3.657203e-04
+   NoLiquid     TabICL      P       2.058390             2.285645   11.040422  5.220925 5.485214e-04
+     Liquid ExtraTrees      T      32.127012            30.980353   -3.569143 -3.208519 1.068427e-02
+     Liquid ExtraTrees      P       2.038502             1.932360   -5.206862 -5.660333 3.095043e-04
+     Liquid   CatBoost      T      31.009606            29.678231   -4.293426 -3.272988 9.636597e-03
+     Liquid   CatBoost      P       1.961707             1.874405   -4.450289 -2.585312 2.943900e-02
+     Liquid   Stacking      T      30.257220            31.704992    4.784883  2.846145 1.920962e-02
+     Liquid   Stacking      P       1.921746             1.961427    2.064797  0.980777 3.523303e-01
+     Liquid  TabPFN2.5      T      25.228160            28.601045   13.369524  6.113504 1.763336e-04
+     Liquid  TabPFN2.5      P       1.427037             1.686995   18.216639  4.032180 2.963237e-03
+     Liquid  TabPFN3.0      T      24.824298            29.968548   20.722640 12.444487 5.645157e-07
+     Liquid  TabPFN3.0      P       1.356633             1.686894   24.344221  5.285746 5.032586e-04
+     Liquid     TabICL      T      24.404421            27.924828   14.425284  5.933698 2.197164e-04
+     Liquid     TabICL      P       1.361471             1.548531   13.739580  4.197287 2.315977e-03
+End Time: Fri Jul 31 05:14:24 AM CEST 2026
+Job completed.

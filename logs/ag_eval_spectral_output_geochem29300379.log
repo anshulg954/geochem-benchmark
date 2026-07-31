@@ -59,3 +59,4 @@ LightGBM     | random  | split 03 | ROC AUC: 0.6898 | Train Sum: 1990456 | Test 
 LightGBM     | random  | split 04 | ROC AUC: 0.6930 | Train Sum: 1990166 | Test Sum: 497399
 LightGBM     | random  | split 05 | ROC AUC: 0.7032 | Train Sum: 1989507 | Test Sum: 498058
   [checkpoint] saved 5 new row(s) for '21_rruff_mineral_raw_classification' (30 total on disk)
+CatBoost     | random  | split 01 | ROC AUC: 0.9783 | Train Sum: 1989117 | Test Sum: 498448

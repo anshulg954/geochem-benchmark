@@ -1,0 +1,101 @@
+Job ID: 29380520
+Node: dlc2gpu07
+Start Time: Fri Jul 31 02:29:22 AM CEST 2026
+CUDA available:
+True
+Candidate datasets (20): ['10_Zironc_database_Dataset_4_regression', '11_Lubbers23_major_trace_volcano_classification', '12_AutomaticRock_classification', '13_Jorgenson_Liq_regression', '14_Jorgenson_Pressure_Cpx_regression', '15_Jorgenson_Temp_Cpx_regression', '16_Jorgenson_Temp_Liq_regression', '17_Pressure_Liq_regression', '18_Temp_Liq_regression', '19_Pressure_Cpx_regression', '1_TE_Data_classification', '20_Temp_Cpx_regression', '2_Labelled_dataset_MajorI_classification', '3_Labelled_dataset_Trace_classification', '4_zircon_trace_classification', '5_water_prediction_regression', '6_Volcano_Rock_classification', '7_Zironc_database_Dataset_1_regression', '8_Zironc_database_Dataset_2_regression', '9_Zironc_database_Dataset_3_regression']
+  Using configured target column 'Age (Ma)' for '10_Zironc_database_Dataset_4_regression'.
+  Using group column 'group_ref' for '10_Zironc_database_Dataset_4_regression' (GroupKFold).
+  Excluding 1 configured column(s) from '10_Zironc_database_Dataset_4_regression': ['group_ref']
+
+======================================================================
+10_Zironc_database_Dataset_4_regression (regression)  X=(666, 18)
+======================================================================
+  Skipping: only 0/18 column(s) recognized as EPMA oxides (need >= 5) -- CLR/ILR closure and EPMA augmentation aren't meaningful on a sub-composition this small.
+  Using configured target column 'volcano' for '11_Lubbers23_major_trace_volcano_classification'.
+  Using group column 'group_eruption' for '11_Lubbers23_major_trace_volcano_classification' (GroupKFold).
+  Excluding 1 configured column(s) from '11_Lubbers23_major_trace_volcano_classification': ['group_eruption']
+
+======================================================================
+11_Lubbers23_major_trace_volcano_classification (classification)  X=(1718, 31)
+======================================================================
+  Oxide sub-composition (10 cols): ['SiO2', 'TiO2', 'Al2O3', 'FeOT', 'MnO', 'MgO', 'CaO', 'Na2O', 'K2O', 'P2O5']
+  Passthrough (non-oxide, untransformed/unperturbed, 21 cols): ['Si', '45Sc', '47Ti', '55Mn', '85Rb', '88Sr', '89Y', '90Zr', '93Nb', '133Cs', '137Ba', '140Ce', '141Pr', '146Nd', '166Er', '178Hf', '181Ta', '208Pb', '232Th', '238U', 'Cl']
+  [raw /none     ] LogReg         mean_score=0.7854 (0.6s)
+  [raw /none     ] RandomForest   mean_score=0.9912 (2.1s)
+  [raw /none     ] SVM            mean_score=0.8307 (4.2s)
+  [raw /none     ] MLP            mean_score=0.5110 (0.8s)
+  [raw /none     ] XGBoost        mean_score=0.9934 (2.3s)
+  [raw /none     ] LightGBM       mean_score=0.9826 (9.3s)
+  [raw /none     ] CatBoost       mean_score=0.9944 (368.9s)
+  [raw /none     ] TabPFN2.5      mean_score=0.9936 (100.8s)
+  [raw /none     ] TabPFN3.0      mean_score=0.9962 (11.4s)
+  [raw /none     ] TabICL         mean_score=0.9997 (10.0s)
+  [raw /augmented] LogReg         mean_score=0.7849 (16.3s)
+  [raw /augmented] RandomForest   mean_score=0.9873 (18.4s)
+  [raw /augmented] SVM            mean_score=0.8629 (727.8s)
+  [raw /augmented] MLP            mean_score=0.9132 (30.7s)
+  [raw /augmented] XGBoost        mean_score=0.9994 (10.5s)
+  [raw /augmented] LightGBM       mean_score=0.9854 (33.1s)
+  [raw /augmented] CatBoost       mean_score=0.9946 (1013.0s)
+  [raw /augmented] TabPFN2.5      mean_score=0.9961 (1267.5s)
+  [raw /augmented] TabPFN3.0      mean_score=0.9995 (31.1s)
+  [raw /augmented] TabICL         mean_score=0.9988 (58.2s)
+  [clr /none     ] LogReg         mean_score=0.7867 (0.6s)
+  [clr /none     ] RandomForest   mean_score=0.9932 (2.2s)
+  [clr /none     ] SVM            mean_score=0.8307 (4.2s)
+  [clr /none     ] MLP            mean_score=0.5197 (0.9s)
+  [clr /none     ] XGBoost        mean_score=0.9954 (2.3s)
+  [clr /none     ] LightGBM       mean_score=0.9808 (10.5s)
+  [clr /none     ] CatBoost       mean_score=0.9937 (420.7s)
+  [clr /none     ] TabPFN2.5      mean_score=0.9939 (100.0s)
+  [clr /none     ] TabPFN3.0      mean_score=0.9949 (10.6s)
+  [clr /none     ] TabICL         mean_score=0.9999 (9.6s)
+  [clr /augmented] LogReg         mean_score=0.7875 (17.9s)
+  [clr /augmented] RandomForest   mean_score=0.9943 (18.8s)
+  [clr /augmented] SVM            mean_score=0.8656 (719.9s)
+  [clr /augmented] MLP            mean_score=0.8948 (27.4s)
+  [clr /augmented] XGBoost        mean_score=0.9986 (10.5s)
+  [clr /augmented] LightGBM       mean_score=0.9647 (33.5s)
+  [clr /augmented] CatBoost       mean_score=0.9949 (1014.4s)
+  [clr /augmented] TabPFN2.5      mean_score=0.9956 (1268.6s)
+  [clr /augmented] TabPFN3.0      mean_score=0.9994 (31.0s)
+  [clr /augmented] TabICL         mean_score=0.9973 (58.2s)
+  [ilr /none     ] LogReg         mean_score=0.7867 (0.6s)
+  [ilr /none     ] RandomForest   mean_score=0.9913 (2.2s)
+  [ilr /none     ] SVM            mean_score=0.8300 (4.1s)
+  [ilr /none     ] MLP            mean_score=0.6047 (1.0s)
+  [ilr /none     ] XGBoost        mean_score=0.9960 (2.1s)
+  [ilr /none     ] LightGBM       mean_score=0.9821 (10.0s)
+  [ilr /none     ] CatBoost       mean_score=0.9941 (413.1s)
+  [ilr /none     ] TabPFN2.5      mean_score=0.9942 (101.7s)
+  [ilr /none     ] TabPFN3.0      mean_score=0.9954 (10.6s)
+  [ilr /none     ] TabICL         mean_score=0.9997 (9.4s)
+  [ilr /augmented] LogReg         mean_score=0.7876 (16.0s)
+  [ilr /augmented] RandomForest   mean_score=0.9933 (18.3s)
+  [ilr /augmented] SVM            mean_score=0.8654 (739.8s)
+  [ilr /augmented] MLP            mean_score=0.9257 (30.3s)
+  [ilr /augmented] XGBoost        mean_score=0.9983 (10.4s)
+  [ilr /augmented] LightGBM       mean_score=0.9835 (33.4s)
+  [ilr /augmented] CatBoost       mean_score=0.9942 (1015.5s)
+  [ilr /augmented] TabPFN2.5      mean_score=0.9964 (1266.3s)
+  [ilr /augmented] TabPFN3.0      mean_score=0.9981 (31.4s)
+  [ilr /augmented] TabICL         mean_score=0.9984 (57.7s)
+  Using configured target column 'Rock_name' for '12_AutomaticRock_classification'.
+
+======================================================================
+12_AutomaticRock_classification (classification)  X=(67126, 10)
+======================================================================
+  Oxide sub-composition (10 cols): ['SIO2(WT%)', 'TIO2(WT%)', 'AL2O3(WT%)', 'FEOT(WT%)', 'CAO(WT%)', 'MGO(WT%)', 'MNO(WT%)', 'P2O5(WT%)', 'K2O(WT%)', 'NA2O(WT%)']
+  [raw /none     ] LogReg         mean_score=0.9952 (11.5s)
+  [raw /none     ] RandomForest   mean_score=1.0000 (34.7s)
+  [raw /none     ] SVM            mean_score=0.9999 (207.6s)
+  [raw /none     ] MLP            mean_score=1.0000 (52.1s)
+  [raw /none     ] XGBoost        mean_score=1.0000 (15.4s)
+  [raw /none     ] LightGBM       mean_score=0.8033 (12.5s)
+  [raw /none     ] CatBoost       mean_score=1.0000 (335.2s)
+  [raw /none     ] TabPFN2.5      mean_score=1.0000 (1386.8s)
+  [raw /none     ] TabPFN3.0      mean_score=1.0000 (61.8s)
+  [raw /none     ] TabICL         mean_score=1.0000 (70.3s)
+  [raw /augmented] LogReg         mean_score=0.9958 (110.2s)
+  [raw /augmented] RandomForest   mean_score=0.9994 (1282.4s)

@@ -1,0 +1,9 @@
+Model ID,Data File ID,Group,M1 Data Processing,M2 Algorithm,M3 Post-processing,Feature Set
+E02a,E02_catboost_raw_none_noliq,G1,Raw,CatBoost,None,NoLiquid
+E03a,E03_stacking_raw_none_noliq,G1,Raw,Stacking,None,NoLiquid
+E08a,E08_catboost_augmented_none_noliq,G3,Augmented,CatBoost,None,NoLiquid
+E09a,E09_stacking_augmented_none_noliq,G3,Augmented,Stacking,None,NoLiquid
+E02b,E02_catboost_raw_none_liq,G1,Raw,CatBoost,None,Liquid
+E03b,E03_stacking_raw_none_liq,G1,Raw,Stacking,None,Liquid
+E08b,E08_catboost_augmented_none_liq,G3,Augmented,CatBoost,None,Liquid
+E09b,E09_stacking_augmented_none_liq,G3,Augmented,Stacking,None,Liquid
